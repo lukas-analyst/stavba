@@ -20,13 +20,14 @@ import {
   SelectTrigger,
   SelectValue,
 } from "@/components/ui/select";
-import { Loader2, History, RotateCcw } from "lucide-react";
+import { Loader2, History, RotateCcw, Paperclip, ExternalLink } from "lucide-react";
 import {
   useCreateAttachment,
   useUpdateAttachment,
   type ProjectAttachment,
 } from "@/lib/api";
 import { toast } from "sonner";
+import { cn } from "@/lib/utils";
 import {
   ATTACHMENT_CATEGORIES,
   type AttachmentCategory,
@@ -99,7 +100,10 @@ export function AttachmentDialog({
     <Dialog open={true} onOpenChange={(o) => !o && onClose()}>
       <DialogContent className="max-w-md">
         <DialogHeader>
-          <DialogTitle>{isEdit ? t("edit") : t("add")}</DialogTitle>
+          <DialogTitle className="flex items-center gap-2 type-headline">
+            <Paperclip className="h-4 w-4 text-primary" />
+            {isEdit ? t("edit") : t("add")}
+          </DialogTitle>
           <DialogDescription>
             {attachment?.label ?? t("title")}
           </DialogDescription>
@@ -107,11 +111,11 @@ export function AttachmentDialog({
         <div className="space-y-4">
           {/* Kategorie */}
           <div className="space-y-2">
-            <Label className="type-label font-medium text-on-surface-variant">
+            <Label htmlFor="att-category" className="type-label font-medium text-on-surface-variant">
               {t("label.category")}
             </Label>
             <Select value={category} onValueChange={(v) => setCategory(v as AttachmentCategory)}>
-              <SelectTrigger className="h-9 rounded-md border-outline-variant bg-surface-container-low">
+              <SelectTrigger id="att-category" className="h-9 rounded-md border-outline-variant bg-surface-container-low">
                 <SelectValue />
               </SelectTrigger>
               <SelectContent>
@@ -143,17 +147,20 @@ export function AttachmentDialog({
             <Label htmlFor="att-url" className="type-label font-medium text-on-surface-variant">
               {t("label.url")}
             </Label>
-            <Input
-              id="att-url"
-              type="url"
-              value={url}
-              onChange={(e) => {
-                setUrl(e.target.value);
-                setUrlChanged(true);
-              }}
-              placeholder={t("placeholder.url")}
-              className="h-9 rounded-md border-outline-variant bg-surface-container-low"
-            />
+            <div className="relative">
+              <Input
+                id="att-url"
+                type="url"
+                value={url}
+                onChange={(e) => {
+                  setUrl(e.target.value);
+                  setUrlChanged(true);
+                }}
+                placeholder={t("placeholder.url")}
+                className="h-9 rounded-md border-outline-variant bg-surface-container-low pr-9"
+              />
+              <ExternalLink className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
+            </div>
           </div>
 
           {/* Historie verzí — jen v edit módu */}
@@ -163,27 +170,27 @@ export function AttachmentDialog({
                 <History className="h-3 w-3" />
                 {t("history")}
               </div>
-              <div className="space-y-1 max-h-40 overflow-y-auto scrollbar-thin rounded-md border border-outline-variant">
+              <div className="max-h-40 space-y-0.5 overflow-y-auto scrollbar-thin rounded-md border border-outline-variant bg-surface-container-lowest">
                 {attachment.versions.map((v) => (
                   <div
                     key={v.id}
-                    className="flex items-center justify-between gap-2 px-3 py-1.5 type-label-sm"
+                    className="flex items-center gap-2 px-3 py-2 type-label-sm"
                   >
-                    <span className="tabular-nums font-medium">
+                    <span className="shrink-0 tabular-nums font-semibold text-on-surface-variant">
                       v{v.version}
                     </span>
-                    <span className="truncate text-muted-foreground flex-1">
+                    <span className="min-w-0 flex-1 truncate text-muted-foreground">
                       {v.url}
                     </span>
                     {v.version === attachment.version ? (
-                      <span className="type-label-sm text-success shrink-0">
+                      <span className="shrink-0 rounded bg-success-soft px-1.5 py-0.5 type-label-sm font-medium text-success-strong">
                         {t("current")}
                       </span>
                     ) : (
                       <Button
                         variant="ghost"
                         size="sm"
-                        className="h-6 px-2 shrink-0"
+                        className="h-6 shrink-0 px-2"
                         onClick={() => handleRestore(v.url)}
                       >
                         <RotateCcw className="mr-1 h-3 w-3" />

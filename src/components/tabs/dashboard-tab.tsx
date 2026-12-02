@@ -311,7 +311,7 @@ export function DashboardTab({ projectId }: { projectId: string }) {
               <ExternalLinkButton
                 key={att.id}
                 href={att.url}
-                type={att.category as never}
+                type={att.category as "study" | "documentation" | "map" | "kitchen_layout" | "bathroom_layout" | "electrical_layout" | "plumbing_waste" | "plumbing_water" | "data_layout" | "heating_layout" | "other" | "custom"}
                 label={att.label}
                 size="xs"
               />
