@@ -133,7 +133,10 @@ export function SharingSection({
   const [data, setData] = useState<MembersResponse | null>(null);
   const [loading, setLoading] = useState(true);
   const [addEmail, setAddEmail] = useState("");
-  const [addRole, setAddRole] = useState("viewer");
+  // Only "editor" invitations are supported now (viewer invitations were
+  // removed to simplify the sharing UI). `addRole` is kept as a constant
+  // source of truth so the API call + telemetry below stay readable.
+  const addRole = "editor";
   const [adding, setAdding] = useState(false);
   const [removingIds, setRemovingIds] = useState<Set<string>>(new Set());
   // Confirmation dialog state for member removal. Set when the user clicks
@@ -790,16 +793,13 @@ export function SharingSection({
                 </option>
               ))}
             </datalist>
-            <Select value={addRole} onValueChange={setAddRole}>
-              <SelectTrigger className="h-8 w-auto rounded-full type-label-sm gap-1">
-                {addRole === "editor" ? <Edit3 className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
-                {addRole === "editor" ? t("role.editor") : t("role.viewer")}
-              </SelectTrigger>
-              <SelectContent>
-                <SelectItem value="viewer"><Eye className="mr-1.5 inline h-3 w-3" /> {t("role.viewer")}</SelectItem>
-                <SelectItem value="editor"><Edit3 className="mr-1.5 inline h-3 w-3" /> {t("role.editor")}</SelectItem>
-              </SelectContent>
-            </Select>
+            {/* Invitations are always sent with the "editor" role — the
+                viewer option was removed to simplify the sharing UI. The
+                role badge next to the input makes this visible to the
+                inviter so they know what the invitee will get. */}
+            <Badge variant="secondary" className="h-8 shrink-0 gap-1 rounded-full type-label-sm bg-info-soft text-info-strong dark:bg-info-soft dark:text-info-strong">
+              <Edit3 className="h-3 w-3" /> {t("role.editor")}
+            </Badge>
             <Button size="sm" className="rounded-full gap-1.5" onClick={handleAdd} disabled={!addEmail.trim() || adding || !canInvite}>
               {adding ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <UserPlus className="h-3.5 w-3.5" />}
               {t("inviteForm.button")}

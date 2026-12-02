@@ -2690,6 +2690,7 @@
       },
       "actions": {
         "requestAccess": "Solicitar acceso",
+        "registerToEdit": "Regístrate para editar",
         "openInApp": "Abrir en la app"
       },
       "kpi": {

@@ -8,19 +8,23 @@ import { getDashboardData } from "@/lib/dashboard-cache";
 // ---------------------------------------------------------------------
 // The [id] param can be either a project ID (cuid) OR a slug (kebab-case).
 // We look up by slug first, then by ID as fallback.
-// Returns a SAFE subset of project data for anyone with the URL:
-//   - project basic info (id, name, slug, address, description,
-//     status, currency, totalBudget, startDate, endDate)
-//   - dashboard totals + byPhase + byCategory breakdowns
+// Returns a FULL project view for anyone with the URL (no auth needed):
+//   - project basic info + property metadata
+//   - dashboard totals + byPhase + byCategory + timeline
+//   - budget items (PII stripped: no contactName, note, unitPrice, links)
+//   - payments (PII stripped: no vendor, invoiceNumber, invoiceUrl, description)
+//   - time entries (PII stripped: no workerName, workerType, description)
+//   - attachments (all safe — project documents)
 //
-// Excluded (PII / sensitive):
-//   - contacts (byContact, contact names, phones, roles)
+// PII EXCLUDED for unregistered users:
+//   - contacts (names, phones, emails, IČO)
 //   - notes
 //   - audit log
-//   - recent payments (vendor, invoice numbers, contact names)
-//   - recent time entries (worker names)
 //   - alerts with PII
-//   - timeline (kept off for simplicity — re-add later if needed)
+//   - vendor names, invoice numbers, worker names
+//
+// Registered viewers (ProjectMember with role "viewer") get FULL access
+// through the regular API routes (requireProjectAccess with "viewer").
 //
 // SECURITY:
 //   - This endpoint does NOT require authentication — it is reachable
@@ -39,68 +43,46 @@ export async function GET(
   try {
     const { id: slugOrId } = await params;
 
-    // Look up the project by slug first, then by ID as fallback.
-    // Only public projects are exposed.
+    const selectFields = {
+      id: true,
+      name: true,
+      slug: true,
+      address: true,
+      description: true,
+      status: true,
+      currency: true,
+      totalBudget: true,
+      startDate: true,
+      endDate: true,
+      isPublic: true,
+      fullAddress: true,
+      mapUrl: true,
+      studyUrl: true,
+      documentationUrl: true,
+      heatLoss: true,
+      energyRating: true,
+      floorArea: true,
+      floors: true,
+      propertyNote: true,
+    };
+
+    // Look up by slug first, then by ID as fallback.
     const project = await dbRead.project.findUnique({
       where: { slug: slugOrId },
-      select: {
-        id: true,
-        name: true,
-        slug: true,
-        address: true,
-        description: true,
-        status: true,
-        currency: true,
-        totalBudget: true,
-        startDate: true,
-        endDate: true,
-        isPublic: true,
-        fullAddress: true,
-        studyUrl: true,
-        documentationUrl: true,
-        heatLoss: true,
-        energyRating: true,
-        floorArea: true,
-        floors: true,
-        propertyNote: true,
-      },
+      select: selectFields,
     });
 
-    // If not found by slug, try by ID
     if (!project) {
       const byId = await dbRead.project.findUnique({
         where: { id: slugOrId },
-        select: {
-          id: true,
-          name: true,
-          slug: true,
-          address: true,
-          description: true,
-          status: true,
-          currency: true,
-          totalBudget: true,
-          startDate: true,
-          endDate: true,
-          isPublic: true,
-          fullAddress: true,
-          studyUrl: true,
-          documentationUrl: true,
-          heatLoss: true,
-          energyRating: true,
-          floorArea: true,
-          floors: true,
-          propertyNote: true,
-        },
+        select: selectFields,
       });
-      if (byId) {
-        return handlePublicProject(byId);
-      }
+      if (byId) return handlePublicProject(byId);
     } else {
       return handlePublicProject(project);
     }
 
-    // Same response whether the project doesn't exist OR isn't public —
-    // don't leak existence of private projects.
+    // Same response whether not found or not public — don't leak existence.
     return NextResponse.json(
       { error: t("project.notFoundOrNotPublic") },
       { status: 404 },
@@ -128,6 +110,7 @@ async function handlePublicProject(project: {
   endDate: Date | null;
   isPublic: boolean;
   fullAddress: string | null;
+  mapUrl: string | null;
   studyUrl: string | null;
   documentationUrl: string | null;
   heatLoss: number | null;
@@ -137,7 +120,6 @@ async function handlePublicProject(project: {
   propertyNote: string | null;
 }) {
   const t = await getTranslations("api.errors");
-  // Check if project is public
   if (!project.isPublic) {
     return NextResponse.json(
       { error: t("project.notFoundOrNotPublic") },
@@ -145,7 +127,7 @@ async function handlePublicProject(project: {
     );
   }
 
-  // Reuse the cached dashboard query
+  // Reuse the cached dashboard query (includes timeline, totals, byPhase, byCategory)
   const dashboard = await getDashboardData(project.id);
   if (!dashboard) {
     return NextResponse.json(
@@ -154,8 +136,89 @@ async function handlePublicProject(project: {
     );
   }
 
-  // Compose a SAFE subset — strip PII.
-  // Add Cache-Control for CDN caching (public, 60s fresh, 5min stale).
+  // Fetch budget items — PII stripped (no contactName, note, unitPrice, links)
+  const budgetItems = await dbRead.budgetItem.findMany({
+    where: { projectId: project.id },
+    orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
+    select: {
+      id: true,
+      category: true,
+      subcategory: true,
+      element: true,
+      phase: true,
+      planCost: true,
+      planCostCurrency: true,
+      planCostConverted: true,
+      actualCost: true,
+      actualHours: true,
+      completed: true,
+      rejected: true,
+      required: true,
+      dateFrom: true,
+      dateTo: true,
+      planDays: true,
+      parentId: true,
+      dependsOnId: true,
+      sortOrder: true,
+      flexibilityPercent: true,
+      subsidyEligible: true,
+      subsidyAmount: true,
+    },
+  });
+
+  // Fetch payments — PII stripped (no vendor, invoiceNumber, invoiceUrl, description, contact)
+  const payments = await dbRead.payment.findMany({
+    where: { budgetItem: { projectId: project.id } },
+    orderBy: { date: "desc" },
+    select: {
+      id: true,
+      amount: true,
+      currency: true,
+      amountConverted: true,
+      exchangeRateUsed: true,
+      invoiceTotal: true,
+      installmentOf: true,
+      vatRate: true,
+      vatAmount: true,
+      date: true,
+      type: true,
+      recurringInterval: true,
+      budgetItemId: true,
+    },
+  });
+
+  // Fetch time entries — PII stripped (no workerName, workerType, description, contact)
+  const timeEntries = await dbRead.timeEntry.findMany({
+    where: { budgetItem: { projectId: project.id } },
+    orderBy: [{ date: "desc" }, { createdAt: "desc" }],
+    select: {
+      id: true,
+      budgetItemId: true,
+      date: true,
+      dateTo: true,
+      hours: true,
+      workerCount: true,
+    },
+  });
+
+  // Fetch attachments — all safe (project documents)
+  const attachments = await dbRead.projectAttachment.findMany({
+    where: { projectId: project.id },
+    orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
+    select: {
+      id: true,
+      category: true,
+      label: true,
+      url: true,
+      version: true,
+      sortOrder: true,
+      createdAt: true,
+      updatedAt: true,
+    },
+  });
+
+  // Compose response — full project data, PII stripped.
+  // Cache-Control for CDN caching (public, 60s fresh, 5min stale).
   return NextResponse.json({
     project: {
       id: project.id,
@@ -169,6 +232,7 @@ async function handlePublicProject(project: {
       startDate: project.startDate ? project.startDate.toISOString() : null,
       endDate: project.endDate ? project.endDate.toISOString() : null,
       fullAddress: project.fullAddress,
+      mapUrl: project.mapUrl,
       studyUrl: project.studyUrl,
       documentationUrl: project.documentationUrl,
       heatLoss: project.heatLoss,
@@ -180,6 +244,22 @@ async function handlePublicProject(project: {
     totals: dashboard.totals,
     byPhase: dashboard.byPhase,
     byCategory: dashboard.byCategory,
+    timeline: dashboard.timeline,
+    budgetItems: budgetItems.map((item) => ({
+      ...item,
+      dateFrom: item.dateFrom ? item.dateFrom.toISOString() : null,
+      dateTo: item.dateTo ? item.dateTo.toISOString() : null,
+    })),
+    payments: payments.map((p) => ({
+      ...p,
+      date: p.date ? p.date.toISOString() : null,
+    })),
+    timeEntries: timeEntries.map((te) => ({
+      ...te,
+      date: te.date ? te.date.toISOString() : null,
+      dateTo: te.dateTo ? te.dateTo.toISOString() : null,
+    })),
+    attachments,
   }, {
     headers: {
       "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",

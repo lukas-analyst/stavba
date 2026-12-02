@@ -186,7 +186,13 @@ export default function PublicProjectPage({
   const handleRequestAccess = async () => {
     if (!slug) return;
     if (sessionStatus !== "authenticated") {
-      router.push(`/auth/login?callbackUrl=/p/${slug}`);
+      // Not logged in → send the visitor to registration first (so they
+      // create an account, then come back to this public page where the
+      // button re-renders as "Request access" and actually fires the API
+      // call). Previously this redirected to /auth/login, but the public
+      // page is the typical entry point for brand-new users who don't
+      // have an account yet — registration is the more useful landing.
+      router.push(`/auth/register?callbackUrl=/p/${slug}`);
       return;
     }
     setRequesting(true);
@@ -304,7 +310,7 @@ export default function PublicProjectPage({
                   ) : (
                     <Lock className="h-4 w-4" />
                   )}
-                  {t("actions.requestAccess")}
+                  {t("actions.registerToEdit")}
                 </Button>
               </>
             )}
