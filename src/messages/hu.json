@@ -38,7 +38,49 @@
       "mapUrl": "Helyszín a térképen",
       "addressMap": "Mutasd a térképen"
     },
-    "invoiceLink": "Hivatkozás"
+    "invoiceLink": "Hivatkozás",
+    "attachments": {
+      "title": "Projekt mellékletek",
+      "add": "Melléklet hozzáadása",
+      "edit": "Melléklet szerkesztése",
+      "delete": "Melléklet törlése",
+      "version": "verzió",
+      "current": "jelenlegi",
+      "restore": "Visszaállítás",
+      "noAttachments": "Még nincsenek mellékletek.",
+      "history": "Verziótörténet",
+      "deleteConfirm": "Biztosan törli ezt a mellékletet?",
+      "categories": {
+        "study": "Építészeti tanulmány",
+        "documentation": "Projektdokumentáció",
+        "map": "Helyszín a térképen",
+        "kitchen_layout": "Konyha elrendezés",
+        "bathroom_layout": "Fürdőszoba elrendezés",
+        "electrical_layout": "Villamos elrendezés",
+        "plumbing_waste": "Szennyvíz elrendezés",
+        "plumbing_water": "Vízvezeték elrendezés",
+        "data_layout": "Adat elrendezés",
+        "heating_layout": "Fűtés elrendezés",
+        "other": "Egyéb"
+      },
+      "label": {
+        "category": "Kategória",
+        "name": "Név",
+        "url": "URL"
+      },
+      "placeholder": {
+        "name": "pl. Konyha elrendezés — 2. verzió",
+        "url": "https://drive.google.com/..."
+      },
+      "toasts": {
+        "createSuccess": "Melléklet hozzáadva.",
+        "updateSuccess": "Melléklet frissítve.",
+        "deleteSuccess": "Melléklet törölve.",
+        "createError": "Nem sikerült hozzáadni a mellékletet. Próbálja újra.",
+        "updateError": "Nem sikerült frissíteni a mellékletet. Próbálja újra.",
+        "deleteError": "Nem sikerült törölni a mellékletet. Próbálja újra."
+      }
+    }
   },
   "nav": {
     "sections": {
@@ -3007,6 +3049,15 @@
       "admin": {
         "backfillFailed": "Backfill sikertelen. Kérjük, próbálja újra.",
         "adminOnly": "Csak rendszergazda."
+      },
+      "attachment": {
+        "fetchFailed": "Nem sikerült betölteni a mellékleteket. Próbálja újra.",
+        "createFailed": "Nem sikerült létrehozni a mellékletet. Próbálja újra.",
+        "updateFailed": "Nem sikerült frissíteni a mellékletet. Próbálja újra.",
+        "deleteFailed": "Nem sikerült törölni a mellékletet. Próbálja újra.",
+        "notFound": "Melléklet nem található.",
+        "labelRequired": "A melléklet neve kötelező.",
+        "urlRequired": "Az URL kötelező."
       }
     }
   },

@@ -38,7 +38,49 @@
       "mapUrl": "Ubicación en el mapa",
       "addressMap": "Ver en el mapa"
     },
-    "invoiceLink": "Enlace"
+    "invoiceLink": "Enlace",
+    "attachments": {
+      "title": "Adjuntos del proyecto",
+      "add": "Añadir adjunto",
+      "edit": "Editar adjunto",
+      "delete": "Eliminar adjunto",
+      "version": "versión",
+      "current": "actual",
+      "restore": "Restaurar",
+      "noAttachments": "No hay adjuntos.",
+      "history": "Historial de versiones",
+      "deleteConfirm": "¿Eliminar este adjunto?",
+      "categories": {
+        "study": "Estudio arquitectónico",
+        "documentation": "Documentación del proyecto",
+        "map": "Ubicación en el mapa",
+        "kitchen_layout": "Distribución de cocina",
+        "bathroom_layout": "Distribución de baño",
+        "electrical_layout": "Instalación eléctrica",
+        "plumbing_waste": "Desagües",
+        "plumbing_water": "Fontanería",
+        "data_layout": "Cableado de datos",
+        "heating_layout": "Calefacción",
+        "other": "Otro"
+      },
+      "label": {
+        "category": "Categoría",
+        "name": "Nombre",
+        "url": "URL"
+      },
+      "placeholder": {
+        "name": "ej. Distribución de cocina — versión 2",
+        "url": "https://drive.google.com/..."
+      },
+      "toasts": {
+        "createSuccess": "Adjunto añadido.",
+        "updateSuccess": "Adjunto actualizado.",
+        "deleteSuccess": "Adjunto eliminado.",
+        "createError": "No se pudo añadir el adjunto. Inténtelo de nuevo.",
+        "updateError": "No se pudo actualizar el adjunto. Inténtelo de nuevo.",
+        "deleteError": "No se pudo eliminar el adjunto. Inténtelo de nuevo."
+      }
+    }
   },
   "nav": {
     "sections": {
@@ -3007,6 +3049,15 @@
       "admin": {
         "backfillFailed": "Backfill fallido. Inténtelo de nuevo.",
         "adminOnly": "Solo administrador."
+      },
+      "attachment": {
+        "fetchFailed": "No se pudieron cargar los adjuntos. Inténtelo de nuevo.",
+        "createFailed": "No se pudo crear el adjunto. Inténtelo de nuevo.",
+        "updateFailed": "No se pudo actualizar el adjunto. Inténtelo de nuevo.",
+        "deleteFailed": "No se pudo eliminar el adjunto. Inténtelo de nuevo.",
+        "notFound": "Adjunto no encontrado.",
+        "labelRequired": "El nombre del adjunto es obligatorio.",
+        "urlRequired": "La URL es obligatoria."
       }
     }
   },

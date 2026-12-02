@@ -38,7 +38,49 @@
       "mapUrl": "Lokalizacja na mapie",
       "addressMap": "Pokaż na mapie"
     },
-    "invoiceLink": "Link"
+    "invoiceLink": "Link",
+    "attachments": {
+      "title": "Załączniki projektu",
+      "add": "Dodaj załącznik",
+      "edit": "Edytuj załącznik",
+      "delete": "Usuń załącznik",
+      "version": "wersja",
+      "current": "aktualna",
+      "restore": "Przywróć",
+      "noAttachments": "Brak załączników.",
+      "history": "Historia wersji",
+      "deleteConfirm": "Czy na pewno chcesz usunąć ten załącznik?",
+      "categories": {
+        "study": "Studia architektoniczna",
+        "documentation": "Dokumentacja projektu",
+        "map": "Lokalizacja na mapie",
+        "kitchen_layout": "Układ kuchni",
+        "bathroom_layout": "Układ łazienki",
+        "electrical_layout": "Instalacja elektryczna",
+        "plumbing_waste": "Instalacja kanalizacyjna",
+        "plumbing_water": "Instalacja wodociągowa",
+        "data_layout": "Instalacja danych",
+        "heating_layout": "Instalacja grzewcza",
+        "other": "Inne"
+      },
+      "label": {
+        "category": "Kategoria",
+        "name": "Nazwa",
+        "url": "URL"
+      },
+      "placeholder": {
+        "name": "np. Układ kuchni — wersja 2",
+        "url": "https://drive.google.com/..."
+      },
+      "toasts": {
+        "createSuccess": "Załącznik dodany.",
+        "updateSuccess": "Załącznik zaktualizowany.",
+        "deleteSuccess": "Załącznik usunięty.",
+        "createError": "Nie udało się dodać załącznika. Spróbuj ponownie.",
+        "updateError": "Nie udało się zaktualizować załącznika. Spróbuj ponownie.",
+        "deleteError": "Nie udało się usunąć załącznika. Spróbuj ponownie."
+      }
+    }
   },
   "nav": {
     "sections": {
@@ -3007,6 +3049,15 @@
       "admin": {
         "backfillFailed": "Backfill nie powiódł się. Spróbuj ponownie.",
         "adminOnly": "Tylko administrator."
+      },
+      "attachment": {
+        "fetchFailed": "Nie udało się wczytać załączników. Spróbuj ponownie.",
+        "createFailed": "Nie udało się utworzyć załącznika. Spróbuj ponownie.",
+        "updateFailed": "Nie udało się zaktualizować załącznika. Spróbuj ponownie.",
+        "deleteFailed": "Nie udało się usunąć załącznika. Spróbuj ponownie.",
+        "notFound": "Załącznik nie został znaleziony.",
+        "labelRequired": "Nazwa załącznika jest wymagana.",
+        "urlRequired": "URL jest wymagany."
       }
     }
   },

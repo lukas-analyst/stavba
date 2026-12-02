@@ -38,7 +38,49 @@
       "mapUrl": "Lokalita na mapě",
       "addressMap": "Zobrazit na mapě"
     },
-    "invoiceLink": "Odkaz"
+    "invoiceLink": "Odkaz",
+    "attachments": {
+      "title": "Projektové přílohy",
+      "add": "Přidat přílohu",
+      "edit": "Upravit přílohu",
+      "delete": "Smazat přílohu",
+      "version": "verze",
+      "current": "aktuální",
+      "restore": "Obnovit",
+      "noAttachments": "Zatím nebyly přidány žádné přílohy.",
+      "history": "Historie verzí",
+      "deleteConfirm": "Opravdu chcete smazat tuto přílohu?",
+      "categories": {
+        "study": "Architektonická studie",
+        "documentation": "Projektová dokumentace",
+        "map": "Lokalita na mapě",
+        "kitchen_layout": "Rozvržení kuchyně",
+        "bathroom_layout": "Rozvržení koupelny",
+        "electrical_layout": "Elektrické rozvody",
+        "plumbing_waste": "Odpadní rozvody",
+        "plumbing_water": "Vodovodní rozvody",
+        "data_layout": "Datové rozvody",
+        "heating_layout": "Vytápění",
+        "other": "Jiné"
+      },
+      "label": {
+        "category": "Kategorie",
+        "name": "Název",
+        "url": "URL odkaz"
+      },
+      "placeholder": {
+        "name": "např. Rozvržení kuchyně — verze 2",
+        "url": "https://drive.google.com/..."
+      },
+      "toasts": {
+        "createSuccess": "Příloha byla přidána.",
+        "updateSuccess": "Příloha byla aktualizována.",
+        "deleteSuccess": "Příloha byla smazána.",
+        "createError": "Přílohu se nepodařilo přidat. Zkuste to prosím znovu.",
+        "updateError": "Přílohu se nepodařilo aktualizovat. Zkuste to prosím znovu.",
+        "deleteError": "Přílohu se nepodařilo smazat. Zkuste to prosím znovu."
+      }
+    }
   },
   "nav": {
     "sections": {
@@ -3007,6 +3049,15 @@
       "admin": {
         "backfillFailed": "Backfill selhal. Zkuste to prosím znovu.",
         "adminOnly": "Pouze administrátor."
+      },
+      "attachment": {
+        "fetchFailed": "Načtení příloh selhalo. Zkuste to prosím znovu.",
+        "createFailed": "Vytvoření přílohy selhalo. Zkuste to prosím znovu.",
+        "updateFailed": "Aktualizace přílohy selhala. Zkuste to prosím znovu.",
+        "deleteFailed": "Smazání přílohy selhalo. Zkuste to prosím znovu.",
+        "notFound": "Příloha nebyla nalezena.",
+        "labelRequired": "Název přílohy je povinný.",
+        "urlRequired": "URL odkaz je povinný."
       }
     }
   },

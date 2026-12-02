@@ -38,7 +38,49 @@
       "mapUrl": "Vị trí trên bản đồ",
       "addressMap": "Xem trên bản đồ"
     },
-    "invoiceLink": "Liên kết"
+    "invoiceLink": "Liên kết",
+    "attachments": {
+      "title": "Tệp đính kèm dự án",
+      "add": "Thêm tệp đính kèm",
+      "edit": "Chỉnh sửa tệp đính kèm",
+      "delete": "Xóa tệp đính kèm",
+      "version": "phiên bản",
+      "current": "hiện tại",
+      "restore": "Khôi phục",
+      "noAttachments": "Chưa có tệp đính kèm nào.",
+      "history": "Lịch sử phiên bản",
+      "deleteConfirm": "Bạn có chắc muốn xóa tệp đính kèm này?",
+      "categories": {
+        "study": "Nghiên cứu kiến trúc",
+        "documentation": "Tài liệu dự án",
+        "map": "Vị trí trên bản đồ",
+        "kitchen_layout": "Bố trí bếp",
+        "bathroom_layout": "Bố trí phòng tắm",
+        "electrical_layout": "Điện",
+        "plumbing_waste": "Xả thải",
+        "plumbing_water": "Cấp nước",
+        "data_layout": "Mạng dữ liệu",
+        "heating_layout": "Sưởi",
+        "other": "Khác"
+      },
+      "label": {
+        "category": "Danh mục",
+        "name": "Tên",
+        "url": "URL"
+      },
+      "placeholder": {
+        "name": "vd. Bố trí bếp — phiên bản 2",
+        "url": "https://drive.google.com/..."
+      },
+      "toasts": {
+        "createSuccess": "Đã thêm tệp đính kèm.",
+        "updateSuccess": "Đã cập nhật tệp đính kèm.",
+        "deleteSuccess": "Đã xóa tệp đính kèm.",
+        "createError": "Không thể thêm tệp đính kèm. Vui lòng thử lại.",
+        "updateError": "Không thể cập nhật tệp đính kèm. Vui lòng thử lại.",
+        "deleteError": "Không thể xóa tệp đính kèm. Vui lòng thử lại."
+      }
+    }
   },
   "nav": {
     "sections": {
@@ -3007,6 +3049,15 @@
       "admin": {
         "backfillFailed": "Backfill thất bại. Vui lòng thử lại.",
         "adminOnly": "Chỉ quản trị viên."
+      },
+      "attachment": {
+        "fetchFailed": "Không thể tải tệp đính kèm. Vui lòng thử lại.",
+        "createFailed": "Không thể tạo tệp đính kèm. Vui lòng thử lại.",
+        "updateFailed": "Không thể cập nhật tệp đính kèm. Vui lòng thử lại.",
+        "deleteFailed": "Không thể xóa tệp đính kèm. Vui lòng thử lại.",
+        "notFound": "Không tìm thấy tệp đính kèm.",
+        "labelRequired": "Tên tệp đính kèm là bắt buộc.",
+        "urlRequired": "URL là bắt buộc."
       }
     }
   },

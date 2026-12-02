@@ -1,6 +1,19 @@
 "use client";
 
-import { ExternalLink as ExternalLinkIcon, MapPin, FileText, Compass } from "lucide-react";
+import {
+  ExternalLink as ExternalLinkIcon,
+  MapPin,
+  FileText,
+  Compass,
+  UtensilsCrossed,
+  Bath,
+  Zap,
+  Pipette,
+  Droplets,
+  Network,
+  Thermometer,
+  Paperclip,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
 
@@ -16,13 +29,40 @@ import { useTranslations } from "next-intl";
 // If `label` is provided explicitly, it overrides the i18n label.
 // ============================================================
 
-type LinkType = "study" | "documentation" | "map" | "custom";
+type LinkType =
+  | "study" | "documentation" | "map" | "custom"
+  | "kitchen_layout" | "bathroom_layout" | "electrical_layout"
+  | "plumbing_waste" | "plumbing_water" | "data_layout"
+  | "heating_layout" | "other";
 
 const ICON_MAP: Record<LinkType, typeof ExternalLinkIcon> = {
   study: Compass,
   documentation: FileText,
   map: MapPin,
+  kitchen_layout: UtensilsCrossed,
+  bathroom_layout: Bath,
+  electrical_layout: Zap,
+  plumbing_waste: Pipette,
+  plumbing_water: Droplets,
+  data_layout: Network,
+  heating_layout: Thermometer,
+  other: Paperclip,
   custom: ExternalLinkIcon,
+};
+
+const I18N_KEY_MAP: Record<LinkType, string | null> = {
+  study: "studyUrl",
+  documentation: "documentationUrl",
+  map: "mapUrl",
+  kitchen_layout: "kitchen_layout",
+  bathroom_layout: "bathroom_layout",
+  electrical_layout: "electrical_layout",
+  plumbing_waste: "plumbing_waste",
+  plumbing_water: "plumbing_water",
+  data_layout: "data_layout",
+  heating_layout: "heating_layout",
+  other: "other",
+  custom: null,
 };
 
 export function ExternalLinkButton({
@@ -39,9 +79,18 @@ export function ExternalLinkButton({
   size?: "xs" | "sm" | "md";
 }) {
   const t = useTranslations("common.links");
+  const tAttachments = useTranslations("common.attachments.categories");
 
   const Icon = ICON_MAP[type];
-  const displayLabel = label ?? (type === "custom" ? undefined : t(type === "study" ? "studyUrl" : type === "documentation" ? "documentationUrl" : "mapUrl"));
+  const i18nKey = I18N_KEY_MAP[type];
+
+  // For study/documentation/map, use common.links.*
+  // For attachment categories, use common.attachments.categories.*
+  const displayLabel = label ?? (i18nKey === null
+    ? undefined
+    : type === "study" || type === "documentation" || type === "map"
+      ? t(i18nKey as "studyUrl" | "documentationUrl" | "mapUrl")
+      : tAttachments(type as "kitchen_layout" | "bathroom_layout" | "electrical_layout" | "plumbing_waste" | "plumbing_water" | "data_layout" | "heating_layout" | "other"));
 
   const sizeClasses = {
     xs: "h-7 px-2 type-label gap-1",

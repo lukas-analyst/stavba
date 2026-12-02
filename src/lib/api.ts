@@ -1330,3 +1330,93 @@ export function useDeleteNote(projectId: string) {
     },
   });
 }
+
+// ===== Project Attachments =====
+
+export type AttachmentVersion = {
+  id: string;
+  version: number;
+  url: string;
+  createdBy: string | null;
+  createdAt: string;
+};
+
+export type ProjectAttachment = {
+  id: string;
+  projectId: string;
+  category: string;
+  label: string;
+  url: string;
+  version: number;
+  createdBy: string | null;
+  sortOrder: number;
+  createdAt: string;
+  updatedAt: string;
+  versions: AttachmentVersion[];
+};
+
+export function useProjectAttachments(projectId: string | null) {
+  return useQuery<ProjectAttachment[]>({
+    queryKey: ["attachments", projectId],
+    staleTime: 30 * 1000,
+    queryFn: async () => {
+      const res = await fetch(`/api/projects/${projectId}/attachments`);
+      if (!res.ok) throw new Error("Failed to load attachments");
+      return res.json();
+    },
+    enabled: !!projectId,
+  });
+}
+
+export function useCreateAttachment(projectId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    onSettled: () => qc.invalidateQueries({ queryKey: ["attachments", projectId] }),
+    mutationFn: async (data: { category: string; label: string; url: string }) => {
+      const res = await fetch(`/api/projects/${projectId}/attachments`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || "Failed to create attachment");
+      }
+      return res.json();
+    },
+  });
+}
+
+export function useUpdateAttachment(projectId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    onSettled: () => qc.invalidateQueries({ queryKey: ["attachments", projectId] }),
+    mutationFn: async ({ id, data }: { id: string; data: Partial<{ label: string; category: string; url: string; sortOrder: number }> }) => {
+      const res = await fetch(`/api/attachments/${id}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(data),
+      });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || "Failed to update attachment");
+      }
+      return res.json();
+    },
+  });
+}
+
+export function useDeleteAttachment(projectId: string) {
+  const qc = useQueryClient();
+  return useMutation({
+    onSettled: () => qc.invalidateQueries({ queryKey: ["attachments", projectId] }),
+    mutationFn: async (id: string) => {
+      const res = await fetch(`/api/attachments/${id}`, { method: "DELETE" });
+      if (!res.ok) {
+        const err = await res.json().catch(() => ({}));
+        throw new Error(err.error || "Failed to delete attachment");
+      }
+      return res.json();
+    },
+  });
+}

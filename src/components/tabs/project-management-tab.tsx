@@ -46,6 +46,7 @@ import { useState } from "react";
 import { PdfExportDialog } from "@/components/pdf-export-dialog";
 import { ProjectInfoCard } from "./management/project-info-card";
 import { PropertyMetadataCard } from "./management/property-metadata-card";
+import { AttachmentList } from "./management/attachment-list";
 import { SharingSection } from "./management/sharing-section";
 import { EnhancedAuditLog } from "./management/enhanced-audit-log";
 import { DeleteProjectButton } from "./management/delete-project-button";
@@ -231,6 +232,14 @@ export function ProjectManagementTab({ projectId }: { projectId: string }) {
         project={project}
         updateProject={updateProject}
         readOnly={!canEditProject}
+      />
+
+      {/* ===== Project Attachments — plánovací přílohy (rozvržení,
+          rozvody, dokumenty) s verzováním. Editor+ může přidávat/
+          upravovat/mazat. ===== */}
+      <AttachmentList
+        projectId={projectId}
+        canEdit={canEditProject}
       />
 
       {/* ===== Sharing & Permissions ===== */}

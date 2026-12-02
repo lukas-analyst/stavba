@@ -2,7 +2,7 @@
 
 import { useMemo } from "react";
 import { useTranslations } from "next-intl";
-import { useDashboard, useSpendingTrend, useProjects } from "@/lib/api";
+import { useDashboard, useSpendingTrend, useProjects, useProjectAttachments } from "@/lib/api";
 import {
   Card,
   CardContent,
@@ -102,6 +102,7 @@ export function DashboardTab({ projectId }: { projectId: string }) {
   const { data, isLoading, isError, refetch } = useDashboard(projectId);
   const { data: trend } = useSpendingTrend(projectId);
   const { data: projects } = useProjects();
+  const { data: attachments } = useProjectAttachments(projectId);
   const setActiveTab = useAppStore((s) => s.setActiveTab);
   const setBudgetFilter = useAppStore((s) => s.setBudgetFilter);
   const t = useTranslations("tabs.dashboard");
@@ -296,14 +297,25 @@ export function DashboardTab({ projectId }: { projectId: string }) {
             </a>
           );
         })()}
-        {(project.studyUrl || project.documentationUrl) && (
+        {(project.studyUrl || project.documentationUrl || (attachments && attachments.length > 0)) && (
           <div className="flex flex-wrap items-center gap-2 pt-1">
+            {/* Stará URL pole — backward compat (zobrazeny jen pokud nebyly migrovány) */}
             {project.studyUrl && (
               <ExternalLinkButton href={project.studyUrl} type="study" size="xs" />
             )}
             {project.documentationUrl && (
               <ExternalLinkButton href={project.documentationUrl} type="documentation" size="xs" />
             )}
+            {/* Nové přílohy z project_attachments tabulky */}
+            {attachments?.map((att) => (
+              <ExternalLinkButton
+                key={att.id}
+                href={att.url}
+                type={att.category as never}
+                label={att.label}
+                size="xs"
+              />
+            ))}
           </div>
         )}
       </div>

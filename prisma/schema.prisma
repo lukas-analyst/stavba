@@ -112,6 +112,10 @@ model User {
   // Relations — PDF export templates saved by this user
   exportTemplates ExportTemplate[]
 
+  // Relations — project attachments created/updated by this user
+  attachmentsCreated    ProjectAttachment[]
+  attachmentVersionsCreated ProjectAttachmentVersion[]
+
   @@map("users")
 }
 
@@ -233,6 +237,7 @@ model Project {
   noteEntries Note[]
   members     ProjectMember[]
   invitations ProjectInvitation[]
+  attachments ProjectAttachment[]
 
   @@index([ownerId])
   @@index([status])
@@ -895,3 +900,68 @@ model ExportTemplate {
   @@map("export_templates")
 }
 
+
+
+// =====================================================================
+// ProjectAttachment — plánovací přílohy projektu
+// ---------------------------------------------------------------------
+// Umožňuje přidat ke každému projektu více příloh (URL odkazů) s
+// kategorií, vlastním názvem a verzováním. Kategorie jsou předdefinované
+// a překládají se přes i18n (v UI, ne v DB).
+//
+// Migrace: stará URL pole (studyUrl, documentationUrl, mapUrl) v Project
+// modelu zůstávají v DB, ale UI používá novou tabulku project_attachments.
+// =====================================================================
+
+model ProjectAttachment {
+  id          String   @id @default(cuid())
+  /// FK to Project
+  projectId   String
+  project     Project  @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  /// Kategorie — předdefinovaný ID:
+  /// "study", "documentation", "map", "kitchen_layout", "bathroom_layout",
+  /// "electrical_layout", "plumbing_waste", "plumbing_water",
+  /// "data_layout", "heating_layout", "other"
+  category    String   @default("other")
+  /// Uživatelský název (např. "Rozvržení kuchyně — verze 2")
+  label       String
+  /// Aktuální URL (nejnovější verze)
+  url         String
+  /// Verze přílohy (inkrementální — 1, 2, 3, ...)
+  version     Int      @default(1)
+  /// FK to User — kdo vytvořil/aktualizoval (pro audit)
+  createdBy   String?
+  createdUser User?    @relation(fields: [createdBy], references: [id], onDelete: SetNull)
+  /// Manual sort order (pro drag-and-drop reordering v UI)
+  sortOrder   Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+  /// Verze historie (1:N — každá příloha má N verzí)
+  versions    ProjectAttachmentVersion[]
+
+  @@index([projectId])
+  @@index([projectId, category])
+  @@index([sortOrder])
+  @@map("project_attachments")
+}
+
+/// Historie verzí přílohy — každá aktualizace URL vytvoří nový záznam
+model ProjectAttachmentVersion {
+  id           String   @id @default(cuid())
+  /// FK to ProjectAttachment
+  attachmentId String
+  attachment   ProjectAttachment @relation(fields: [attachmentId], references: [id], onDelete: Cascade)
+  /// Číslo verze (1, 2, 3, ...)
+  version      Int
+  /// URL v této verzi
+  url          String
+  /// FK to User — kdo vytvořil tuto verzi
+  createdBy    String?
+  createdUser  User?    @relation(fields: [createdBy], references: [id], onDelete: SetNull)
+  /// Kdy byla tato verze vytvořena
+  createdAt    DateTime @default(now())
+
+  @@index([attachmentId])
+  @@index([version])
+  @@map("project_attachment_versions")
+}

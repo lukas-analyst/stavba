@@ -38,7 +38,49 @@
       "mapUrl": "Posizione sulla mappa",
       "addressMap": "Vedi sulla mappa"
     },
-    "invoiceLink": "Collegamento"
+    "invoiceLink": "Collegamento",
+    "attachments": {
+      "title": "Allegati del progetto",
+      "add": "Aggiungi allegato",
+      "edit": "Modifica allegato",
+      "delete": "Elimina allegato",
+      "version": "versione",
+      "current": "attuale",
+      "restore": "Ripristina",
+      "noAttachments": "Nessun allegato.",
+      "history": "Cronologia versioni",
+      "deleteConfirm": "Eliminare questo allegato?",
+      "categories": {
+        "study": "Studio architettonico",
+        "documentation": "Documentazione del progetto",
+        "map": "Posizione sulla mappa",
+        "kitchen_layout": "Layout cucina",
+        "bathroom_layout": "Layout bagno",
+        "electrical_layout": "Impianto elettrico",
+        "plumbing_waste": "Scarichi",
+        "plumbing_water": "Idraulica",
+        "data_layout": "Cablaggio dati",
+        "heating_layout": "Riscaldamento",
+        "other": "Altro"
+      },
+      "label": {
+        "category": "Categoria",
+        "name": "Nome",
+        "url": "URL"
+      },
+      "placeholder": {
+        "name": "es. Layout cucina — versione 2",
+        "url": "https://drive.google.com/..."
+      },
+      "toasts": {
+        "createSuccess": "Allegato aggiunto.",
+        "updateSuccess": "Allegato aggiornato.",
+        "deleteSuccess": "Allegato eliminato.",
+        "createError": "Impossibile aggiungere l'allegato. Riprova.",
+        "updateError": "Impossibile aggiornare l'allegato. Riprova.",
+        "deleteError": "Impossibile eliminare l'allegato. Riprova."
+      }
+    }
   },
   "nav": {
     "sections": {
@@ -3007,6 +3049,15 @@
       "admin": {
         "backfillFailed": "Backfill non riuscito. Riprova.",
         "adminOnly": "Solo amministratore."
+      },
+      "attachment": {
+        "fetchFailed": "Impossibile caricare gli allegati. Riprova.",
+        "createFailed": "Impossibile creare l'allegato. Riprova.",
+        "updateFailed": "Impossibile aggiornare l'allegato. Riprova.",
+        "deleteFailed": "Impossibile eliminare l'allegato. Riprova.",
+        "notFound": "Allegato non trovato.",
+        "labelRequired": "Il nome dell'allegato è obbligatorio.",
+        "urlRequired": "L'URL è obbligatorio."
       }
     }
   },

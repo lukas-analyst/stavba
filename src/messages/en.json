@@ -38,7 +38,49 @@
       "mapUrl": "Location on Map",
       "addressMap": "Show on map"
     },
-    "invoiceLink": "Link"
+    "invoiceLink": "Link",
+    "attachments": {
+      "title": "Project attachments",
+      "add": "Add attachment",
+      "edit": "Edit attachment",
+      "delete": "Delete attachment",
+      "version": "version",
+      "current": "current",
+      "restore": "Restore",
+      "noAttachments": "No attachments added yet.",
+      "history": "Version history",
+      "deleteConfirm": "Are you sure you want to delete this attachment?",
+      "categories": {
+        "study": "Architectural study",
+        "documentation": "Project documentation",
+        "map": "Location on map",
+        "kitchen_layout": "Kitchen layout",
+        "bathroom_layout": "Bathroom layout",
+        "electrical_layout": "Electrical layout",
+        "plumbing_waste": "Waste plumbing",
+        "plumbing_water": "Water plumbing",
+        "data_layout": "Data layout",
+        "heating_layout": "Heating layout",
+        "other": "Other"
+      },
+      "label": {
+        "category": "Category",
+        "name": "Name",
+        "url": "URL link"
+      },
+      "placeholder": {
+        "name": "e.g. Kitchen layout — version 2",
+        "url": "https://drive.google.com/..."
+      },
+      "toasts": {
+        "createSuccess": "Attachment added.",
+        "updateSuccess": "Attachment updated.",
+        "deleteSuccess": "Attachment deleted.",
+        "createError": "Failed to add attachment. Please try again.",
+        "updateError": "Failed to update attachment. Please try again.",
+        "deleteError": "Failed to delete attachment. Please try again."
+      }
+    }
   },
   "nav": {
     "sections": {
@@ -3007,6 +3049,15 @@
       "admin": {
         "backfillFailed": "Backfill failed. Please try again.",
         "adminOnly": "Admin only."
+      },
+      "attachment": {
+        "fetchFailed": "Failed to load attachments. Please try again.",
+        "createFailed": "Failed to create attachment. Please try again.",
+        "updateFailed": "Failed to update attachment. Please try again.",
+        "deleteFailed": "Failed to delete attachment. Please try again.",
+        "notFound": "Attachment not found.",
+        "labelRequired": "Attachment name is required.",
+        "urlRequired": "URL is required."
       }
     }
   },
