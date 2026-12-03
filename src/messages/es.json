@@ -80,6 +80,15 @@
         "updateError": "No se pudo actualizar el adjunto. Inténtelo de nuevo.",
         "deleteError": "No se pudo eliminar el adjunto. Inténtelo de nuevo."
       }
+    },
+    "invitations": {
+      "title": "Invitaciones",
+      "pending": "Tienes {count} invitaciones pendientes",
+      "accept": "Aceptar",
+      "reject": "Rechazar",
+      "noPending": "No hay invitaciones pendientes",
+      "accepted": "Invitación aceptada",
+      "rejected": "Invitación rechazada"
     }
   },
   "nav": {
@@ -2723,6 +2732,24 @@
           "soon": "Próximamente",
           "waiting": "En espera"
         }
+      },
+      "budget": {
+        "title": "Partidas presupuestarias",
+        "description": "Partidas presupuestarias agrupadas por categoría — solo lectura",
+        "column": {
+          "item": "Partida",
+          "phase": "Fase",
+          "plan": "Plan",
+          "actual": "Real",
+          "status": "Estado"
+        },
+        "status": {
+          "completed": "Completado",
+          "pending": "Pendiente",
+          "rejected": "Rechazado"
+        },
+        "required": "Obligatorio",
+        "empty": "No hay partidas presupuestarias que mostrar."
       },
       "footer": "Esta es una vista simplificada, de solo lectura, de un proyecto público. Para editar y acceder a todas las funciones, inicia sesión o abre el proyecto en la app.",
       "notFound": {

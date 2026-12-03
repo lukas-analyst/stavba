@@ -44,6 +44,7 @@ import {
 import { NewProjectDialog } from "@/components/new-project-dialog";
 import { GlobalSearchDialog } from "@/components/global-search-dialog";
 import { LanguageSwitcher } from "@/components/language-switcher";
+import { PendingInvitations } from "@/components/pending-invitations";
 import { useTranslations } from "next-intl";
 import { formatCzk, STATUS_LABELS } from "@/lib/format";
 import { cn } from "@/lib/utils";
@@ -426,6 +427,12 @@ export function TopBar() {
             </span>
           </button>
         )}
+
+        {/* Pending invitations — Bell icon with numeric badge.
+            Renders only when the user is authenticated AND has at least
+            one pending invitation; otherwise the component returns null
+            (no layout shift). Sits just left of the language switcher. */}
+        <PendingInvitations />
 
         {/* Language switcher (flag icon) — visible on ALL screen sizes.
             Sits just left of the account avatar. Uses SVG flags (not emoji)

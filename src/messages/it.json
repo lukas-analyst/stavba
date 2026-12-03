@@ -80,6 +80,15 @@
         "updateError": "Impossibile aggiornare l'allegato. Riprova.",
         "deleteError": "Impossibile eliminare l'allegato. Riprova."
       }
+    },
+    "invitations": {
+      "title": "Inviti",
+      "pending": "Hai {count} inviti in sospeso",
+      "accept": "Accetta",
+      "reject": "Rifiuta",
+      "noPending": "Nessun invito in sospeso",
+      "accepted": "Invito accettato",
+      "rejected": "Invito rifiutato"
     }
   },
   "nav": {
@@ -2723,6 +2732,24 @@
           "soon": "A breve",
           "waiting": "In attesa"
         }
+      },
+      "budget": {
+        "title": "Voci di budget",
+        "description": "Voci di budget raggruppate per categoria — sola lettura",
+        "column": {
+          "item": "Voce",
+          "phase": "Fase",
+          "plan": "Piano",
+          "actual": "Effettivo",
+          "status": "Stato"
+        },
+        "status": {
+          "completed": "Completato",
+          "pending": "In attesa",
+          "rejected": "Rifiutato"
+        },
+        "required": "Obbligatorio",
+        "empty": "Nessuna voce di budget da mostrare."
       },
       "footer": "Questa è una visualizzazione semplificata, in sola lettura, di un progetto pubblico. Per modificare e accedere a tutte le funzionalità, accedi o apri il progetto nell'app.",
       "notFound": {

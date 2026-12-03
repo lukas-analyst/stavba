@@ -80,6 +80,15 @@
         "updateError": "Nem sikerült frissíteni a mellékletet. Próbálja újra.",
         "deleteError": "Nem sikerült törölni a mellékletet. Próbálja újra."
       }
+    },
+    "invitations": {
+      "title": "Meghívók",
+      "pending": "{count} függőben lévő meghívója van",
+      "accept": "Elfogad",
+      "reject": "Elutasít",
+      "noPending": "Nincsenek függőben lévő meghívók",
+      "accepted": "Meghívó elfogadva",
+      "rejected": "Meghívó elutasítva"
     }
   },
   "nav": {
@@ -2723,6 +2732,24 @@
           "soon": "Hamarosan",
           "waiting": "Várakozik"
         }
+      },
+      "budget": {
+        "title": "Költségvetési tételek",
+        "description": "Költségvetési tételek kategóriák szerint csoportosítva — csak olvasható",
+        "column": {
+          "item": "Tétel",
+          "phase": "Fázis",
+          "plan": "Terv",
+          "actual": "Tényleges",
+          "status": "Státusz"
+        },
+        "status": {
+          "completed": "Kész",
+          "pending": "Függőben",
+          "rejected": "Elutasítva"
+        },
+        "required": "Kötelező",
+        "empty": "Nincsenek megjeleníthető költségvetési tételek."
       },
       "footer": "Ez egy nyilvános projekt egyszerűsített, csak olvasható nézete. A szerkesztéshez és a teljes funkciók eléréséhez jelentkezzen be, vagy nyissa meg a projektet az alkalmazásban.",
       "notFound": {

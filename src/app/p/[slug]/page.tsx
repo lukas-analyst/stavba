@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { Fragment, useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
@@ -19,6 +19,8 @@ import {
   Wallet,
   Clock,
   CheckCircle2,
+  Circle,
+  XCircle,
   Loader2,
   Lock,
   LogIn,
@@ -35,6 +37,7 @@ import {
   type PhaseId,
   type StatusId,
 } from "@/lib/format";
+import { ExternalLinkButton } from "@/components/ui/external-link-button";
 import type { Locale } from "@/i18n/config";
 import { BRAND } from "@/i18n/brand";
 import { cn } from "@/lib/utils";
@@ -103,10 +106,45 @@ type PublicPhase = {
   startingSoon: boolean;
 };
 
+type PublicBudgetItem = {
+  id: string;
+  category: string;
+  subcategory: string | null;
+  element: string | null;
+  phase: string;
+  planCost: number | null;
+  planCostCurrency: string | null;
+  planCostConverted: number | null;
+  actualCost: number;
+  actualHours: number;
+  completed: boolean;
+  rejected: boolean;
+  required: boolean;
+  dateFrom: string | null;
+  dateTo: string | null;
+  planDays: number | null;
+  parentId: string | null;
+  sortOrder: number;
+};
+
+type PublicAttachment = {
+  id: string;
+  category: string;
+  label: string;
+  url: string;
+  version: number;
+  sortOrder: number;
+};
+
 type PublicResponse = {
   project: PublicProject;
   totals: PublicTotals;
   byPhase: PublicPhase[];
+  timeline?: unknown[];
+  budgetItems?: PublicBudgetItem[];
+  payments?: unknown[];
+  timeEntries?: unknown[];
+  attachments?: PublicAttachment[];
 };
 
 // Known status IDs — values stored as English IDs in the DB.
@@ -245,7 +283,7 @@ export default function PublicProjectPage({
     );
   }
 
-  const { project, totals, byPhase } = data;
+  const { project, totals, byPhase, budgetItems, attachments } = data;
   const statusId: StatusId = isKnownStatus(project.status) ? project.status : "active";
   const statusColors = STATUS_COLORS[statusId];
   const burnRate = totals.burnRate;
@@ -445,12 +483,230 @@ export default function PublicProjectPage({
           </CardContent>
         </Card>
 
+        {/* === Budget items table (read-only, grouped by category) === */}
+        <PublicBudgetTable items={budgetItems} locale={locale} />
+
+        {/* === Attachments (read-only pills) === */}
+        {attachments && attachments.length > 0 && (
+          <PublicAttachmentsCard attachments={attachments} />
+        )}
+
         {/* Footer note */}
         <p className="mt-6 text-center type-label text-muted-foreground">
           {t("footer")}
         </p>
       </main>
     </div>
+  );
+}
+
+// =====================================================================
+// PublicBudgetTable — read-only budget items grouped by category
+// ---------------------------------------------------------------------
+// Mirrors the visual style of the Phase table above (Card + table +
+// type-body cells). Items are grouped by `category` and rendered as
+// section headers (similar to the budget tab's category cards).
+//
+// Top-level rows only — children (parentId !== null) are skipped to
+// avoid double-counting (the budget tab uses the same convention).
+// =====================================================================
+function PublicBudgetTable({
+  items,
+  locale,
+}: {
+  items: PublicBudgetItem[] | undefined;
+  locale: Locale;
+}) {
+  const t = useTranslations("public.project");
+
+  // Filter to top-level items only (parentId === null) — matches the
+  // budget tab convention so parent + child rows aren't both shown.
+  const topLevel = (items ?? []).filter((it) => !it.parentId);
+
+  // Group by category preserving first-seen order.
+  const grouped: { category: string; items: PublicBudgetItem[] }[] = [];
+  const seen = new Set<string>();
+  for (const it of topLevel) {
+    const cat = it.category || "—";
+    if (!seen.has(cat)) {
+      seen.add(cat);
+      grouped.push({ category: cat, items: [] });
+    }
+    grouped[grouped.length - 1].items.push(it);
+  }
+
+  return (
+    <Card className="mt-6">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          {t("budget.title")}
+        </CardTitle>
+        <CardDescription>
+          {t("budget.description")}
+        </CardDescription>
+      </CardHeader>
+      <CardContent className="p-0">
+        <div className="overflow-x-auto">
+          <table className="w-full type-body">
+            <thead>
+              <tr className="border-b bg-surface-container-low">
+                <th className="px-4 py-3 text-left font-medium text-on-surface-variant">{t("budget.column.item")}</th>
+                <th className="px-4 py-3 text-left font-medium text-on-surface-variant">{t("budget.column.phase")}</th>
+                <th className="px-4 py-3 text-right font-medium text-on-surface-variant">{t("budget.column.plan")}</th>
+                <th className="px-4 py-3 text-right font-medium text-on-surface-variant">{t("budget.column.actual")}</th>
+                <th className="px-4 py-3 text-center font-medium text-on-surface-variant">{t("budget.column.status")}</th>
+              </tr>
+            </thead>
+            <tbody>
+              {grouped.length === 0 ? (
+                <tr>
+                  <td colSpan={5} className="px-4 py-8 text-center text-muted-foreground">
+                    {t("budget.empty")}
+                  </td>
+                </tr>
+              ) : (
+                grouped.map((group) => (
+                  <Fragment key={group.category}>
+                    {/* Category section header */}
+                    <tr className="border-b bg-surface-container-lowest">
+                      <td
+                        colSpan={5}
+                        className="px-4 py-2 type-label font-semibold uppercase tracking-wide text-on-surface-variant"
+                      >
+                        {group.category}
+                      </td>
+                    </tr>
+                    {group.items.map((it) => (
+                      <PublicBudgetRow
+                        key={it.id}
+                        item={it}
+                        locale={locale}
+                      />
+                    ))}
+                  </Fragment>
+                ))
+              )}
+            </tbody>
+          </table>
+        </div>
+      </CardContent>
+    </Card>
+  );
+}
+
+function PublicBudgetRow({
+  item,
+  locale,
+}: {
+  item: PublicBudgetItem;
+  locale: Locale;
+}) {
+  const t = useTranslations("public.project");
+  const tPhases = useTranslations("phases");
+  const phaseId: PhaseId = normalizePhase(item.phase);
+  const name = item.subcategory || item.element || item.category || "—";
+  const plan = item.planCostConverted ?? item.planCost;
+
+  let statusIcon: React.ReactNode;
+  let statusLabel: string;
+  if (item.rejected) {
+    statusIcon = <XCircle className="h-4 w-4 text-danger" />;
+    statusLabel = t("budget.status.rejected");
+  } else if (item.completed) {
+    statusIcon = <CheckCircle2 className="h-4 w-4 text-success" />;
+    statusLabel = t("budget.status.completed");
+  } else {
+    statusIcon = <Circle className="h-4 w-4 text-muted-foreground" />;
+    statusLabel = t("budget.status.pending");
+  }
+
+  return (
+    <tr className="border-b">
+      <td className="px-4 py-3">
+        <div className="flex items-center gap-2">
+          <span className="font-medium">{name}</span>
+          {item.required && (
+            <Badge variant="outline" className="type-label-sm text-muted-foreground">
+              {t("budget.required")}
+            </Badge>
+          )}
+        </div>
+      </td>
+      <td className="px-4 py-3">
+        <div className="flex items-center gap-2">
+          <span
+            className={cn(
+              "h-2.5 w-2.5 shrink-0 rounded-full",
+              PHASE_DOT_COLORS[phaseId] ?? "bg-muted-foreground",
+            )}
+          />
+          <span className="text-on-surface-variant">{tPhases(phaseId)}</span>
+        </div>
+      </td>
+      <td className="px-4 py-3 text-right tabular-nums text-on-surface-variant">
+        {plan === null ? "—" : formatCzk(plan, locale)}
+      </td>
+      <td className="px-4 py-3 text-right font-semibold tabular-nums">
+        {formatCzk(item.actualCost, locale)}
+      </td>
+      <td className="px-4 py-3 text-center">
+        <div className="inline-flex items-center gap-1.5 type-label text-on-surface-variant">
+          {statusIcon}
+          <span className="sr-only">{statusLabel}</span>
+        </div>
+      </td>
+    </tr>
+  );
+}
+
+// =====================================================================
+// PublicAttachmentsCard — read-only list of project attachments
+// ---------------------------------------------------------------------
+// Renders each attachment as an ExternalLinkButton pill (icon + label
+// pulled from i18n key `common.attachments.categories.*` inside the
+// ExternalLinkButton component). Only shown if the API returned any.
+// =====================================================================
+function PublicAttachmentsCard({
+  attachments,
+}: {
+  attachments: PublicAttachment[];
+}) {
+  const t = useTranslations("common.attachments");
+  return (
+    <Card className="mt-6">
+      <CardHeader>
+        <CardTitle className="flex items-center gap-2">
+          {t("title")}
+        </CardTitle>
+        <CardDescription>
+          {attachments.length} {attachments.length === 1 ? t("version") : t("title").toLowerCase()}
+        </CardDescription>
+      </CardHeader>
+      <CardContent>
+        <div className="flex flex-wrap gap-2">
+          {attachments.map((att) => {
+            // Map attachment category to ExternalLinkButton's `type`
+            // union. Unknown categories fall back to "other".
+            const knownTypes = [
+              "study", "documentation", "map", "kitchen_layout",
+              "bathroom_layout", "electrical_layout", "plumbing_waste",
+              "plumbing_water", "data_layout", "heating_layout", "other",
+            ] as const;
+            const type = (knownTypes as readonly string[]).includes(att.category)
+              ? (att.category as (typeof knownTypes)[number])
+              : "other";
+            return (
+              <ExternalLinkButton
+                key={att.id}
+                href={att.url}
+                type={type}
+                label={att.label || att.category}
+              />
+            );
+          })}
+        </div>
+      </CardContent>
+    </Card>
   );
 }
 

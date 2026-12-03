@@ -80,6 +80,15 @@
         "updateError": "Không thể cập nhật tệp đính kèm. Vui lòng thử lại.",
         "deleteError": "Không thể xóa tệp đính kèm. Vui lòng thử lại."
       }
+    },
+    "invitations": {
+      "title": "Lời mời",
+      "pending": "Bạn có {count} lời mời đang chờ",
+      "accept": "Chấp nhận",
+      "reject": "Từ chối",
+      "noPending": "Không có lời mời nào đang chờ",
+      "accepted": "Đã chấp nhận lời mời",
+      "rejected": "Đã từ chối lời mời"
     }
   },
   "nav": {
@@ -2723,6 +2732,24 @@
           "soon": "Sắp tới",
           "waiting": "Đang chờ"
         }
+      },
+      "budget": {
+        "title": "Hạng mục ngân sách",
+        "description": "Các hạng mục ngân sách được nhóm theo danh mục — chỉ xem",
+        "column": {
+          "item": "Hạng mục",
+          "phase": "Giai đoạn",
+          "plan": "Kế hoạch",
+          "actual": "Thực tế",
+          "status": "Trạng thái"
+        },
+        "status": {
+          "completed": "Hoàn thành",
+          "pending": "Đang chờ",
+          "rejected": "Đã từ chối"
+        },
+        "required": "Bắt buộc",
+        "empty": "Không có hạng mục ngân sách nào để hiển thị."
       },
       "footer": "Đây là chế độ xem rút gọn, chỉ đọc của dự án công khai. Để chỉnh sửa và truy cập đầy đủ tính năng, vui lòng đăng nhập hoặc mở dự án trong ứng dụng.",
       "notFound": {

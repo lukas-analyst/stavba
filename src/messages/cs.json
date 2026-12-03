@@ -80,6 +80,15 @@
         "updateError": "Přílohu se nepodařilo aktualizovat. Zkuste to prosím znovu.",
         "deleteError": "Přílohu se nepodařilo smazat. Zkuste to prosím znovu."
       }
+    },
+    "invitations": {
+      "title": "Pozvánky",
+      "pending": "Máte {count} čekající pozvánky",
+      "accept": "Přijmout",
+      "reject": "Odmítnout",
+      "noPending": "Žádné čekající pozvánky",
+      "accepted": "Pozvánka přijata",
+      "rejected": "Pozvánka odmítnuta"
     }
   },
   "nav": {
@@ -2723,6 +2732,24 @@
           "soon": "Brzy",
           "waiting": "Čeká"
         }
+      },
+      "budget": {
+        "title": "Rozpočtové položky",
+        "description": "Položky rozpočtu seskupené dle kategorie — pouze pro čtení",
+        "column": {
+          "item": "Položka",
+          "phase": "Fáze",
+          "plan": "Plán",
+          "actual": "Skutečnost",
+          "status": "Stav"
+        },
+        "status": {
+          "completed": "Hotovo",
+          "pending": "Čeká",
+          "rejected": "Odmítnuto"
+        },
+        "required": "Povinné",
+        "empty": "Žádné položky rozpočtu k zobrazení."
       },
       "footer": "Toto je zjednodušené, pouze pro čtení zobrazení veřejného projektu. Pro úpravy a kompletní funkce se přihlaste nebo otevřete projekt v aplikaci.",
       "notFound": {

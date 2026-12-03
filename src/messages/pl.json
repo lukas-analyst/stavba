@@ -80,6 +80,15 @@
         "updateError": "Nie udało się zaktualizować załącznika. Spróbuj ponownie.",
         "deleteError": "Nie udało się usunąć załącznika. Spróbuj ponownie."
       }
+    },
+    "invitations": {
+      "title": "Zaproszenia",
+      "pending": "Masz {count} oczekujących zaproszeń",
+      "accept": "Akceptuj",
+      "reject": "Odrzuć",
+      "noPending": "Brak oczekujących zaproszeń",
+      "accepted": "Zaproszenie zaakceptowane",
+      "rejected": "Zaproszenie odrzucone"
     }
   },
   "nav": {
@@ -2723,6 +2732,24 @@
           "soon": "Wkrótce",
           "waiting": "Oczekuje"
         }
+      },
+      "budget": {
+        "title": "Pozycje budżetu",
+        "description": "Pozycje budżetu pogrupowane według kategorii — tylko do odczytu",
+        "column": {
+          "item": "Pozycja",
+          "phase": "Faza",
+          "plan": "Plan",
+          "actual": "Rzeczywistość",
+          "status": "Status"
+        },
+        "status": {
+          "completed": "Ukończono",
+          "pending": "Oczekuje",
+          "rejected": "Odrzucono"
+        },
+        "required": "Wymagane",
+        "empty": "Brak pozycji budżetu do wyświetlenia."
       },
       "footer": "To jest uproszczony, tylko do odczytu widok publicznego projektu. Aby edytować i uzyskać dostęp do pełnych funkcji, zaloguj się lub otwórz projekt w aplikacji.",
       "notFound": {

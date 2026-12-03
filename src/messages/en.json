@@ -80,6 +80,15 @@
         "updateError": "Failed to update attachment. Please try again.",
         "deleteError": "Failed to delete attachment. Please try again."
       }
+    },
+    "invitations": {
+      "title": "Invitations",
+      "pending": "You have {count} pending invitations",
+      "accept": "Accept",
+      "reject": "Reject",
+      "noPending": "No pending invitations",
+      "accepted": "Invitation accepted",
+      "rejected": "Invitation rejected"
     }
   },
   "nav": {
@@ -2723,6 +2732,24 @@
           "soon": "Soon",
           "waiting": "Waiting"
         }
+      },
+      "budget": {
+        "title": "Budget items",
+        "description": "Budget items grouped by category — read only",
+        "column": {
+          "item": "Item",
+          "phase": "Phase",
+          "plan": "Plan",
+          "actual": "Actual",
+          "status": "Status"
+        },
+        "status": {
+          "completed": "Completed",
+          "pending": "Pending",
+          "rejected": "Rejected"
+        },
+        "required": "Required",
+        "empty": "No budget items to show."
       },
       "footer": "This is a simplified, read-only view of a public project. To edit and access full features, sign in or open the project in the app.",
       "notFound": {
