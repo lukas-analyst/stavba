@@ -554,7 +554,7 @@
       "subtitle": "Profil, projekty, statystyki i preferencje.",
       "section": {
         "projects": "Moje projekty",
-        "users": "Zarządzanie użytkownikami",
+        "users": "Zarządzanie administratorami",
         "export": "Eksport",
         "notifications": "Powiadomienia",
         "danger": "Strefa zagrożeń"
@@ -606,8 +606,8 @@
         }
       },
       "users": {
-        "title": "Zarządzanie użytkownikami",
-        "description": "Przegląd wszystkich użytkowników instancji i ich praw administratora. Zmiany wchodzą w życie natychmiast.",
+        "title": "Zarządzanie administratorami",
+        "description": "Przegląd wszystkich administratorów instancji i ich uprawnień. Zmiany są natychmiastowe.",
         "badge": {
           "admin": "Administrator",
           "user": "Użytkownik",
@@ -623,7 +623,7 @@
         "hint": {
           "selfExcluded": "Twoje własne konto ({email}) jest wykluczone z listy — nie możesz odebrać własnych praw administratora."
         },
-        "empty": "Brak innych użytkowników do zarządzania.",
+        "empty": "Brak innych administratorów do zarządzania.",
         "toasts": {
           "cannotDemoteSelf": "Nie można odebrać własnych praw administratora",
           "promoted": "Użytkownik {name} jest teraz administratorem",
@@ -1054,13 +1054,18 @@
           "publicProject": {
             "label": "Projekt publiczny",
             "description": "Każdy z linkem może oglądać projekt (tylko do odczytu)"
+          },
+          "publicViewer": {
+            "label": "Pełny dostęp widza",
+            "description": "Niezarejestrowani użytkownicy zobaczą pełny projekt, w tym kontakty i płatności"
           }
         },
         "aria": {
           "publicToggle": "Przełącz widoczność projektu",
           "removeMember": "Usuń członka",
           "leaveProject": "Opuść projekt",
-          "revokeInvitation": "Cofnij zaproszenie"
+          "revokeInvitation": "Cofnij zaproszenie",
+          "publicViewerToggle": "Przełącz pełny dostęp widza"
         },
         "lockHint": "Tylko zarządca może zmienić widoczność projektu",
         "publicInfo": "Projekt publiczny: każdy z linkem może oglądać projekt (tylko do odczytu). Wyłącz dla prywatności.",
@@ -1144,7 +1149,9 @@
           "memberRemoved": "Członek „{name}” usunięty",
           "memberRemoveError": "Nie udało się usunąć członka — członek został przywrócony",
           "ownerChanged": "Zarządca zmieniony",
-          "ownerChangeError": "Nie udało się zmienić zarządcy"
+          "ownerChangeError": "Nie udało się zmienić zarządcy",
+          "madePublicViewer": "Pełny dostęp widza włączony",
+          "madePrivateViewer": "Pełny dostęp widza wyłączony"
         }
       },
       "auditLog": {

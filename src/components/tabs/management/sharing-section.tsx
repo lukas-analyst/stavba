@@ -104,6 +104,7 @@ export type SharingSectionProps = {
   projectSlug: string;
   projectName: string;
   isPublic: boolean;
+  isPublicViewer: boolean;
   isOwner: boolean;
   isAdmin: boolean;
   userRole: ProjectRole;
@@ -115,6 +116,7 @@ export function SharingSection({
   projectSlug,
   projectName,
   isPublic,
+  isPublicViewer,
   isOwner,
   isAdmin,
   userRole,
@@ -195,6 +197,29 @@ export function SharingSection({
               : t("toasts.madePrivate"),
           );
           trackEvent("project_share", { action: "toggle_public", isPublic: next });
+        },
+        onError: (err: unknown) => {
+          toast.error(err instanceof Error ? err.message : t("toasts.publicToggleError"));
+        },
+      },
+    );
+  };
+
+  // Toggle "full viewer" access — when enabled, unregistered users with
+  // the public link see the full project (including contacts and payments)
+  // instead of the PII-stripped default public view. Only meaningful when
+  // `isPublic` is true (UI is hidden otherwise).
+  const handleTogglePublicViewer = (next: boolean) => {
+    updateProject.mutate(
+      { isPublicViewer: next },
+      {
+        onSuccess: () => {
+          toast.success(
+            next
+              ? t("toasts.madePublicViewer")
+              : t("toasts.madePrivateViewer"),
+          );
+          trackEvent("project_share", { action: "toggle_public_viewer", isPublicViewer: next });
         },
         onError: (err: unknown) => {
           toast.error(err instanceof Error ? err.message : t("toasts.publicToggleError"));
@@ -537,6 +562,23 @@ export function SharingSection({
             aria-label={t("aria.publicToggle")}
           />
         </div>
+        {/* ===== Full viewer access toggle (only shown when isPublic is on) ===== */}
+        {isPublic && (
+          <div className="flex items-center justify-between gap-3 rounded-lg border border-outline-variant bg-surface-container-low p-6">
+            <div className="min-w-0">
+              <p className="type-body font-medium">{t("toggle.publicViewer.label")}</p>
+              <p className="type-label text-on-surface-variant">
+                {t("toggle.publicViewer.description")}
+              </p>
+            </div>
+            <Switch
+              checked={isPublicViewer}
+              onCheckedChange={handleTogglePublicViewer}
+              disabled={!canManage || updateProject.isPending}
+              aria-label={t("aria.publicViewerToggle")}
+            />
+          </div>
+        )}
         {/* Editors see a "Pouze správce" hint explaining why the Switch
             is disabled. Owners / admins don't need this. */}
         {!canManage && (

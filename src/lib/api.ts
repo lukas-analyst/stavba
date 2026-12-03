@@ -39,6 +39,7 @@ export type Project = {
   description: string | null;
   starred: boolean;
   isPublic: boolean;
+  isPublicViewer: boolean;
   ownerId: string;
   status: string;
   currency: string;

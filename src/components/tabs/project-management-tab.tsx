@@ -248,6 +248,7 @@ export function ProjectManagementTab({ projectId }: { projectId: string }) {
         projectSlug={project.slug}
         projectName={project.name}
         isPublic={project.isPublic}
+        isPublicViewer={project.isPublicViewer}
         isOwner={isOwner}
         isAdmin={isAdmin}
         userRole={userRole}

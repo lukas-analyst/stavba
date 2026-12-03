@@ -60,13 +60,18 @@ export async function GET(
 
     return NextResponse.json({
       owner: project.owner,
-      members: members.map((m) => ({
-        id: m.id,
-        role: m.role,
-        createdAt: m.createdAt,
-        updatedAt: m.updatedAt,
-        user: m.user,
-      })),
+      // Filter out the owner from the members list — they appear as
+      // `owner` above, so showing them again as a member would be
+      // confusing (e.g., owner + viewer = duplicate entry).
+      members: members
+        .filter((m) => m.userId !== project.ownerId)
+        .map((m) => ({
+          id: m.id,
+          role: m.role,
+          createdAt: m.createdAt,
+          updatedAt: m.updatedAt,
+          user: m.user,
+        })),
     });
   } catch (error) {
     console.error("GET members error:", error);

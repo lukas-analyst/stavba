@@ -44,6 +44,7 @@ const patchProjectBodySchema = z.object({
   notes: z.union([z.string(), z.null()]).optional(),
   ownerId: cuidSchema.optional(),
   isPublic: z.boolean().optional(),
+  isPublicViewer: z.boolean().optional(),
   fullAddress: optionalNullableString.optional(),
   studyUrl: optionalNullableString.optional(),
   documentationUrl: optionalNullableString.optional(),
@@ -82,6 +83,7 @@ export async function GET(
         description: true,
         starred: true,
         isPublic: true,
+        isPublicViewer: true,
         status: true,
         currency: true,
         totalBudget: true,
@@ -139,7 +141,7 @@ export async function PATCH(
     const result = await parseBody(patchProjectBodySchema, request, t);
     if (!result.success) return result.response;
     const body = result.data;
-    const { name, address, description, starred, status, currency, startDate, endDate, notes, ownerId, isPublic, fullAddress, studyUrl, documentationUrl, mapUrl, heatLoss, energyRating, floorArea, floors, propertyNote, totalBudget } = body;
+    const { name, address, description, starred, status, currency, startDate, endDate, notes, ownerId, isPublic, isPublicViewer, fullAddress, studyUrl, documentationUrl, mapUrl, heatLoss, energyRating, floorArea, floors, propertyNote, totalBudget } = body;
 
     const existing = await db.project.findUnique({ where: { id } });
     if (!existing) {
@@ -211,6 +213,7 @@ export async function PATCH(
         notes: notes !== undefined ? (typeof notes === "string" ? notes : null) : undefined,
         ownerId: ownerId !== undefined ? ownerId : undefined,
         isPublic: isPublic !== undefined ? Boolean(isPublic) : undefined,
+        isPublicViewer: isPublicViewer !== undefined ? Boolean(isPublicViewer) : undefined,
         fullAddress: fullAddress !== undefined ? fullAddress : undefined,
         studyUrl: studyUrl !== undefined ? studyUrl : undefined,
         documentationUrl: documentationUrl !== undefined ? documentationUrl : undefined,

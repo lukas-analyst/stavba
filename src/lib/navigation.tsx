@@ -61,7 +61,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "timeline", labelKey: "timeline", icon: CalendarRange, section: "organization" },
   { id: "notes", labelKey: "notes", icon: FileText, section: "organization" },
   { id: "management", labelKey: "management", icon: Settings, section: "main", minRole: "editor" },
-  { id: "telemetry", labelKey: "telemetry", icon: Activity, section: "organization", minRole: "owner" },
+  { id: "telemetry", labelKey: "telemetry", icon: Activity, section: "organization", minRole: "admin" },
 ];
 
 // Section metadata (id + i18n key + order) — used for rendering section headings.

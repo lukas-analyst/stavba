@@ -554,7 +554,7 @@
       "subtitle": "Profile, projects, stats and preferences.",
       "section": {
         "projects": "My projects",
-        "users": "User management",
+        "users": "Administrator Management",
         "export": "Export",
         "notifications": "Notifications",
         "danger": "Danger zone"
@@ -606,8 +606,8 @@
         }
       },
       "users": {
-        "title": "User management",
-        "description": "Overview of all instance users and their admin rights. Changes take effect immediately.",
+        "title": "Administrator Management",
+        "description": "Overview of all instance administrators and their permissions. Changes take effect immediately.",
         "badge": {
           "admin": "Administrator",
           "user": "User",
@@ -623,7 +623,7 @@
         "hint": {
           "selfExcluded": "Your own account ({email}) is excluded from the list — you cannot remove your own admin rights."
         },
-        "empty": "No other users to manage.",
+        "empty": "No other administrators to manage.",
         "toasts": {
           "cannotDemoteSelf": "Cannot remove your own admin rights",
           "promoted": "User {name} is now an administrator",
@@ -1054,13 +1054,18 @@
           "publicProject": {
             "label": "Public project",
             "description": "Anyone with the link can view the project (read-only)"
+          },
+          "publicViewer": {
+            "label": "Full viewer access",
+            "description": "Unregistered users will see the full project including contacts and payments"
           }
         },
         "aria": {
           "publicToggle": "Toggle project visibility",
           "removeMember": "Remove member",
           "leaveProject": "Leave project",
-          "revokeInvitation": "Revoke invitation"
+          "revokeInvitation": "Revoke invitation",
+          "publicViewerToggle": "Toggle full viewer access"
         },
         "lockHint": "Only the manager can change project visibility",
         "publicInfo": "Public project: Anyone with the link can view the project (read-only). Turn off for privacy.",
@@ -1144,7 +1149,9 @@
           "memberRemoved": "Member \"{name}\" removed",
           "memberRemoveError": "Failed to remove member — member was restored",
           "ownerChanged": "Manager changed",
-          "ownerChangeError": "Failed to change manager"
+          "ownerChangeError": "Failed to change manager",
+          "madePublicViewer": "Full viewer access enabled",
+          "madePrivateViewer": "Full viewer access disabled"
         }
       },
       "auditLog": {

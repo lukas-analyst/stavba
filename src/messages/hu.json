@@ -554,7 +554,7 @@
       "subtitle": "Profil, projektek, statisztikák és beállítások.",
       "section": {
         "projects": "Projektjeim",
-        "users": "Felhasználókezelés",
+        "users": "Rendszergazdák kezelése",
         "export": "Exportálás",
         "notifications": "Értesítések",
         "danger": "Veszélyzóna"
@@ -606,8 +606,8 @@
         }
       },
       "users": {
-        "title": "Felhasználókezelés",
-        "description": "A példány összes felhasználójának és rendszergazdai jogosultságaiknak áttekintése. A változtatások azonnal életbe lépnek.",
+        "title": "Rendszergazdák kezelése",
+        "description": "Az összes rendszergazda és jogosultságaik áttekintése. A módosítások azonnal életbe lépnek.",
         "badge": {
           "admin": "Rendszergazda",
           "user": "Felhasználó",
@@ -623,7 +623,7 @@
         "hint": {
           "selfExcluded": "A saját fiókja ({email}) ki van hagyva a listából — nem vonhatja vissza a saját rendszergazdai jogosultságát."
         },
-        "empty": "Nincs több kezelhető felhasználó.",
+        "empty": "Nincs több rendszergazda a kezeléshez.",
         "toasts": {
           "cannotDemoteSelf": "Saját rendszergazdai jogosultság nem vonható vissza",
           "promoted": "{name} felhasználó mostantól rendszergazda",
@@ -1054,13 +1054,18 @@
           "publicProject": {
             "label": "Nyilvános projekt",
             "description": "Bárki, aki a hivatkozást birtokolja, megtekintheti a projektet (csak olvasható)"
+          },
+          "publicViewer": {
+            "label": "Teljes nézői hozzáférés",
+            "description": "A nem regisztrált felhasználók a teljes projektet látni fogják, beleértve a névjegyeket és a fizetéseket is"
           }
         },
         "aria": {
           "publicToggle": "Projekt láthatóságának váltása",
           "removeMember": "Tag eltávolítása",
           "leaveProject": "Projekt elhagyása",
-          "revokeInvitation": "Meghívó visszavonása"
+          "revokeInvitation": "Meghívó visszavonása",
+          "publicViewerToggle": "Teljes nézői hozzáférés kapcsolása"
         },
         "lockHint": "Csak a kezelő módosíthatja a projekt láthatóságát",
         "publicInfo": "Nyilvános projekt: Bárki, aki a hivatkozást birtokolja, megtekintheti a projektet (csak olvasható). Kapcsolja ki a magánszféra védelméhez.",
@@ -1144,7 +1149,9 @@
           "memberRemoved": "Tag eltávolítva: „{name}”",
           "memberRemoveError": "Nem sikerült eltávolítani a tagot — a tag visszaállítva",
           "ownerChanged": "Kezelő megváltoztatva",
-          "ownerChangeError": "Nem sikerült megváltoztatni a kezelőt"
+          "ownerChangeError": "Nem sikerült megváltoztatni a kezelőt",
+          "madePublicViewer": "Teljes nézői hozzáférés engedélyezve",
+          "madePrivateViewer": "Teljes nézői hozzáférés letiltva"
         }
       },
       "auditLog": {

@@ -554,7 +554,7 @@
       "subtitle": "Hồ sơ, dự án, thống kê và tùy chọn.",
       "section": {
         "projects": "Dự án của tôi",
-        "users": "Quản lý người dùng",
+        "users": "Quản lý quản trị viên",
         "export": "Xuất dữ liệu",
         "notifications": "Thông báo",
         "danger": "Khu vực nguy hiểm"
@@ -606,8 +606,8 @@
         }
       },
       "users": {
-        "title": "Quản lý người dùng",
-        "description": "Tổng quan tất cả người dùng và quyền quản trị. Thay đổi có hiệu lực ngay lập tức.",
+        "title": "Quản lý quản trị viên",
+        "description": "Tổng quan tất cả quản trị viên và quyền của họ. Thay đổi có hiệu lực ngay.",
         "badge": {
           "admin": "Quản trị viên",
           "user": "Người dùng",
@@ -623,7 +623,7 @@
         "hint": {
           "selfExcluded": "Tài khoản của bạn ({email}) được loại khỏi danh sách — bạn không thể gỡ quyền quản trị của chính mình."
         },
-        "empty": "Không có người dùng khác để quản lý.",
+        "empty": "Không có quản trị viên khác để quản lý.",
         "toasts": {
           "cannotDemoteSelf": "Không thể gỡ quyền quản trị của chính mình",
           "promoted": "Người dùng {name} hiện là quản trị viên",
@@ -1054,13 +1054,18 @@
           "publicProject": {
             "label": "Dự án công khai",
             "description": "Bất kỳ ai có liên kết đều có thể xem dự án (chỉ đọc)"
+          },
+          "publicViewer": {
+            "label": "Toàn quyền xem truy cập",
+            "description": "Người dùng chưa đăng ký sẽ thấy toàn bộ dự án bao gồm cả liên hệ và thanh toán"
           }
         },
         "aria": {
           "publicToggle": "Bật/tắt hiển thị dự án",
           "removeMember": "Gỡ thành viên",
           "leaveProject": "Rời dự án",
-          "revokeInvitation": "Thu hồi lời mời"
+          "revokeInvitation": "Thu hồi lời mời",
+          "publicViewerToggle": "Bật/tắt toàn quyền xem"
         },
         "lockHint": "Chỉ quản lý mới có thể thay đổi hiển thị dự án",
         "publicInfo": "Dự án công khai: Bất kỳ ai có liên kết đều có thể xem dự án (chỉ đọc). Tắt để bảo mật.",
@@ -1144,7 +1149,9 @@
           "memberRemoved": "Đã gỡ thành viên “{name}”",
           "memberRemoveError": "Không thể gỡ thành viên — đã khôi phục thành viên",
           "ownerChanged": "Đã đổi quản lý",
-          "ownerChangeError": "Không thể đổi quản lý"
+          "ownerChangeError": "Không thể đổi quản lý",
+          "madePublicViewer": "Đã bật toàn quyền xem",
+          "madePrivateViewer": "Đã tắt toàn quyền xem"
         }
       },
       "auditLog": {

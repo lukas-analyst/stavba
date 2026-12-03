@@ -554,7 +554,7 @@
       "subtitle": "Profil, projekty, statistiky a preference.",
       "section": {
         "projects": "Moje projekty",
-        "users": "Správa uživatelů",
+        "users": "Správa administrátorů",
         "export": "Export",
         "notifications": "Notifikace",
         "danger": "Nebezpečná zóna"
@@ -606,8 +606,8 @@
         }
       },
       "users": {
-        "title": "Správa uživatelů",
-        "description": "Přehled všech uživatelů instance a jejich admin práv. Změny se projeví okamžitě.",
+        "title": "Správa administrátorů",
+        "description": "Přehled všech administrátorů instance a jejich práv. Změny se projeví okamžitě.",
         "badge": {
           "admin": "Administrátor",
           "user": "Uživatel",
@@ -623,7 +623,7 @@
         "hint": {
           "selfExcluded": "Vlastní účet ({email}) je ze seznamu vynechán — vlastní admin práva nelze odebrat."
         },
-        "empty": "Žádní další uživatelé k správě.",
+        "empty": "Žádní další administrátoři k správě.",
         "toasts": {
           "cannotDemoteSelf": "Nelze odebrat admin práva sám sobě",
           "promoted": "Uživatel {name} je nyní administrátor",
@@ -1054,13 +1054,18 @@
           "publicProject": {
             "label": "Veřejný projekt",
             "description": "Kdokoliv s odkazem může vidět projekt (pouze pro čtení)"
+          },
+          "publicViewer": {
+            "label": "Plný viewer přístup",
+            "description": "Neregistrovaní uživatelé uvidí celý projekt včetně kontaktů a plateb"
           }
         },
         "aria": {
           "publicToggle": "Přepnout veřejnost projektu",
           "removeMember": "Odebrat člena",
           "leaveProject": "Opustit projekt",
-          "revokeInvitation": "Zrušit pozvánku"
+          "revokeInvitation": "Zrušit pozvánku",
+          "publicViewerToggle": "Přepnout plný viewer přístup"
         },
         "lockHint": "Pouze správce může měnit veřejnost projektu",
         "publicInfo": "Veřejný projekt: Kdokoliv s odkazem může vidět projekt (pouze pro čtení). Vypněte pro soukromí.",
@@ -1144,7 +1149,9 @@
           "memberRemoved": "Člen „{name}\" odebrán",
           "memberRemoveError": "Nepodařilo se odebrat člena — člen byl obnoven",
           "ownerChanged": "Správce změněn",
-          "ownerChangeError": "Nepodařilo se změnit správce"
+          "ownerChangeError": "Nepodařilo se změnit správce",
+          "madePublicViewer": "Plný viewer přístup zapnut",
+          "madePrivateViewer": "Plný viewer přístup vypnut"
         }
       },
       "auditLog": {

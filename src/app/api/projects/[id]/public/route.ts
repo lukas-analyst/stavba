@@ -55,6 +55,7 @@ export async function GET(
       startDate: true,
       endDate: true,
       isPublic: true,
+      isPublicViewer: true,
       fullAddress: true,
       mapUrl: true,
       studyUrl: true,
@@ -109,6 +110,7 @@ async function handlePublicProject(project: {
   startDate: Date | null;
   endDate: Date | null;
   isPublic: boolean;
+  isPublicViewer: boolean;
   fullAddress: string | null;
   mapUrl: string | null;
   studyUrl: string | null;
@@ -136,7 +138,11 @@ async function handlePublicProject(project: {
     );
   }
 
-  // Fetch budget items — PII stripped (no contactName, note, unitPrice, links)
+  // When isPublicViewer is true, include PII fields (vendor, worker names,
+  // contacts, notes, invoice numbers). When false, strip PII as before.
+  const includePII = project.isPublicViewer;
+
+  // Fetch budget items — include PII fields when isPublicViewer
   const budgetItems = await dbRead.budgetItem.findMany({
     where: { projectId: project.id },
     orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
@@ -163,10 +169,16 @@ async function handlePublicProject(project: {
       flexibilityPercent: true,
       subsidyEligible: true,
       subsidyAmount: true,
+      ...(includePII ? {
+        note: true,
+        unitPrice: true,
+        contactId: true,
+        contact: { select: { id: true, name: true, type: true, phone: true, email: true } },
+      } : {}),
     },
   });
 
-  // Fetch payments — PII stripped (no vendor, invoiceNumber, invoiceUrl, description, contact)
+  // Fetch payments — include PII fields when isPublicViewer
   const payments = await dbRead.payment.findMany({
     where: { budgetItem: { projectId: project.id } },
     orderBy: { date: "desc" },
@@ -184,10 +196,18 @@ async function handlePublicProject(project: {
       type: true,
       recurringInterval: true,
       budgetItemId: true,
+      ...(includePII ? {
+        vendor: true,
+        invoiceNumber: true,
+        invoiceUrl: true,
+        description: true,
+        contactId: true,
+        contact: { select: { id: true, name: true } },
+      } : {}),
     },
   });
 
-  // Fetch time entries — PII stripped (no workerName, workerType, description, contact)
+  // Fetch time entries — include PII fields when isPublicViewer
   const timeEntries = await dbRead.timeEntry.findMany({
     where: { budgetItem: { projectId: project.id } },
     orderBy: [{ date: "desc" }, { createdAt: "desc" }],
@@ -198,8 +218,38 @@ async function handlePublicProject(project: {
       dateTo: true,
       hours: true,
       workerCount: true,
+      ...(includePII ? {
+        workerName: true,
+        workerType: true,
+        description: true,
+        contactId: true,
+        contact: { select: { id: true, name: true } },
+      } : {}),
     },
   });
+
+  // Fetch contacts — only when isPublicViewer (PII)
+  const contacts = includePII ? await dbRead.contact.findMany({
+    where: { projectId: project.id },
+    orderBy: { name: "asc" },
+    select: {
+      id: true,
+      name: true,
+      type: true,
+      role: true,
+      phone: true,
+      email: true,
+      company: true,
+      ico: true,
+      dic: true,
+      website: true,
+      notes: true,
+      rating: true,
+      persons: {
+        select: { id: true, firstName: true, lastName: true, phone: true, email: true },
+      },
+    },
+  }) : [];
 
   // Fetch attachments — all safe (project documents)
   const attachments = await dbRead.projectAttachment.findMany({
@@ -231,6 +281,7 @@ async function handlePublicProject(project: {
       totalBudget: project.totalBudget,
       startDate: project.startDate ? project.startDate.toISOString() : null,
       endDate: project.endDate ? project.endDate.toISOString() : null,
+      isPublicViewer: project.isPublicViewer,
       fullAddress: project.fullAddress,
       mapUrl: project.mapUrl,
       studyUrl: project.studyUrl,
@@ -260,6 +311,7 @@ async function handlePublicProject(project: {
       dateTo: te.dateTo ? te.dateTo.toISOString() : null,
     })),
     attachments,
+    ...(includePII ? { contacts } : {}),
   }, {
     headers: {
       "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",

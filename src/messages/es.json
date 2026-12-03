@@ -554,7 +554,7 @@
       "subtitle": "Perfil, proyectos, estadísticas y preferencias.",
       "section": {
         "projects": "Mis proyectos",
-        "users": "Gestión de usuarios",
+        "users": "Gestión de administradores",
         "export": "Exportar",
         "notifications": "Notificaciones",
         "danger": "Zona de peligro"
@@ -606,8 +606,8 @@
         }
       },
       "users": {
-        "title": "Gestión de usuarios",
-        "description": "Resumen de todos los usuarios de la instancia y sus derechos de administrador. Los cambios se aplican inmediatamente.",
+        "title": "Gestión de administradores",
+        "description": "Resumen de todos los administradores de la instancia y sus permisos. Los cambios son inmediatos.",
         "badge": {
           "admin": "Administrador",
           "user": "Usuario",
@@ -623,7 +623,7 @@
         "hint": {
           "selfExcluded": "Tu propia cuenta ({email}) se excluye de la lista — no puedes quitarte tus derechos de administrador."
         },
-        "empty": "No hay otros usuarios que gestionar.",
+        "empty": "No hay otros administradores para gestionar.",
         "toasts": {
           "cannotDemoteSelf": "No puedes quitarte tus propios derechos de administrador",
           "promoted": "El usuario {name} es ahora administrador",
@@ -1054,13 +1054,18 @@
           "publicProject": {
             "label": "Proyecto público",
             "description": "Cualquiera con el enlace puede ver el proyecto (solo lectura)"
+          },
+          "publicViewer": {
+            "label": "Acceso completo de espectador",
+            "description": "Los usuarios no registrados verán el proyecto completo, incluidos contactos y pagos"
           }
         },
         "aria": {
           "publicToggle": "Activar/desactivar visibilidad del proyecto",
           "removeMember": "Eliminar miembro",
           "leaveProject": "Salir del proyecto",
-          "revokeInvitation": "Revocar invitación"
+          "revokeInvitation": "Revocar invitación",
+          "publicViewerToggle": "Alternar acceso completo de espectador"
         },
         "lockHint": "Solo el gestor puede cambiar la visibilidad del proyecto",
         "publicInfo": "Proyecto público: cualquiera con el enlace puede ver el proyecto (solo lectura). Desactívalo para privacidad.",
@@ -1144,7 +1149,9 @@
           "memberRemoved": "Miembro «{name}» eliminado",
           "memberRemoveError": "No se pudo eliminar al miembro — se ha restaurado",
           "ownerChanged": "Gestor cambiado",
-          "ownerChangeError": "No se pudo cambiar el gestor"
+          "ownerChangeError": "No se pudo cambiar el gestor",
+          "madePublicViewer": "Acceso completo de espectador activado",
+          "madePrivateViewer": "Acceso completo de espectador desactivado"
         }
       },
       "auditLog": {

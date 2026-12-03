@@ -554,7 +554,7 @@
       "subtitle": "Profilo, progetti, statistiche e preferenze.",
       "section": {
         "projects": "I miei progetti",
-        "users": "Gestione utenti",
+        "users": "Gestione amministratori",
         "export": "Esportazione",
         "notifications": "Notifiche",
         "danger": "Zona pericolosa"
@@ -606,8 +606,8 @@
         }
       },
       "users": {
-        "title": "Gestione utenti",
-        "description": "Panoramica di tutti gli utenti dell'istanza e dei loro diritti di amministratore. Le modifiche hanno effetto immediato.",
+        "title": "Gestione amministratori",
+        "description": "Panoramica di tutti gli amministratori dell'istanza e dei loro permessi. Le modifiche sono immediate.",
         "badge": {
           "admin": "Amministratore",
           "user": "Utente",
@@ -623,7 +623,7 @@
         "hint": {
           "selfExcluded": "Il tuo account ({email}) è escluso dalla lista — non puoi rimuovere i tuoi diritti di amministratore."
         },
-        "empty": "Nessun altro utente da gestire.",
+        "empty": "Nessun altro amministratore da gestire.",
         "toasts": {
           "cannotDemoteSelf": "Non puoi rimuovere i tuoi diritti di amministratore",
           "promoted": "L'utente {name} è ora amministratore",
@@ -1054,13 +1054,18 @@
           "publicProject": {
             "label": "Progetto pubblico",
             "description": "Chiunque abbia il link può visualizzare il progetto (sola lettura)"
+          },
+          "publicViewer": {
+            "label": "Accesso completo visualizzatore",
+            "description": "Gli utenti non registrati vedranno l'intero progetto inclusi contatti e pagamenti"
           }
         },
         "aria": {
           "publicToggle": "Attiva/disattiva visibilità del progetto",
           "removeMember": "Rimuovi membro",
           "leaveProject": "Lascia il progetto",
-          "revokeInvitation": "Revoca invito"
+          "revokeInvitation": "Revoca invito",
+          "publicViewerToggle": "Attiva/disattiva accesso completo visualizzatore"
         },
         "lockHint": "Solo il gestore può cambiare la visibilità del progetto",
         "publicInfo": "Progetto pubblico: chiunque abbia il link può visualizzare il progetto (sola lettura). Disattiva per la privacy.",
@@ -1144,7 +1149,9 @@
           "memberRemoved": "Membro «{name}» rimosso",
           "memberRemoveError": "Rimozione del membro non riuscita — il membro è stato ripristinato",
           "ownerChanged": "Gestore cambiato",
-          "ownerChangeError": "Cambio del gestore non riuscito"
+          "ownerChangeError": "Cambio del gestore non riuscito",
+          "madePublicViewer": "Accesso completo visualizzatore attivato",
+          "madePrivateViewer": "Accesso completo visualizzatore disattivato"
         }
       },
       "auditLog": {
