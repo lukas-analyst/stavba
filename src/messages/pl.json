@@ -1152,6 +1152,17 @@
           "ownerChangeError": "Nie udało się zmienić zarządcy",
           "madePublicViewer": "Pełny dostęp widza włączony",
           "madePrivateViewer": "Pełny dostęp widza wyłączony"
+        },
+        "membersTitle": "Członkowie projektu",
+        "membersDescription": "Zarządzaj członkami projektu i oczekującymi zaproszeniami",
+        "shareTitle": "Udostępnij projekt",
+        "shareDescription": "Publiczny link i kod QR do udostępniania",
+        "link": {
+          "title": "Link do projektu"
+        },
+        "info": {
+          "public": "Każdy z linkiem może oglądać projekt (tylko do odczytu, bez danych kontaktowych).",
+          "publicViewer": "Niezarejestrowani użytkownicy zobaczą pełny projekt, w tym kontakty i płatności."
         }
       },
       "auditLog": {

@@ -1152,6 +1152,17 @@
           "ownerChangeError": "Nem sikerült megváltoztatni a kezelőt",
           "madePublicViewer": "Teljes nézői hozzáférés engedélyezve",
           "madePrivateViewer": "Teljes nézői hozzáférés letiltva"
+        },
+        "membersTitle": "Projekttagok",
+        "membersDescription": "A projekttagok és a függőben lévő meghívók kezelése",
+        "shareTitle": "Projekt megosztása",
+        "shareDescription": "Nyilvános hivatkozás és QR kód a megosztáshoz",
+        "link": {
+          "title": "Projekt hivatkozás"
+        },
+        "info": {
+          "public": "Bárki, aki a hivatkozást birtokolja, megtekintheti a projektet (csak olvasható, névjegyek nélkül).",
+          "publicViewer": "A nem regisztrált felhasználók a teljes projektet látni fogják, beleértve a névjegyeket és a fizetéseket is."
         }
       },
       "auditLog": {

@@ -1152,6 +1152,17 @@
           "ownerChangeError": "Nepodařilo se změnit správce",
           "madePublicViewer": "Plný viewer přístup zapnut",
           "madePrivateViewer": "Plný viewer přístup vypnut"
+        },
+        "membersTitle": "Členové projektu",
+        "membersDescription": "Spravujte členy projektu a čekající pozvánky",
+        "shareTitle": "Sdílet projekt",
+        "shareDescription": "Veřejný odkaz a QR kód pro sdílení",
+        "link": {
+          "title": "Odkaz na projekt"
+        },
+        "info": {
+          "public": "Kdokoliv s odkazem vidí projekt (read-only, bez kontaktních údajů).",
+          "publicViewer": "Neregistrovaní uživatelé uvidí celý projekt včetně kontaktů a plateb."
         }
       },
       "auditLog": {

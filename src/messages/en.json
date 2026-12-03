@@ -1152,6 +1152,17 @@
           "ownerChangeError": "Failed to change manager",
           "madePublicViewer": "Full viewer access enabled",
           "madePrivateViewer": "Full viewer access disabled"
+        },
+        "membersTitle": "Project members",
+        "membersDescription": "Manage project members and pending invitations",
+        "shareTitle": "Share project",
+        "shareDescription": "Public link and QR code for sharing",
+        "link": {
+          "title": "Project link"
+        },
+        "info": {
+          "public": "Anyone with the link can view the project (read-only, no contact details).",
+          "publicViewer": "Unregistered users will see the full project including contacts and payments."
         }
       },
       "auditLog": {

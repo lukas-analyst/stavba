@@ -1,17 +1,32 @@
 "use client";
 
 // ============================================================
-// SharingSection — project members + owner management
+// SharingSection — project members + share (link / QR / toggles)
 // ------------------------------------------------------------
-// Extracted from `project-management-tab.tsx`. Behavior is unchanged.
+// MD3 refactored: split into TWO cards.
 //
-// - Avatar with image (Google auth ready) + initials fallback
-// - "Správce" badge instead of "Vlastník"
-// - "Člen" role label instead of "Prohlížeč"
-// - Email autocomplete via datalist (existing users)
-// - Detect existing member (warning ring + toast)
-// - Detect unknown email (info hint)
-// - Optimistic removal with brief loading state on the row
+//   Card 1 — "Členové projektu" (Members)
+//     · Owner row (read-only, first)
+//     · Members list (table-like: avatar+name/email | role | actions)
+//     · Pending invitations (inline, with revoke button)
+//     · Invite-by-email form (email + "Pozvat" side by side)
+//
+//   Card 2 — "Sdílet projekt" (Share)
+//     · Toggle cards (Public + Full viewer) in grid-cols-2 on desktop
+//       — each toggle is a bordered box with icon + label + description
+//         + Switch + (i) info tooltip.
+//     · Link section (URL display + Copy button side by side)
+//     · QR code inside a CollapsibleSection (open on desktop, closed
+//       on mobile by default).
+//
+// Removed (vs. previous version):
+//   · "Invitation history" past-invitations CollapsibleSection
+//     (only pending invitations remain visible — inline, under members).
+//   · Top-level `publicInfo` info banner — replaced by (i) tooltips
+//     on each toggle card.
+//
+// Behavior preserved: handlers, mutations, API calls, optimistic
+// updates, telemetry, AlertDialog for member removal — all unchanged.
 // ============================================================
 
 import { useState, useEffect, useCallback } from "react";
@@ -47,11 +62,17 @@ import {
   AlertDialogTitle,
 } from "@/components/ui/alert-dialog";
 import {
+  Tooltip,
+  TooltipTrigger,
+  TooltipContent,
+} from "@/components/ui/tooltip";
+import { CollapsibleSection } from "@/components/ui/collapsible-section";
+import {
   Crown,
   Eye,
   Edit3,
   UserPlus,
-  Shield,
+  Users,
   Share2,
   ArrowRight,
   Loader2,
@@ -60,7 +81,9 @@ import {
   Mail,
   X,
   AlertTriangle,
-  QrCode as QrCodeIcon,
+  Globe,
+  Copy,
+  Link2,
 } from "lucide-react";
 import { useUpdateProject } from "@/lib/api";
 import type { ProjectRole } from "@/lib/roles";
@@ -111,6 +134,28 @@ export type SharingSectionProps = {
   currentUserId: string | null;
 };
 
+// --------------------------------------------------------------------
+// InfoIcon — inline (i) tooltip used inside toggle cards.
+// --------------------------------------------------------------------
+function InfoIcon({ text }: { text: string }) {
+  return (
+    <Tooltip>
+      <TooltipTrigger asChild>
+        <button
+          type="button"
+          className="text-muted-foreground hover:text-foreground"
+          aria-label={text}
+        >
+          <Info className="h-3.5 w-3.5" />
+        </button>
+      </TooltipTrigger>
+      <TooltipContent>
+        <p className="max-w-[200px] type-label-sm">{text}</p>
+      </TooltipContent>
+    </Tooltip>
+  );
+}
+
 export function SharingSection({
   projectId,
   projectSlug,
@@ -156,6 +201,9 @@ export function SharingSection({
   const [invitations, setInvitations] = useState<InvitationRow[]>([]);
   const [invitationsLoading, setInvitationsLoading] = useState(true);
   const [revokingIds, setRevokingIds] = useState<Set<string>>(new Set());
+  // Share URL — computed client-side after mount to avoid SSR hydration
+  // mismatch (`window.location.origin` is undefined on the server).
+  const [shareUrl, setShareUrl] = useState<string>("");
   const qc = useQueryClient();
   // SharingSection has its own analytics scope (its own projectId) so we
   // instantiate useAnalytics here to fire `project_share` telemetry events.
@@ -208,7 +256,7 @@ export function SharingSection({
   // Toggle "full viewer" access — when enabled, unregistered users with
   // the public link see the full project (including contacts and payments)
   // instead of the PII-stripped default public view. Only meaningful when
-  // `isPublic` is true (UI is hidden otherwise).
+  // `isPublic` is true (UI is disabled otherwise).
   const handleTogglePublicViewer = (next: boolean) => {
     updateProject.mutate(
       { isPublicViewer: next },
@@ -268,15 +316,25 @@ export function SharingSection({
       .catch(() => setAllUsers([]));
   }, [fetchMembers, fetchInvitations]);
 
-  // Detect typed email matches (existing member or owner)
+  // Compute the share URL client-side (avoids SSR hydration mismatch).
+  useEffect(() => {
+    if (typeof window === "undefined") return;
+    setShareUrl(`${window.location.origin}/p/${projectSlug}`);
+  }, [projectSlug]);
+
+  // Detect typed email matches (existing member or owner).
+  // NOTE: previous code used `typedEmail && data?.members.find(...)`
+  // which produced a `"" | Member` union — replaced with explicit
+  // ternary so `matchedMember` is cleanly `Member | undefined`.
   const typedEmail = addEmail.trim().toLowerCase();
-  const matchedMember =
-    typedEmail && data?.members.find((m) => m.user.email.toLowerCase() === typedEmail);
+  const matchedMember = typedEmail
+    ? data?.members.find((m) => m.user.email.toLowerCase() === typedEmail)
+    : undefined;
   const matchedOwner =
-    typedEmail && data?.owner?.email?.toLowerCase() === typedEmail;
+    !!typedEmail && data?.owner?.email?.toLowerCase() === typedEmail;
   const isExistingMember = !!(matchedMember || matchedOwner);
   const isKnownUser =
-    typedEmail && allUsers.some((u) => u.email.toLowerCase() === typedEmail);
+    !!typedEmail && allUsers.some((u) => u.email.toLowerCase() === typedEmail);
   const hasAt = typedEmail.includes("@");
   const isNewUserHint = hasAt && !isExistingMember && !isKnownUser && typedEmail.length > 3;
 
@@ -519,250 +577,136 @@ export function SharingSection({
   const owner = data?.owner;
   const members = data?.members ?? [];
   const pendingInvitations = invitations.filter((inv) => inv.status === "pending");
-  const pastInvitations = invitations.filter((inv) => inv.status !== "pending");
 
   return (
     <>
-    <Card className="bg-surface-container-low shadow-sm">
-      <CardHeader className="pb-3">
-        <div className="flex items-start justify-between gap-2">
+      {/* =====================================================
+          CARD 1 — Členové projektu (Members)
+          -----------------------------------------------------
+          Owner row → members list → pending invitations
+          (inline) → invite-by-email form. */}
+      <Card className="bg-surface-container-low shadow-sm">
+        <CardHeader className="pb-3">
           <div className="min-w-0">
             <CardTitle className="flex items-center gap-2 type-title-lg">
-              <Shield className="h-4 w-4 text-primary" />
-              {t("title")}
+              <Users className="h-4 w-4 text-primary" />
+              {t("membersTitle")}
             </CardTitle>
-            <CardDescription className="mt-1 type-body text-on-surface-variant">{t("description")}</CardDescription>
+            <CardDescription className="mt-1 type-body text-on-surface-variant">
+              {t("membersDescription")}
+            </CardDescription>
           </div>
-          <Button
-            variant="outline"
-            size="sm"
-            className="shrink-0 rounded-full gap-1.5"
-            onClick={handleShare}
-            title={t("button.shareTitle")}
-            aria-label={t("button.shareTitle")}
-          >
-            <Share2 className="h-3.5 w-3.5" />
-            {t("button.share")}
-          </Button>
-        </div>
-      </CardHeader>
-      <CardContent className="space-y-4">
-        {/* ===== Public project toggle ===== */}
-        <div className="flex items-center justify-between gap-3 rounded-lg border border-outline-variant bg-surface-container-low p-6">
-          <div className="min-w-0">
-            <p className="type-body font-medium">{t("toggle.publicProject.label")}</p>
-            <p className="type-label text-on-surface-variant">
-              {t("toggle.publicProject.description")}
-            </p>
-          </div>
-          <Switch
-            checked={isPublic}
-            onCheckedChange={handleTogglePublic}
-            disabled={!canManage || updateProject.isPending}
-            aria-label={t("aria.publicToggle")}
-          />
-        </div>
-        {/* ===== Full viewer access toggle (only shown when isPublic is on) ===== */}
-        {isPublic && (
-          <div className="flex items-center justify-between gap-3 rounded-lg border border-outline-variant bg-surface-container-low p-6">
-            <div className="min-w-0">
-              <p className="type-body font-medium">{t("toggle.publicViewer.label")}</p>
-              <p className="type-label text-on-surface-variant">
-                {t("toggle.publicViewer.description")}
-              </p>
-            </div>
-            <Switch
-              checked={isPublicViewer}
-              onCheckedChange={handleTogglePublicViewer}
-              disabled={!canManage || updateProject.isPending}
-              aria-label={t("aria.publicViewerToggle")}
-            />
-          </div>
-        )}
-        {/* Editors see a "Pouze správce" hint explaining why the Switch
-            is disabled. Owners / admins don't need this. */}
-        {!canManage && (
-          <div className="-mt-2 flex items-center gap-1.5 type-label text-muted-foreground">
-            <Lock className="h-3 w-3" /> {t("lockHint")}
-          </div>
-        )}
-        <div className="flex items-start gap-2 rounded-lg bg-info/5 p-2.5 type-label text-on-surface-variant">
-          <Info className="h-3.5 w-3.5 shrink-0 mt-0.5 text-info" />
-          <span>
-            {t("publicInfo")}
-          </span>
-        </div>
-
-        {/* ===== Owner ===== */}
-        {owner && (
-          <div className="flex items-center gap-3 rounded-lg border border-primary/30 bg-surface-container-low p-3">
-            <Avatar className="h-10 w-10 shrink-0 border border-primary/30">
-              {owner.image ? (
-                <AvatarImage src={owner.image} alt={owner.name || owner.email} />
-              ) : null}
-              <AvatarFallback className="bg-secondary-container type-label-sm font-bold text-secondary-container-foreground">
-                <Crown className="h-5 w-5 text-primary" />
-              </AvatarFallback>
-            </Avatar>
-            <div className="min-w-0 flex-1">
-              <div className="flex items-center gap-1.5">
-                <span className="type-body font-semibold">{owner.name || owner.email}</span>
-                <Badge variant="secondary" className={cn("type-label-sm", "bg-success-soft text-success-strong dark:bg-success-soft dark:text-success-strong")}>{t("badge.owner")}</Badge>
-              </div>
-              <div className="type-label text-on-surface-variant truncate">{owner.email}</div>
-            </div>
-            {/* Change owner dropdown — owner / admin only. Editors
-                cannot transfer ownership (the API also rejects this —
-                `requireProjectAccess(id, "owner")` in the PATCH handler). */}
-            {canManage && allUsers.length > 0 && (
-              <Select onValueChange={handleChangeOwner}>
-                <SelectTrigger className="h-8 w-auto rounded-full type-label-sm">
-                  <span className="flex items-center gap-1"><ArrowRight className="h-3 w-3" /> {t("button.transferOwnership")}</span>
-                </SelectTrigger>
-                <SelectContent>
-                  {allUsers
-                    .filter((u) => u.id !== owner.id)
-                    .map((u) => (
-                      <SelectItem key={u.id} value={u.id}>
-                        {u.name || u.email}
-                      </SelectItem>
-                    ))}
-                </SelectContent>
-              </Select>
-            )}
-          </div>
-        )}
-
-        {/* ===== Members list ===== */}
-        {members.length > 0 ? (
-          <div className="space-y-1.5">
-            {members.map((m) => {
-              const isRemoving = removingIds.has(m.id);
-              const isMatched = matchedMember?.id === m.id;
-              // Owner / admin can change roles + remove any member.
-              // Editors cannot change roles (the role Select is hidden for
-              // them) — the API also rejects PATCH calls from non-owners.
-              // A non-managing user can only remove THEMSELF (self-leave).
-              const canManageMember = canManage;
-              const isSelf = currentUserId === m.user.id;
-              const canRemove = canManage || isSelf;
-              return (
-                <div
-                  key={m.id}
-                  className={cn(
-                    "flex items-center gap-3 rounded-lg border bg-surface-container-low p-3 transition-all",
-                    isMatched
-                      ? "border-warning ring-2 ring-warning/30"
-                      : "border-outline-variant",
-                    isRemoving && "opacity-50",
-                  )}
-                >
-                  <Avatar className="h-10 w-10 shrink-0">
-                    {m.user.image ? (
-                      <AvatarImage src={m.user.image} alt={m.user.name || m.user.email} />
-                    ) : null}
-                    <AvatarFallback className="bg-secondary-container type-label-sm font-bold text-secondary-container-foreground">
-                      {(m.user.name || m.user.email)[0]?.toUpperCase()}
-                    </AvatarFallback>
-                  </Avatar>
-                  <div className="min-w-0 flex-1">
-                    <div className="type-body font-medium truncate">{m.user.name || m.user.email}</div>
-                    <div className="type-label text-on-surface-variant truncate">{m.user.email}</div>
-                  </div>
-                  {/* Role selector — owner / admin only */}
-                  {canManageMember ? (
-                    <Select value={m.role} onValueChange={(v) => handleRoleChange(m.id, v)}>
-                      <SelectTrigger className="h-7 w-auto rounded-full type-label-sm gap-1">
-                        {m.role === "editor" ? <Edit3 className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
-                        {m.role === "editor" ? t("role.editor") : t("role.viewer")}
-                      </SelectTrigger>
-                      <SelectContent>
-                        <SelectItem value="viewer"><Eye className="mr-1.5 inline h-3 w-3" /> {t("roleSelect.viewer")}</SelectItem>
-                        <SelectItem value="editor"><Edit3 className="mr-1.5 inline h-3 w-3" /> {t("roleSelect.editor")}</SelectItem>
-                      </SelectContent>
-                    </Select>
-                  ) : (
-                    <Badge variant="secondary" className={cn("type-label-sm gap-1", m.role === "editor" ? "bg-info-soft text-info-strong dark:bg-info-soft dark:text-info-strong" : "bg-muted text-muted-foreground dark:bg-muted dark:text-muted-foreground")}>
-                      {m.role === "editor" ? <Edit3 className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
-                      {m.role === "editor" ? t("role.editor") : t("role.viewer")}
-                    </Badge>
-                  )}
-                  {/* Remove — owner / admin (anyone) or self (self-leave) */}
-                  {canRemove && (
-                    <Button
-                      variant="ghost"
-                      size="icon"
-                      className="h-7 w-7 shrink-0 rounded-full state-layer-on-surface text-muted-foreground hover:text-danger"
-                      onClick={() => handleRemove(m.id, m.user.name || m.user.email)}
-                      disabled={isRemoving}
-                      aria-label={isSelf && !canManage ? t("aria.leaveProject") : t("aria.removeMember")}
-                      title={isSelf && !canManage ? t("aria.leaveProject") : t("aria.removeMember")}
-                    >
-                      {isRemoving ? (
-                        <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                      ) : (
-                        <X className="h-3.5 w-3.5" />
-                      )}
-                    </Button>
-                  )}
+        </CardHeader>
+        <CardContent className="space-y-3">
+          {/* ===== Owner row — always first, read-only (no remove) ===== */}
+          {owner && (
+            <div className="flex items-center gap-3 rounded-lg border border-primary/30 bg-surface-container-low p-3">
+              <Avatar className="h-10 w-10 shrink-0 border border-primary/30">
+                {owner.image ? (
+                  <AvatarImage src={owner.image} alt={owner.name || owner.email} />
+                ) : null}
+                <AvatarFallback className="bg-secondary-container type-label-sm font-bold text-secondary-container-foreground">
+                  <Crown className="h-5 w-5 text-primary" />
+                </AvatarFallback>
+              </Avatar>
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5">
+                  <span className="type-body font-semibold truncate">{owner.name || owner.email}</span>
+                  <Badge variant="secondary" className={cn("type-label-sm", "bg-success-soft text-success-strong dark:bg-success-soft dark:text-success-strong")}>
+                    <Crown className="h-3 w-3" /> {t("badge.owner")}
+                  </Badge>
                 </div>
-              );
-            })}
-          </div>
-        ) : (
-          <p className="type-label text-on-surface-variant">{t("empty.members")}</p>
-        )}
-
-        {/* ===== Pending invitations list ===== */}
-        {(pendingInvitations.length > 0 || invitationsLoading) && (
-          <div className="space-y-1.5">
-            <div className="flex items-center gap-1.5 type-label text-on-surface-variant">
-              <Mail className="h-3.5 w-3.5" /> {t("pending.title")}
+                <div className="type-label text-on-surface-variant truncate">{owner.email}</div>
+              </div>
+              {/* Change owner dropdown — owner / admin only. Editors
+                  cannot transfer ownership (the API also rejects this —
+                  `requireProjectAccess(id, "owner")` in the PATCH handler). */}
+              {canManage && allUsers.length > 0 && (
+                <Select onValueChange={handleChangeOwner}>
+                  <SelectTrigger className="h-8 w-auto shrink-0 rounded-full type-label-sm">
+                    <span className="flex items-center gap-1"><ArrowRight className="h-3 w-3" /> {t("button.transferOwnership")}</span>
+                  </SelectTrigger>
+                  <SelectContent>
+                    {allUsers
+                      .filter((u) => u.id !== owner.id)
+                      .map((u) => (
+                        <SelectItem key={u.id} value={u.id}>
+                          {u.name || u.email}
+                        </SelectItem>
+                      ))}
+                  </SelectContent>
+                </Select>
+              )}
             </div>
-            {invitationsLoading ? (
-              <Skeleton className="h-12" />
-            ) : (
-              pendingInvitations.map((inv) => {
-                const isRevoking = revokingIds.has(inv.id);
-                const roleLabel = inv.role === "editor" ? t("role.editor") : t("role.viewer");
-                const isExpired = new Date(inv.expiresAt) < new Date();
-                const statusKey: InvitationStatus = isExpired ? "expired" : inv.status;
-                const statusMeta = INVITATION_STATUS_META[statusKey] ?? INVITATION_STATUS_META.pending;
-                const statusLabel = t(`invitationStatus.${statusKey}`);
+          )}
+
+          {/* ===== Members list (table-like) ===== */}
+          {members.length > 0 ? (
+            <div className="space-y-1.5">
+              {members.map((m) => {
+                const isRemoving = removingIds.has(m.id);
+                const isMatched = matchedMember?.id === m.id;
+                // Owner / admin can change roles + remove any member.
+                // Editors cannot change roles (the role Select is hidden for
+                // them) — the API also rejects PATCH calls from non-owners.
+                // A non-managing user can only remove THEMSELF (self-leave).
+                const canManageMember = canManage;
+                const isSelf = currentUserId === m.user.id;
+                const canRemove = canManage || isSelf;
                 return (
                   <div
-                    key={inv.id}
+                    key={m.id}
                     className={cn(
                       "flex items-center gap-3 rounded-lg border bg-surface-container-low p-3 transition-all",
-                      isRevoking && "opacity-50",
-                      "border-outline-variant",
+                      isMatched
+                        ? "border-warning ring-2 ring-warning/30"
+                        : "border-outline-variant",
+                      isRemoving && "opacity-50",
                     )}
                   >
+                    {/* Col 1: Avatar + Name/Email */}
                     <Avatar className="h-10 w-10 shrink-0">
+                      {m.user.image ? (
+                        <AvatarImage src={m.user.image} alt={m.user.name || m.user.email} />
+                      ) : null}
                       <AvatarFallback className="bg-secondary-container type-label-sm font-bold text-secondary-container-foreground">
-                        <Mail className="h-4 w-4" />
+                        {(m.user.name || m.user.email)[0]?.toUpperCase()}
                       </AvatarFallback>
                     </Avatar>
                     <div className="min-w-0 flex-1">
-                      <div className="type-body font-medium truncate">{inv.inviteeEmail}</div>
-                      <div className="type-label text-on-surface-variant truncate">
-                        {t("pending.role", { role: roleLabel, date: formatDate(inv.expiresAt, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) })}
-                      </div>
+                      <div className="type-body font-medium truncate">{m.user.name || m.user.email}</div>
+                      <div className="type-label text-on-surface-variant truncate">{m.user.email}</div>
                     </div>
-                    <Badge variant="secondary" className={cn("type-label-sm", statusMeta.className)}>
-                      {statusLabel}
-                    </Badge>
-                    {canManage && (
+                    {/* Col 2: Role — selector (owner/admin) or read-only badge */}
+                    {canManageMember ? (
+                      <Select value={m.role} onValueChange={(v) => handleRoleChange(m.id, v)}>
+                        <SelectTrigger className="h-8 w-auto shrink-0 rounded-full type-label-sm gap-1">
+                          {m.role === "editor" ? <Edit3 className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
+                          {m.role === "editor" ? t("role.editor") : t("role.viewer")}
+                        </SelectTrigger>
+                        <SelectContent>
+                          <SelectItem value="viewer"><Eye className="mr-1.5 inline h-3 w-3" /> {t("roleSelect.viewer")}</SelectItem>
+                          <SelectItem value="editor"><Edit3 className="mr-1.5 inline h-3 w-3" /> {t("roleSelect.editor")}</SelectItem>
+                        </SelectContent>
+                      </Select>
+                    ) : (
+                      <Badge variant="secondary" className={cn("type-label-sm gap-1 shrink-0", m.role === "editor" ? "bg-info-soft text-info-strong dark:bg-info-soft dark:text-info-strong" : "bg-muted text-muted-foreground dark:bg-muted dark:text-muted-foreground")}>
+                        {m.role === "editor" ? <Edit3 className="h-3 w-3" /> : <Eye className="h-3 w-3" />}
+                        {m.role === "editor" ? t("role.editor") : t("role.viewer")}
+                      </Badge>
+                    )}
+                    {/* Col 3: Actions — remove / leave */}
+                    {canRemove && (
                       <Button
                         variant="ghost"
                         size="icon"
-                        className="h-7 w-7 shrink-0 rounded-full state-layer-on-surface text-muted-foreground hover:text-danger"
-                        onClick={() => handleRevokeInvitation(inv.id, inv.inviteeEmail)}
-                        disabled={isRevoking}
-                        aria-label={t("aria.revokeInvitation")}
-                        title={t("aria.revokeInvitation")}
+                        className="h-8 w-8 shrink-0 rounded-full state-layer-on-surface text-muted-foreground hover:text-danger"
+                        onClick={() => handleRemove(m.id, m.user.name || m.user.email)}
+                        disabled={isRemoving}
+                        aria-label={isSelf && !canManage ? t("aria.leaveProject") : t("aria.removeMember")}
+                        title={isSelf && !canManage ? t("aria.leaveProject") : t("aria.removeMember")}
                       >
-                        {isRevoking ? (
+                        {isRemoving ? (
                           <Loader2 className="h-3.5 w-3.5 animate-spin" />
                         ) : (
                           <X className="h-3.5 w-3.5" />
@@ -771,63 +715,117 @@ export function SharingSection({
                     )}
                   </div>
                 );
-              })
-            )}
-          </div>
-        )}
-
-        {/* ===== Past invitations (collapsed history) ===== */}
-        {pastInvitations.length > 0 && (
-          <details className="rounded-lg border border-outline-variant bg-surface-container-low p-3">
-            <summary className="cursor-pointer type-label text-on-surface-variant select-none">
-              {t("invitationHistory.title", { count: pastInvitations.length })}
-            </summary>
-            <div className="mt-2 space-y-1.5">
-              {pastInvitations.map((inv) => {
-                const roleLabel = inv.role === "editor" ? t("role.editor") : t("role.viewer");
-                const statusMeta =
-                  INVITATION_STATUS_META[inv.status] ?? INVITATION_STATUS_META.pending;
-                const statusLabel = t(`invitationStatus.${inv.status}`);
-                return (
-                  <div
-                    key={inv.id}
-                    className="flex items-center gap-3 rounded-lg border border-outline-variant bg-surface-container-low p-2.5 type-body"
-                  >
-                    <div className="min-w-0 flex-1">
-                      <div className="type-body font-medium truncate">{inv.inviteeEmail}</div>
-                      <div className="type-label text-on-surface-variant truncate">
-                        {t("invitationHistory.role", { role: roleLabel, date: formatDate(inv.createdAt) })}
-                      </div>
-                    </div>
-                    <Badge variant="secondary" className={cn("type-label-sm", statusMeta.className)}>
-                      {statusLabel}
-                    </Badge>
-                  </div>
-                );
               })}
             </div>
-          </details>
-        )}
+          ) : (
+            <p className="type-label text-on-surface-variant">{t("empty.members")}</p>
+          )}
 
-        {/* ===== Invite form (Pozvat e-mailem) ===== */}
-        <div className="rounded-lg border border-dashed border-outline-variant p-3">
-          <div className="mb-2 flex items-center gap-1.5 type-label text-on-surface-variant">
-            <UserPlus className="h-3.5 w-3.5" /> {t("inviteForm.title")}
-          </div>
-          <div className="flex flex-wrap items-center gap-2">
-            <Input
-              value={addEmail}
-              onChange={(e) => setAddEmail(e.target.value)}
-              placeholder={t("inviteForm.placeholderEmail")}
-              type="email"
-              list="users-datalist"
-              className={cn(
-                "h-8 flex-1 min-w-[200px] type-body",
-                isExistingMember && "border-warning ring-2 ring-warning/30",
-                isNewUserHint && "border-info/50",
+          {/* ===== Pending invitations — inline below members ===== */}
+          {(pendingInvitations.length > 0 || invitationsLoading) && (
+            <div className="space-y-1.5">
+              <div className="flex items-center gap-1.5 type-label text-on-surface-variant">
+                <Mail className="h-3.5 w-3.5" /> {t("pending.title")}
+              </div>
+              {invitationsLoading ? (
+                <Skeleton className="h-12" />
+              ) : (
+                pendingInvitations.map((inv) => {
+                  const isRevoking = revokingIds.has(inv.id);
+                  const roleLabel = inv.role === "editor" ? t("role.editor") : t("role.viewer");
+                  const isExpired = new Date(inv.expiresAt) < new Date();
+                  const statusKey: InvitationStatus = isExpired ? "expired" : inv.status;
+                  const statusMeta = INVITATION_STATUS_META[statusKey] ?? INVITATION_STATUS_META.pending;
+                  const statusLabel = t(`invitationStatus.${statusKey}`);
+                  return (
+                    <div
+                      key={inv.id}
+                      className={cn(
+                        "flex items-center gap-3 rounded-lg border bg-surface-container-low p-3 transition-all",
+                        isRevoking && "opacity-50",
+                        "border-outline-variant",
+                      )}
+                    >
+                      <Avatar className="h-10 w-10 shrink-0">
+                        <AvatarFallback className="bg-secondary-container type-label-sm font-bold text-secondary-container-foreground">
+                          <Mail className="h-4 w-4" />
+                        </AvatarFallback>
+                      </Avatar>
+                      <div className="min-w-0 flex-1">
+                        <div className="type-body font-medium truncate">{inv.inviteeEmail}</div>
+                        <div className="type-label text-on-surface-variant truncate">
+                          {t("pending.role", { role: roleLabel, date: formatDate(inv.expiresAt, { day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit" }) })}
+                        </div>
+                      </div>
+                      <Badge variant="secondary" className={cn("type-label-sm shrink-0", statusMeta.className)}>
+                        {statusLabel}
+                      </Badge>
+                      {canManage && (
+                        <Button
+                          variant="ghost"
+                          size="icon"
+                          className="h-8 w-8 shrink-0 rounded-full state-layer-on-surface text-muted-foreground hover:text-danger"
+                          onClick={() => handleRevokeInvitation(inv.id, inv.inviteeEmail)}
+                          disabled={isRevoking}
+                          aria-label={t("aria.revokeInvitation")}
+                          title={t("aria.revokeInvitation")}
+                        >
+                          {isRevoking ? (
+                            <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                          ) : (
+                            <X className="h-3.5 w-3.5" />
+                          )}
+                        </Button>
+                      )}
+                    </div>
+                  );
+                })
               )}
-              onKeyDown={(e) => e.key === "Enter" && handleAdd()}
-            />
+            </div>
+          )}
+
+          {/* ===== Invite form (Pozvat e-mailem) =====
+              Email input + "Pozvat" button side by side
+              (grid-cols-[1fr,auto]). The "editor" role badge lives in
+              the form header (invitations are always sent as editor). */}
+          <div className="rounded-lg border border-dashed border-outline-variant p-3">
+            <div className="mb-2 flex items-center justify-between gap-2">
+              <div className="flex items-center gap-1.5 type-label text-on-surface-variant">
+                <UserPlus className="h-3.5 w-3.5" /> {t("inviteForm.title")}
+              </div>
+              {/* Invitations are always sent with the "editor" role — the
+                  viewer option was removed to simplify the sharing UI.
+                  The badge makes this visible to the inviter. */}
+              <Badge variant="secondary" className="h-8 shrink-0 gap-1 rounded-full type-label-sm bg-info-soft text-info-strong dark:bg-info-soft dark:text-info-strong">
+                <Edit3 className="h-3 w-3" /> {t("role.editor")}
+              </Badge>
+            </div>
+            <div className="grid grid-cols-[1fr_auto] items-center gap-2">
+              <Input
+                value={addEmail}
+                onChange={(e) => setAddEmail(e.target.value)}
+                placeholder={t("inviteForm.placeholderEmail")}
+                type="email"
+                list="users-datalist"
+                className={cn(
+                  "h-8 min-w-0 type-body",
+                  isExistingMember && "border-warning ring-2 ring-warning/30",
+                  isNewUserHint && "border-info/50",
+                )}
+                onKeyDown={(e) => e.key === "Enter" && handleAdd()}
+              />
+              <Button
+                size="sm"
+                className="h-8 shrink-0 rounded-full gap-1.5"
+                onClick={handleAdd}
+                disabled={!addEmail.trim() || adding || !canInvite}
+              >
+                {adding ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <UserPlus className="h-3.5 w-3.5" />}
+                {t("inviteForm.button")}
+              </Button>
+            </div>
+            {/* Datalist for email autocomplete (existing users) — kept
+                outside the grid container so it doesn't claim a cell. */}
             <datalist id="users-datalist">
               {allUsers.map((u) => (
                 <option key={u.id} value={u.email}>
@@ -835,85 +833,198 @@ export function SharingSection({
                 </option>
               ))}
             </datalist>
-            {/* Invitations are always sent with the "editor" role — the
-                viewer option was removed to simplify the sharing UI. The
-                role badge next to the input makes this visible to the
-                inviter so they know what the invitee will get. */}
-            <Badge variant="secondary" className="h-8 shrink-0 gap-1 rounded-full type-label-sm bg-info-soft text-info-strong dark:bg-info-soft dark:text-info-strong">
-              <Edit3 className="h-3 w-3" /> {t("role.editor")}
-            </Badge>
-            <Button size="sm" className="rounded-full gap-1.5" onClick={handleAdd} disabled={!addEmail.trim() || adding || !canInvite}>
-              {adding ? <Loader2 className="h-3.5 w-3.5 animate-spin" /> : <UserPlus className="h-3.5 w-3.5" />}
-              {t("inviteForm.button")}
+            {/* Hints */}
+            {isExistingMember && (
+              <div className="mt-2 flex items-center gap-1.5 type-label text-warning">
+                <AlertTriangle className="h-3 w-3" /> {t("inviteForm.hint.existingMember")}
+              </div>
+            )}
+            {isNewUserHint && !isExistingMember && (
+              <div className="mt-2 flex items-center gap-1.5 type-label text-info">
+                <Info className="h-3 w-3" /> {t("inviteForm.hint.newUser")}
+              </div>
+            )}
+            {/* Editors can invite but only as viewer/editor — surface this
+                so the role Select makes sense. Viewers see the standard
+                "owner-only" lock hint (they never reach this tab through the
+                sidebar, but the gate also covers direct deep-links). */}
+            {userRole === "editor" && (
+              <div className="mt-2 flex items-center gap-1.5 type-label text-info">
+                <Info className="h-3 w-3" /> {t("inviteForm.hint.editor")}
+              </div>
+            )}
+            {!canInvite && (
+              <div className="mt-2 flex items-center gap-1.5 type-label text-muted-foreground">
+                <Lock className="h-3 w-3" /> {t("inviteForm.hint.noInvite")}
+              </div>
+            )}
+          </div>
+        </CardContent>
+      </Card>
+
+      {/* =====================================================
+          CARD 2 — Sdílet projekt (Share)
+          -----------------------------------------------------
+          Toggle cards (Public + Full viewer, grid-cols-2 on desktop)
+          → Link section (URL + Copy) → QR code (collapsible). */}
+      <Card className="bg-surface-container-low shadow-sm">
+        <CardHeader className="pb-3">
+          <div className="flex items-start justify-between gap-2">
+            <div className="min-w-0">
+              <CardTitle className="flex items-center gap-2 type-title-lg">
+                <Share2 className="h-4 w-4 text-primary" />
+                {t("shareTitle")}
+              </CardTitle>
+              <CardDescription className="mt-1 type-body text-on-surface-variant">
+                {t("shareDescription")}
+              </CardDescription>
+            </div>
+            <Button
+              variant="outline"
+              size="sm"
+              className="shrink-0 rounded-full gap-1.5"
+              onClick={handleShare}
+              title={t("button.shareTitle")}
+              aria-label={t("button.shareTitle")}
+            >
+              <Share2 className="h-3.5 w-3.5" />
+              {t("button.share")}
             </Button>
           </div>
-          {/* Hints */}
-          {isExistingMember && (
-            <div className="mt-2 flex items-center gap-1.5 type-label text-warning">
-              <AlertTriangle className="h-3 w-3" /> {t("inviteForm.hint.existingMember")}
+        </CardHeader>
+        <CardContent className="space-y-3">
+          {/* ===== Toggle cards (Public + Full viewer) — grid-cols-2 on desktop ===== */}
+          <div className="grid gap-3 md:grid-cols-2">
+            {/* --- Public project toggle card --- */}
+            <div
+              className={cn(
+                "rounded-lg border p-3 transition-colors",
+                isPublic
+                  ? "border-primary/30 bg-primary/5"
+                  : "border-outline-variant bg-surface-container-lowest",
+              )}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5">
+                    <Globe className="h-4 w-4 shrink-0 text-primary" />
+                    <span className="type-body font-medium">{t("toggle.publicProject.label")}</span>
+                    <InfoIcon text={t("info.public")} />
+                  </div>
+                  <p className="mt-1 type-label text-on-surface-variant">
+                    {t("toggle.publicProject.description")}
+                  </p>
+                </div>
+                <Switch
+                  checked={isPublic}
+                  onCheckedChange={handleTogglePublic}
+                  disabled={!canManage || updateProject.isPending}
+                  aria-label={t("aria.publicToggle")}
+                />
+              </div>
             </div>
-          )}
-          {isNewUserHint && !isExistingMember && (
-            <div className="mt-2 flex items-center gap-1.5 type-label text-info">
-              <Info className="h-3 w-3" /> {t("inviteForm.hint.newUser")}
-            </div>
-          )}
-          {/* Editors can invite but only as viewer/editor — surface this
-              so the role Select makes sense. Viewers see the standard
-              "owner-only" lock hint (they never reach this tab through the
-              sidebar, but the gate also covers direct deep-links). */}
-          {userRole === "editor" && (
-            <div className="mt-2 flex items-center gap-1.5 type-label text-info">
-              <Info className="h-3 w-3" /> {t("inviteForm.hint.editor")}
-            </div>
-          )}
-          {!canInvite && (
-            <div className="mt-2 flex items-center gap-1.5 type-label text-muted-foreground">
-              <Lock className="h-3 w-3" /> {t("inviteForm.hint.noInvite")}
-            </div>
-          )}
-        </div>
 
-        {/* ===== QR code — share via scan ===== */}
-        <div className="rounded-lg border border-outline-variant bg-surface-container-low p-4">
-          <div className="mb-3 flex items-center gap-2">
-            <QrCodeIcon className="h-4 w-4 text-primary" />
-            <span className="type-body font-medium">{t("qr.title")}</span>
+            {/* --- Full viewer access toggle card ---
+                Always rendered (to keep grid-cols-2 layout stable), but
+                disabled + visually muted when the project isn't public. */}
+            <div
+              className={cn(
+                "rounded-lg border p-3 transition-colors",
+                isPublic && isPublicViewer
+                  ? "border-primary/30 bg-primary/5"
+                  : "border-outline-variant bg-surface-container-lowest",
+                !isPublic && "opacity-50",
+              )}
+            >
+              <div className="flex items-start justify-between gap-3">
+                <div className="min-w-0 flex-1">
+                  <div className="flex items-center gap-1.5">
+                    <Eye className="h-4 w-4 shrink-0 text-primary" />
+                    <span className="type-body font-medium">{t("toggle.publicViewer.label")}</span>
+                    <InfoIcon text={t("info.publicViewer")} />
+                  </div>
+                  <p className="mt-1 type-label text-on-surface-variant">
+                    {t("toggle.publicViewer.description")}
+                  </p>
+                </div>
+                <Switch
+                  checked={isPublicViewer}
+                  onCheckedChange={handleTogglePublicViewer}
+                  disabled={!canManage || updateProject.isPending || !isPublic}
+                  aria-label={t("aria.publicViewerToggle")}
+                />
+              </div>
+            </div>
           </div>
-          <p className="mb-3 type-label text-on-surface-variant">
-            {t("qr.description")}
-          </p>
-          <div className="flex flex-col items-center gap-3">
-            <QrCode projectSlug={projectSlug} projectName={projectName} />
-          </div>
-        </div>
-      </CardContent>
-    </Card>
 
-    {/* ===== Confirmation dialog for member removal =====
-        Triggered from the row "Odebrat člena" / "Opustit projekt"
-        button via `setConfirmRemove({ memberId, name })`. The actual
-        removal is performed in `confirmRemoveMember` (called from
-        AlertDialogAction). Cancel just clears the state. */}
-    <AlertDialog
-      open={!!confirmRemove}
-      onOpenChange={(open) => !open && setConfirmRemove(null)}
-    >
-      <AlertDialogContent>
-        <AlertDialogHeader>
-          <AlertDialogTitle>{t("confirmRemove.title")}</AlertDialogTitle>
-          <AlertDialogDescription>
-            {t("confirmRemove.body", { name: confirmRemove?.name ?? "" })}
-          </AlertDialogDescription>
-        </AlertDialogHeader>
-        <AlertDialogFooter>
-          <AlertDialogCancel>{t("confirmRemove.cancel")}</AlertDialogCancel>
-          <AlertDialogAction onClick={confirmRemoveMember}>
-            {t("confirmRemove.confirm")}
-          </AlertDialogAction>
-        </AlertDialogFooter>
-      </AlertDialogContent>
-    </AlertDialog>
-  </>
+          {/* Editors see a "Pouze správce" hint explaining why the toggles
+              are disabled. Owners / admins don't need this. */}
+          {!canManage && (
+            <div className="flex items-center gap-1.5 type-label text-muted-foreground">
+              <Lock className="h-3 w-3" /> {t("lockHint")}
+            </div>
+          )}
+
+          {/* ===== Link section — URL display + Copy button (side by side) ===== */}
+          <div className="rounded-lg border border-outline-variant bg-surface-container-lowest p-3">
+            <div className="mb-2 flex items-center gap-1.5 type-label text-on-surface-variant">
+              <Link2 className="h-3.5 w-3.5" /> {t("link.title")}
+            </div>
+            <div className="grid grid-cols-[1fr_auto] items-center gap-2">
+              <div
+                className="min-w-0 truncate rounded-md border border-outline-variant bg-surface-container-low px-3 py-1.5 type-label-sm"
+                title={shareUrl || `/p/${projectSlug}`}
+              >
+                {shareUrl || `/p/${projectSlug}`}
+              </div>
+              <Button
+                variant="outline"
+                size="sm"
+                className="h-8 shrink-0 rounded-full gap-1.5"
+                onClick={handleShare}
+              >
+                <Copy className="h-3.5 w-3.5" />
+                {t("button.share")}
+              </Button>
+            </div>
+          </div>
+
+          {/* ===== QR code — CollapsibleSection (open on desktop, closed on mobile) ===== */}
+          <CollapsibleSection title={t("qr.title")}>
+            <p className="type-label text-on-surface-variant">
+              {t("qr.description")}
+            </p>
+            <div className="flex flex-col items-center gap-3">
+              <QrCode projectSlug={projectSlug} projectName={projectName} />
+            </div>
+          </CollapsibleSection>
+        </CardContent>
+      </Card>
+
+      {/* ===== Confirmation dialog for member removal =====
+          Triggered from the row "Odebrat člena" / "Opustit projekt"
+          button via `setConfirmRemove({ memberId, name })`. The actual
+          removal is performed in `confirmRemoveMember` (called from
+          AlertDialogAction). Cancel just clears the state. */}
+      <AlertDialog
+        open={!!confirmRemove}
+        onOpenChange={(open) => !open && setConfirmRemove(null)}
+      >
+        <AlertDialogContent>
+          <AlertDialogHeader>
+            <AlertDialogTitle>{t("confirmRemove.title")}</AlertDialogTitle>
+            <AlertDialogDescription>
+              {t("confirmRemove.body", { name: confirmRemove?.name ?? "" })}
+            </AlertDialogDescription>
+          </AlertDialogHeader>
+          <AlertDialogFooter>
+            <AlertDialogCancel>{t("confirmRemove.cancel")}</AlertDialogCancel>
+            <AlertDialogAction onClick={confirmRemoveMember}>
+              {t("confirmRemove.confirm")}
+            </AlertDialogAction>
+          </AlertDialogFooter>
+        </AlertDialogContent>
+      </AlertDialog>
+    </>
   );
 }

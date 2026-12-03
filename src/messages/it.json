@@ -1152,6 +1152,17 @@
           "ownerChangeError": "Cambio del gestore non riuscito",
           "madePublicViewer": "Accesso completo visualizzatore attivato",
           "madePrivateViewer": "Accesso completo visualizzatore disattivato"
+        },
+        "membersTitle": "Membri del progetto",
+        "membersDescription": "Gestisci i membri del progetto e gli inviti in sospeso",
+        "shareTitle": "Condividi progetto",
+        "shareDescription": "Link pubblico e codice QR per la condivisione",
+        "link": {
+          "title": "Link del progetto"
+        },
+        "info": {
+          "public": "Chiunque abbia il link può visualizzare il progetto (sola lettura, senza dati di contatto).",
+          "publicViewer": "Gli utenti non registrati vedranno l'intero progetto inclusi contatti e pagamenti."
         }
       },
       "auditLog": {

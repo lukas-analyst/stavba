@@ -1152,6 +1152,17 @@
           "ownerChangeError": "Không thể đổi quản lý",
           "madePublicViewer": "Đã bật toàn quyền xem",
           "madePrivateViewer": "Đã tắt toàn quyền xem"
+        },
+        "membersTitle": "Thành viên dự án",
+        "membersDescription": "Quản lý thành viên dự án và lời mời đang chờ",
+        "shareTitle": "Chia sẻ dự án",
+        "shareDescription": "Liên kết công khai và mã QR để chia sẻ",
+        "link": {
+          "title": "Liên kết dự án"
+        },
+        "info": {
+          "public": "Bất kỳ ai có liên kết đều có thể xem dự án (chỉ đọc, không có thông tin liên hệ).",
+          "publicViewer": "Người dùng chưa đăng ký sẽ thấy toàn bộ dự án bao gồm cả liên hệ và thanh toán."
         }
       },
       "auditLog": {
