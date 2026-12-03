@@ -1048,7 +1048,8 @@
         "button": {
           "share": "Condividi",
           "shareTitle": "Copia link di visualizzazione pubblica",
-          "transferOwnership": "Trasferisci"
+          "transferOwnership": "Trasferisci",
+          "copy": "Copia"
         },
         "toggle": {
           "publicProject": {

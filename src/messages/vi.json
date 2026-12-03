@@ -1048,7 +1048,8 @@
         "button": {
           "share": "Chia sẻ",
           "shareTitle": "Sao chép liên kết xem công khai",
-          "transferOwnership": "Chuyển quyền"
+          "transferOwnership": "Chuyển quyền",
+          "copy": "Sao chép"
         },
         "toggle": {
           "publicProject": {

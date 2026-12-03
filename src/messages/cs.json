@@ -1048,7 +1048,8 @@
         "button": {
           "share": "Sdílet",
           "shareTitle": "Zkopírovat odkaz na veřejný pohled",
-          "transferOwnership": "Předat"
+          "transferOwnership": "Předat",
+          "copy": "Kopírovat"
         },
         "toggle": {
           "publicProject": {

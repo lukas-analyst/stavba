@@ -1048,7 +1048,8 @@
         "button": {
           "share": "Megosztás",
           "shareTitle": "Nyilvános megtekintési hivatkozás másolása",
-          "transferOwnership": "Átruházás"
+          "transferOwnership": "Átruházás",
+          "copy": "Másolás"
         },
         "toggle": {
           "publicProject": {

@@ -1048,7 +1048,8 @@
         "button": {
           "share": "Share",
           "shareTitle": "Copy public view link",
-          "transferOwnership": "Transfer"
+          "transferOwnership": "Transfer",
+          "copy": "Copy"
         },
         "toggle": {
           "publicProject": {

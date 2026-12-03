@@ -869,27 +869,14 @@ export function SharingSection({
           → Link section (URL + Copy) → QR code (collapsible). */}
       <Card className="bg-surface-container-low shadow-sm">
         <CardHeader className="pb-3">
-          <div className="flex items-start justify-between gap-2">
-            <div className="min-w-0">
-              <CardTitle className="flex items-center gap-2 type-title-lg">
-                <Share2 className="h-4 w-4 text-primary" />
-                {t("shareTitle")}
-              </CardTitle>
-              <CardDescription className="mt-1 type-body text-on-surface-variant">
-                {t("shareDescription")}
-              </CardDescription>
-            </div>
-            <Button
-              variant="outline"
-              size="sm"
-              className="shrink-0 rounded-full gap-1.5"
-              onClick={handleShare}
-              title={t("button.shareTitle")}
-              aria-label={t("button.shareTitle")}
-            >
-              <Share2 className="h-3.5 w-3.5" />
-              {t("button.share")}
-            </Button>
+          <div className="min-w-0">
+            <CardTitle className="flex items-center gap-2 type-title-lg">
+              <Share2 className="h-4 w-4 text-primary" />
+              {t("shareTitle")}
+            </CardTitle>
+            <CardDescription className="mt-1 type-body text-on-surface-variant">
+              {t("shareDescription")}
+            </CardDescription>
           </div>
         </CardHeader>
         <CardContent className="space-y-3">
@@ -984,7 +971,7 @@ export function SharingSection({
                 onClick={handleShare}
               >
                 <Copy className="h-3.5 w-3.5" />
-                {t("button.share")}
+                {t("button.copy")}
               </Button>
             </div>
           </div>
