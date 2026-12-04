@@ -66,7 +66,9 @@
       "label": {
         "category": "Kategória",
         "name": "Név",
-        "url": "URL"
+        "url": "URL",
+        "date": "Dátum",
+        "actions": "Műveletek"
       },
       "placeholder": {
         "name": "pl. Konyha elrendezés — 2. verzió",
@@ -1055,7 +1057,7 @@
         "toggle": {
           "publicProject": {
             "label": "Nyilvános projekt",
-            "description": "Bárki, aki a hivatkozást birtokolja, megtekintheti a projektet (csak olvasható)"
+            "description": "A projekt nyilvánosan elérhető lesz — a linkkel rendelkezők minden adatot látnak."
           },
           "publicViewer": {
             "label": "Teljes nézői hozzáférés",
@@ -1163,7 +1165,7 @@
           "title": "Projekt hivatkozás"
         },
         "info": {
-          "public": "Bárki, aki a hivatkozást birtokolja, megtekintheti a projektet (csak olvasható, névjegyek nélkül).",
+          "public": "A linkkel rendelkezők a teljes projektet látják, beleértve a kapcsolatokat és fizetéseket.",
           "publicViewer": "A nem regisztrált felhasználók a teljes projektet látni fogják, beleértve a névjegyeket és a fizetéseket is."
         }
       },

@@ -127,7 +127,6 @@ export type SharingSectionProps = {
   projectSlug: string;
   projectName: string;
   isPublic: boolean;
-  isPublicViewer: boolean;
   isOwner: boolean;
   isAdmin: boolean;
   userRole: ProjectRole;
@@ -161,7 +160,6 @@ export function SharingSection({
   projectSlug,
   projectName,
   isPublic,
-  isPublicViewer,
   isOwner,
   isAdmin,
   userRole,
@@ -245,29 +243,6 @@ export function SharingSection({
               : t("toasts.madePrivate"),
           );
           trackEvent("project_share", { action: "toggle_public", isPublic: next });
-        },
-        onError: (err: unknown) => {
-          toast.error(err instanceof Error ? err.message : t("toasts.publicToggleError"));
-        },
-      },
-    );
-  };
-
-  // Toggle "full viewer" access — when enabled, unregistered users with
-  // the public link see the full project (including contacts and payments)
-  // instead of the PII-stripped default public view. Only meaningful when
-  // `isPublic` is true (UI is disabled otherwise).
-  const handleTogglePublicViewer = (next: boolean) => {
-    updateProject.mutate(
-      { isPublicViewer: next },
-      {
-        onSuccess: () => {
-          toast.success(
-            next
-              ? t("toasts.madePublicViewer")
-              : t("toasts.madePrivateViewer"),
-          );
-          trackEvent("project_share", { action: "toggle_public_viewer", isPublicViewer: next });
         },
         onError: (err: unknown) => {
           toast.error(err instanceof Error ? err.message : t("toasts.publicToggleError"));
@@ -880,72 +855,37 @@ export function SharingSection({
           </div>
         </CardHeader>
         <CardContent className="space-y-3">
-          {/* ===== Toggle cards (Public + Full viewer) — grid-cols-2 on desktop ===== */}
-          <div className="grid gap-3 md:grid-cols-2">
-            {/* --- Public project toggle card --- */}
-            <div
-              className={cn(
-                "rounded-lg border p-3 transition-colors",
-                isPublic
-                  ? "border-primary/30 bg-primary/5"
-                  : "border-outline-variant bg-surface-container-lowest",
-              )}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5">
-                    <Globe className="h-4 w-4 shrink-0 text-primary" />
-                    <span className="type-body font-medium">{t("toggle.publicProject.label")}</span>
-                    <InfoIcon text={t("info.public")} />
-                  </div>
-                  <p className="mt-1 type-label text-on-surface-variant">
-                    {t("toggle.publicProject.description")}
-                  </p>
+          {/* ===== Public project toggle card ===== */}
+          <div
+            className={cn(
+              "rounded-lg border p-3 transition-colors",
+              isPublic
+                ? "border-primary/30 bg-primary/5"
+                : "border-outline-variant bg-surface-container-lowest",
+            )}
+          >
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0 flex-1">
+                <div className="flex items-center gap-1.5">
+                  <Globe className="h-4 w-4 shrink-0 text-primary" />
+                  <span className="type-body font-medium">{t("toggle.publicProject.label")}</span>
+                  <InfoIcon text={t("info.public")} />
                 </div>
-                <Switch
-                  checked={isPublic}
-                  onCheckedChange={handleTogglePublic}
-                  disabled={!canManage || updateProject.isPending}
-                  aria-label={t("aria.publicToggle")}
-                />
+                <p className="mt-1 type-label text-on-surface-variant">
+                  {t("toggle.publicProject.description")}
+                </p>
               </div>
-            </div>
-
-            {/* --- Full viewer access toggle card ---
-                Always rendered (to keep grid-cols-2 layout stable), but
-                disabled + visually muted when the project isn't public. */}
-            <div
-              className={cn(
-                "rounded-lg border p-3 transition-colors",
-                isPublic && isPublicViewer
-                  ? "border-primary/30 bg-primary/5"
-                  : "border-outline-variant bg-surface-container-lowest",
-                !isPublic && "opacity-50",
-              )}
-            >
-              <div className="flex items-start justify-between gap-3">
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-center gap-1.5">
-                    <Eye className="h-4 w-4 shrink-0 text-primary" />
-                    <span className="type-body font-medium">{t("toggle.publicViewer.label")}</span>
-                    <InfoIcon text={t("info.publicViewer")} />
-                  </div>
-                  <p className="mt-1 type-label text-on-surface-variant">
-                    {t("toggle.publicViewer.description")}
-                  </p>
-                </div>
-                <Switch
-                  checked={isPublicViewer}
-                  onCheckedChange={handleTogglePublicViewer}
-                  disabled={!canManage || updateProject.isPending || !isPublic}
-                  aria-label={t("aria.publicViewerToggle")}
-                />
-              </div>
+              <Switch
+                checked={isPublic}
+                onCheckedChange={handleTogglePublic}
+                disabled={!canManage || updateProject.isPending}
+                aria-label={t("aria.publicToggle")}
+              />
             </div>
           </div>
 
-          {/* Editors see a "Pouze správce" hint explaining why the toggles
-              are disabled. Owners / admins don't need this. */}
+          {/* Editors see a "Pouze správce" hint explaining why the toggle
+              is disabled. Owners / admins don't need this. */}
           {!canManage && (
             <div className="flex items-center gap-1.5 type-label text-muted-foreground">
               <Lock className="h-3 w-3" /> {t("lockHint")}

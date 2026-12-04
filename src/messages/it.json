@@ -66,7 +66,9 @@
       "label": {
         "category": "Categoria",
         "name": "Nome",
-        "url": "URL"
+        "url": "URL",
+        "date": "Data",
+        "actions": "Azioni"
       },
       "placeholder": {
         "name": "es. Layout cucina — versione 2",
@@ -1055,7 +1057,7 @@
         "toggle": {
           "publicProject": {
             "label": "Progetto pubblico",
-            "description": "Chiunque abbia il link può visualizzare il progetto (sola lettura)"
+            "description": "Il progetto sarà pubblico — chiunque con il link vedrà tutti i dati."
           },
           "publicViewer": {
             "label": "Accesso completo visualizzatore",
@@ -1163,7 +1165,7 @@
           "title": "Link del progetto"
         },
         "info": {
-          "public": "Chiunque abbia il link può visualizzare il progetto (sola lettura, senza dati di contatto).",
+          "public": "Chiunque con il link può vedere l'intero progetto inclusi contatti e pagamenti.",
           "publicViewer": "Gli utenti non registrati vedranno l'intero progetto inclusi contatti e pagamenti."
         }
       },

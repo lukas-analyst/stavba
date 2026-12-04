@@ -66,7 +66,9 @@
       "label": {
         "category": "Kategoria",
         "name": "Nazwa",
-        "url": "URL"
+        "url": "URL",
+        "date": "Data",
+        "actions": "Akcje"
       },
       "placeholder": {
         "name": "np. Układ kuchni — wersja 2",
@@ -1055,7 +1057,7 @@
         "toggle": {
           "publicProject": {
             "label": "Projekt publiczny",
-            "description": "Każdy z linkem może oglądać projekt (tylko do odczytu)"
+            "description": "Projekt będzie publicznie dostępny — każdy z linkiem zobaczy wszystkie dane."
           },
           "publicViewer": {
             "label": "Pełny dostęp widza",
@@ -1163,7 +1165,7 @@
           "title": "Link do projektu"
         },
         "info": {
-          "public": "Każdy z linkiem może oglądać projekt (tylko do odczytu, bez danych kontaktowych).",
+          "public": "Każdy z linkiem widzi cały projekt łącznie z kontaktami i płatnościami.",
           "publicViewer": "Niezarejestrowani użytkownicy zobaczą pełny projekt, w tym kontakty i płatności."
         }
       },

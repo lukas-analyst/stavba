@@ -66,7 +66,9 @@
       "label": {
         "category": "Category",
         "name": "Name",
-        "url": "URL link"
+        "url": "URL link",
+        "date": "Date",
+        "actions": "Actions"
       },
       "placeholder": {
         "name": "e.g. Kitchen layout — version 2",
@@ -1055,7 +1057,7 @@
         "toggle": {
           "publicProject": {
             "label": "Public project",
-            "description": "Anyone with the link can view the project (read-only)"
+            "description": "The project will be publicly accessible — anyone with the link will see all data."
           },
           "publicViewer": {
             "label": "Full viewer access",
@@ -1163,7 +1165,7 @@
           "title": "Project link"
         },
         "info": {
-          "public": "Anyone with the link can view the project (read-only, no contact details).",
+          "public": "Anyone with the link can see the full project including contacts and payments.",
           "publicViewer": "Unregistered users will see the full project including contacts and payments."
         }
       },

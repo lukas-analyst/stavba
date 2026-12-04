@@ -66,7 +66,9 @@
       "label": {
         "category": "Danh mục",
         "name": "Tên",
-        "url": "URL"
+        "url": "URL",
+        "date": "Ngày",
+        "actions": "Hành động"
       },
       "placeholder": {
         "name": "vd. Bố trí bếp — phiên bản 2",
@@ -1055,7 +1057,7 @@
         "toggle": {
           "publicProject": {
             "label": "Dự án công khai",
-            "description": "Bất kỳ ai có liên kết đều có thể xem dự án (chỉ đọc)"
+            "description": "Dự án sẽ công khai — bất kỳ ai có liên kết đều xem được tất cả dữ liệu."
           },
           "publicViewer": {
             "label": "Toàn quyền xem truy cập",
@@ -1163,7 +1165,7 @@
           "title": "Liên kết dự án"
         },
         "info": {
-          "public": "Bất kỳ ai có liên kết đều có thể xem dự án (chỉ đọc, không có thông tin liên hệ).",
+          "public": "Bất kỳ ai có liên kết đều xem được toàn bộ dự án bao gồm liên hệ và thanh toán.",
           "publicViewer": "Người dùng chưa đăng ký sẽ thấy toàn bộ dự án bao gồm cả liên hệ và thanh toán."
         }
       },

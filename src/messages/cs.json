@@ -66,7 +66,9 @@
       "label": {
         "category": "Kategorie",
         "name": "Název",
-        "url": "URL odkaz"
+        "url": "URL odkaz",
+        "date": "Datum",
+        "actions": "Akce"
       },
       "placeholder": {
         "name": "např. Rozvržení kuchyně — verze 2",
@@ -1055,7 +1057,7 @@
         "toggle": {
           "publicProject": {
             "label": "Veřejný projekt",
-            "description": "Kdokoliv s odkazem může vidět projekt (pouze pro čtení)"
+            "description": "Projekt bude veřejně přístupný — kdokoliv s odkazem uvidí všechna data."
           },
           "publicViewer": {
             "label": "Plný viewer přístup",
@@ -1163,7 +1165,7 @@
           "title": "Odkaz na projekt"
         },
         "info": {
-          "public": "Kdokoliv s odkazem vidí projekt (read-only, bez kontaktních údajů).",
+          "public": "Kdokoliv s odkazem vidí celý projekt včetně kontaktů a plateb.",
           "publicViewer": "Neregistrovaní uživatelé uvidí celý projekt včetně kontaktů a plateb."
         }
       },

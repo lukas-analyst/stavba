@@ -66,7 +66,9 @@
       "label": {
         "category": "Categoría",
         "name": "Nombre",
-        "url": "URL"
+        "url": "URL",
+        "date": "Fecha",
+        "actions": "Acciones"
       },
       "placeholder": {
         "name": "ej. Distribución de cocina — versión 2",
@@ -1055,7 +1057,7 @@
         "toggle": {
           "publicProject": {
             "label": "Proyecto público",
-            "description": "Cualquiera con el enlace puede ver el proyecto (solo lectura)"
+            "description": "El proyecto será público — cualquiera con el enlace verá todos los datos."
           },
           "publicViewer": {
             "label": "Acceso completo de espectador",
@@ -1163,7 +1165,7 @@
           "title": "Enlace del proyecto"
         },
         "info": {
-          "public": "Cualquiera con el enlace puede ver el proyecto (solo lectura, sin datos de contacto).",
+          "public": "Cualquiera con el enlace puede ver el proyecto completo, incluidos contactos y pagos.",
           "publicViewer": "Los usuarios no registrados verán el proyecto completo, incluidos contactos y pagos."
         }
       },

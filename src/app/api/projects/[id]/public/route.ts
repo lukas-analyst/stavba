@@ -138,11 +138,11 @@ async function handlePublicProject(project: {
     );
   }
 
-  // When isPublicViewer is true, include PII fields (vendor, worker names,
-  // contacts, notes, invoice numbers). When false, strip PII as before.
-  const includePII = project.isPublicViewer;
+  // When isPublic is true, include ALL fields (including PII).
+  // The owner explicitly chose to make the project public — they are
+  // aware that anyone with the link will see everything.
 
-  // Fetch budget items — include PII fields when isPublicViewer
+  // Fetch budget items — all fields
   const budgetItems = await dbRead.budgetItem.findMany({
     where: { projectId: project.id },
     orderBy: [{ sortOrder: "asc" }, { createdAt: "asc" }],
@@ -169,12 +169,10 @@ async function handlePublicProject(project: {
       flexibilityPercent: true,
       subsidyEligible: true,
       subsidyAmount: true,
-      ...(includePII ? {
-        note: true,
-        unitPrice: true,
-        contactId: true,
-        contact: { select: { id: true, name: true, type: true, phone: true, email: true } },
-      } : {}),
+      note: true,
+      unitPrice: true,
+      contactId: true,
+      contact: { select: { id: true, name: true, type: true, phone: true, email: true } },
     },
   });
 
@@ -196,14 +194,12 @@ async function handlePublicProject(project: {
       type: true,
       recurringInterval: true,
       budgetItemId: true,
-      ...(includePII ? {
-        vendor: true,
-        invoiceNumber: true,
-        invoiceUrl: true,
-        description: true,
-        contactId: true,
-        contact: { select: { id: true, name: true } },
-      } : {}),
+      vendor: true,
+      invoiceNumber: true,
+      invoiceUrl: true,
+      description: true,
+      contactId: true,
+      contact: { select: { id: true, name: true } },
     },
   });
 
@@ -218,18 +214,16 @@ async function handlePublicProject(project: {
       dateTo: true,
       hours: true,
       workerCount: true,
-      ...(includePII ? {
-        workerName: true,
-        workerType: true,
-        description: true,
-        contactId: true,
-        contact: { select: { id: true, name: true } },
-      } : {}),
+      workerName: true,
+      workerType: true,
+      description: true,
+      contactId: true,
+      contact: { select: { id: true, name: true } },
     },
   });
 
-  // Fetch contacts — only when isPublicViewer (PII)
-  const contacts = includePII ? await dbRead.contact.findMany({
+  // Fetch contacts
+  const contacts = await dbRead.contact.findMany({
     where: { projectId: project.id },
     orderBy: { name: "asc" },
     select: {
@@ -249,7 +243,7 @@ async function handlePublicProject(project: {
         select: { id: true, firstName: true, lastName: true, phone: true, email: true },
       },
     },
-  }) : [];
+  });
 
   // Fetch attachments — all safe (project documents)
   const attachments = await dbRead.projectAttachment.findMany({
@@ -311,7 +305,7 @@ async function handlePublicProject(project: {
       dateTo: te.dateTo ? te.dateTo.toISOString() : null,
     })),
     attachments,
-    ...(includePII ? { contacts } : {}),
+    contacts,
   }, {
     headers: {
       "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
