@@ -448,10 +448,19 @@
     "addProject": "Projekt hozzáadása",
     "searchInProject": "Keresés a projektben…",
     "budgetChip": "Felhasználás üteme: {actual} / {plan}",
-    "budgetChipPercent": "Költségvetés felhasználás üteme: {percent} százalék"
+    "budgetChipPercent": "Költségvetés felhasználás üteme: {percent} százalék",
+    "guest": {
+      "badge": "Vendég",
+      "readOnly": "Csak olvasás",
+      "signIn": "Bejelentkezés",
+      "tooltip": "Vendégként tekinti meg ezt a projektet. A szerkesztés nem érhető el — jelentkezzen be a módosításhoz."
+    }
   },
   "sidebar": {
-    "settings": "Beállítások"
+    "settings": "Beállítások",
+    "guestMode": "Megtekintés vendégként",
+    "guestInfo": "Jelentkezzen be a szerkesztéshez vagy a hozzáférés kéréséhez.",
+    "signIn": "Bejelentkezés"
   },
   "analytics": {
     "eventTypes": {

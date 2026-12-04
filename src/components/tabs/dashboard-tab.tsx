@@ -197,7 +197,11 @@ export function DashboardTab({ projectId }: { projectId: string }) {
     return <DashboardTestSkeleton />;
   }
 
-  const { project, totals, byPhase, byCategory, byContact, alerts, recent } = data;
+  // Defensive defaults: in guest mode the public API cache may not include
+  // byContact/alerts/recent (they're computed by the authenticated dashboard
+  // endpoint). Fall back to empty arrays/objects so the tab renders without
+  // crashing.
+  const { project, totals, byPhase, byCategory, byContact = [], alerts = [], recent = { payments: [], timeEntries: [] } } = data;
   const burnRate = totals.burnRate;
 
   // === Compute dynamic colors based on burn rate ===

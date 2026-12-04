@@ -448,10 +448,19 @@
     "addProject": "Add project",
     "searchInProject": "Search in project…",
     "budgetChip": "Burn rate: {actual} of {plan}",
-    "budgetChipPercent": "Budget burn rate: {percent} percent"
+    "budgetChipPercent": "Budget burn rate: {percent} percent",
+    "guest": {
+      "badge": "Guest",
+      "readOnly": "Read only",
+      "signIn": "Sign in",
+      "tooltip": "You are viewing this project as a guest. Editing is not available — sign in to make changes."
+    }
   },
   "sidebar": {
-    "settings": "Settings"
+    "settings": "Settings",
+    "guestMode": "Viewing as guest",
+    "guestInfo": "Sign in to edit or request access.",
+    "signIn": "Sign in"
   },
   "analytics": {
     "eventTypes": {

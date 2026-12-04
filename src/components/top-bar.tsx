@@ -19,6 +19,8 @@ import {
   Moon,
   LogOut,
   AlertTriangle,
+  LogIn,
+  Eye,
 } from "lucide-react";
 import { useProjects } from "@/lib/api";
 import { useAppStore } from "@/lib/store";
@@ -41,6 +43,12 @@ import {
   DropdownMenuSeparator,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
+import {
+  Tooltip,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+} from "@/components/ui/tooltip";
 import { NewProjectDialog } from "@/components/new-project-dialog";
 import { GlobalSearchDialog } from "@/components/global-search-dialog";
 import { LanguageSwitcher } from "@/components/language-switcher";
@@ -77,6 +85,12 @@ export function TopBar() {
   const selectedProjectId = useAppStore((s) => s.selectedProjectId);
   const setSelectedProjectId = useAppStore((s) => s.setSelectedProjectId);
   const setActiveTab = useAppStore((s) => s.setActiveTab);
+  // Guest mode — set by page.tsx when ?project=<slug>&guest=true is detected.
+  // In guest mode we hide the project dropdown, search, pending invitations
+  // and account menu; the project name + budget chip are read from the
+  // dashboard cache (injected by page.tsx from the public API response).
+  const isGuest = useAppStore((s) => s.isGuest);
+  const guestProjectSlug = useAppStore((s) => s.guestProjectSlug);
   // Hidden projects — projects that the user has chosen to hide from the
   // TopBar project dropdown (and the sidebar's project list). They are
   // still accessible via direct URL/project slug — this is UX declutter,
@@ -108,6 +122,8 @@ export function TopBar() {
 
   // If session isn't loaded yet, fall back to the profile endpoint
   // (which returns the default owner during dev / before auth).
+  // Disabled in guest mode — guests have no account, so the fetch would
+  // just 401 and waste a round-trip.
   const { data: profileUser } = useQuery({
     queryKey: ["user-profile"],
     queryFn: async () => {
@@ -121,8 +137,8 @@ export function TopBar() {
         createdAt: string;
       };
     },
-    // Only fetch if we don't have a session yet
-    enabled: !session,
+    // Only fetch if we don't have a session yet AND we're not in guest mode
+    enabled: !session && !isGuest,
     staleTime: 60_000,
   });
 
@@ -233,10 +249,42 @@ export function TopBar() {
   const starred = filtered?.filter((p) => p.starred) ?? [];
   const others = filtered?.filter((p) => !p.starred) ?? [];
 
-  // Budget summary
-  const actualTotal = selectedProject?.stats?.actualTotal ?? 0;
-  const planTotal = selectedProject?.stats?.planTotal ?? 0;
-  const burnRate = selectedProject?.stats?.burnRate ?? 0;
+  // Budget summary — in guest mode the selectedProject (from useProjects)
+  // is undefined, so we read from the dashboard cache instead. page.tsx
+  // injects the public API response into the ["dashboard", projectId] cache
+  // entry; this useQuery reads it without triggering a fetch (enabled: false).
+  // NOTE: TanStack Query requires a queryFn even when enabled:false — we
+  // provide a stub that returns null (it is never actually called).
+  const { data: guestDashboard } = useQuery<{ project: { name: string; description: string | null }; totals: { actualTotal: number; planTotal: number; burnRate: number } } | null>({
+    queryKey: ["dashboard", selectedProjectId],
+    queryFn: () => null, // never called (enabled:false) — reads from cache only
+    enabled: false, // never fetch — read from cache only (injected by page.tsx)
+    staleTime: Infinity,
+  });
+
+  // In guest mode, the project name + totals come from the dashboard cache.
+  // In normal mode, they come from useProjects() (selectedProject).
+  const guestProjectName = isGuest ? (guestDashboard?.project?.name ?? "") : null;
+  const guestProjectDesc = isGuest ? (guestDashboard?.project?.description ?? null) : null;
+  const actualTotal = isGuest
+    ? (guestDashboard?.totals?.actualTotal ?? 0)
+    : (selectedProject?.stats?.actualTotal ?? 0);
+  const planTotal = isGuest
+    ? (guestDashboard?.totals?.planTotal ?? 0)
+    : (selectedProject?.stats?.planTotal ?? 0);
+  const burnRate = isGuest
+    ? (guestDashboard?.totals?.burnRate ?? 0)
+    : (selectedProject?.stats?.burnRate ?? 0);
+
+  // Navigate to login — same handler as the sidebar's Sign in button.
+  // Preserves the project slug in the callback so the user can re-open
+  // the same project after authenticating.
+  const handleGuestSignIn = useCallback(() => {
+    const callbackUrl = guestProjectSlug
+      ? `/?project=${encodeURIComponent(guestProjectSlug)}`
+      : "/";
+    router.push(`/auth/login?callbackUrl=${encodeURIComponent(callbackUrl)}`);
+  }, [router, guestProjectSlug]);
 
   return (
     <>
@@ -265,123 +313,164 @@ export function TopBar() {
 
         {/* MD3 title hierarchy: Project name (title) + active tab (subtitle) */}
         <div className="flex min-w-0 flex-col">
-          {/* Project dropdown trigger */}
-          <Popover open={projectOpen} onOpenChange={setProjectOpen}>
-            <PopoverTrigger asChild>
-              <button
-                className="flex h-9 items-center gap-1 rounded-full px-2 type-title leading-none state-layer-on-surface sm:h-7 sm:px-1.5"
-              >
-                <span className="max-w-[120px] truncate sm:max-w-[180px]">
-                  {selectedProject ? selectedProject.name : t("selectProject")}
-                </span>
-                <ChevronDown className="h-4 w-4 text-muted-foreground sm:h-3.5 sm:w-3.5" />
-              </button>
-            </PopoverTrigger>
-            <PopoverContent
-              className="w-80 p-0"
-              align="start"
-              onCloseAutoFocus={(e) => e.preventDefault()}
-            >
-              {/* Search field */}
-              <div className="border-b p-2">
-                <Input
-                  value={search}
-                  onChange={(e) => setSearch(e.target.value)}
-                  placeholder={t("searchProject")}
-                  className="h-8 type-body"
-                  autoFocus
-                />
-              </div>
-
-              {/* Project list */}
-              <div className="max-h-[50vh] overflow-y-auto scrollbar-thin">
-                {starred.length > 0 && (
-                  <>
-                    {starred.map((p) => (
-                      <ProjectDropdownItem
-                        key={p.id}
-                        project={p}
-                        isSelected={p.id === selectedProjectId}
-                        onSelect={handleSelectProject}
-                        onToggleStar={(e) => {
-                          e.stopPropagation();
-                          toggleStar(p.id, !p.starred);
-                        }}
-                      />
-                    ))}
-                    {others.length > 0 && (
-                      <div className="h-px bg-outline-variant" aria-hidden />
-                    )}
-                  </>
-                )}
-                {others.map((p) => (
-                  <ProjectDropdownItem
-                    key={p.id}
-                    project={p}
-                    isSelected={p.id === selectedProjectId}
-                    onSelect={handleSelectProject}
-                    onToggleStar={(e) => {
-                      e.stopPropagation();
-                      toggleStar(p.id, !p.starred);
-                    }}
-                  />
-                ))}
-                {filtered?.length === 0 && (
-                  <div className="px-3 py-6 text-center type-label text-muted-foreground">
-                    {t("noProjectsFound")}
+          {isGuest ? (
+            // GUEST MODE — static project name + "Host" badge (no dropdown).
+            // The guest is viewing a single project via the public link;
+            // there's no project list to switch between.
+            <TooltipProvider delayDuration={300}>
+              <Tooltip>
+                <TooltipTrigger asChild>
+                  <div className="flex h-9 items-center gap-1.5 px-2 sm:h-7 sm:px-1.5">
+                    <span className="max-w-[120px] truncate type-title leading-none sm:max-w-[180px]">
+                      {guestProjectName || t("selectProject")}
+                    </span>
+                    <Badge
+                      variant="secondary"
+                      className="shrink-0 gap-1 bg-secondary-container text-secondary-container-foreground type-label-sm"
+                    >
+                      <Eye className="h-3 w-3" />
+                      {t("guest.badge")}
+                    </Badge>
                   </div>
-                )}
-              </div>
-
-              {/* Add project — users access project management via the
-                  sidebar's "Správa projektu" nav item (role-gated). */}
-              <div className="border-t p-2 space-y-1.5">
-                <Button
-                  variant="outline"
-                  size="sm"
-                  className="w-full gap-1.5 rounded-full"
-                  onClick={() => {
-                    setAddOpen(true);
-                    setProjectOpen(false);
-                  }}
+                </TooltipTrigger>
+                <TooltipContent side="bottom" align="start" className="max-w-xs">
+                  {t("guest.tooltip")}
+                </TooltipContent>
+              </Tooltip>
+            </TooltipProvider>
+          ) : (
+            // AUTHENTICATED — project dropdown with search + star + add.
+            <Popover open={projectOpen} onOpenChange={setProjectOpen}>
+              <PopoverTrigger asChild>
+                <button
+                  className="flex h-9 items-center gap-1 rounded-full px-2 type-title leading-none state-layer-on-surface sm:h-7 sm:px-1.5"
                 >
-                  <Plus className="h-4 w-4" /> {t("addProject")}
-                </Button>
-              </div>
-            </PopoverContent>
-          </Popover>
+                  <span className="max-w-[120px] truncate sm:max-w-[180px]">
+                    {selectedProject ? selectedProject.name : t("selectProject")}
+                  </span>
+                  <ChevronDown className="h-4 w-4 text-muted-foreground sm:h-3.5 sm:w-3.5" />
+                </button>
+              </PopoverTrigger>
+              <PopoverContent
+                className="w-80 p-0"
+                align="start"
+                onCloseAutoFocus={(e) => e.preventDefault()}
+              >
+                {/* Search field */}
+                <div className="border-b p-2">
+                  <Input
+                    value={search}
+                    onChange={(e) => setSearch(e.target.value)}
+                    placeholder={t("searchProject")}
+                    className="h-8 type-body"
+                    autoFocus
+                  />
+                </div>
+
+                {/* Project list */}
+                <div className="max-h-[50vh] overflow-y-auto scrollbar-thin">
+                  {starred.length > 0 && (
+                    <>
+                      {starred.map((p) => (
+                        <ProjectDropdownItem
+                          key={p.id}
+                          project={p}
+                          isSelected={p.id === selectedProjectId}
+                          onSelect={handleSelectProject}
+                          onToggleStar={(e) => {
+                            e.stopPropagation();
+                            toggleStar(p.id, !p.starred);
+                          }}
+                        />
+                      ))}
+                      {others.length > 0 && (
+                        <div className="h-px bg-outline-variant" aria-hidden />
+                      )}
+                    </>
+                  )}
+                  {others.map((p) => (
+                    <ProjectDropdownItem
+                      key={p.id}
+                      project={p}
+                      isSelected={p.id === selectedProjectId}
+                      onSelect={handleSelectProject}
+                      onToggleStar={(e) => {
+                        e.stopPropagation();
+                        toggleStar(p.id, !p.starred);
+                      }}
+                    />
+                  ))}
+                  {filtered?.length === 0 && (
+                    <div className="px-3 py-6 text-center type-label text-muted-foreground">
+                      {t("noProjectsFound")}
+                    </div>
+                  )}
+                </div>
+
+                {/* Add project — users access project management via the
+                    sidebar's "Správa projektu" nav item (role-gated). */}
+                <div className="border-t p-2 space-y-1.5">
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    className="w-full gap-1.5 rounded-full"
+                    onClick={() => {
+                      setAddOpen(true);
+                      setProjectOpen(false);
+                    }}
+                  >
+                    <Plus className="h-4 w-4" /> {t("addProject")}
+                  </Button>
+                </div>
+              </PopoverContent>
+            </Popover>
+          )}
 
           {/* Project description subtitle (MD3 medium app bar pattern) */}
-          {selectedProject && selectedProject.description && (
-            <span className="hidden max-w-[200px] truncate px-1.5 type-label-sm leading-tight text-on-surface-variant sm:block">
-              {selectedProject.description}
-            </span>
+          {isGuest ? (
+            guestProjectDesc && (
+              <span className="hidden max-w-[200px] truncate px-1.5 type-label-sm leading-tight text-on-surface-variant sm:block">
+                {guestProjectDesc}
+              </span>
+            )
+          ) : (
+            selectedProject && selectedProject.description && (
+              <span className="hidden max-w-[200px] truncate px-1.5 type-label-sm leading-tight text-on-surface-variant sm:block">
+                {selectedProject.description}
+              </span>
+            )
           )}
         </div>
 
         {/* Spacer (left) — pushes search bar to center on desktop */}
         <div className="hidden flex-1 md:block" />
 
-        {/* MD3 Search bar — centered on desktop, hidden on mobile (icon only) */}
-        <button
-          onClick={() => setGlobalSearchOpen(true)}
-          aria-label={t("search")}
-          className="hidden h-9 max-w-md flex-1 items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low px-3 type-body text-on-surface-variant/60 transition-colors hover:bg-surface-container-high md:flex"
-        >
-          <Search className="h-4 w-4 shrink-0" />
-          <span className="truncate">{t("searchInProject")}</span>
-        </button>
+        {/* MD3 Search bar — centered on desktop, hidden on mobile (icon only).
+            Hidden in guest mode (guest can only see one project, so
+            cross-project search doesn't apply). */}
+        {!isGuest && (
+          <button
+            onClick={() => setGlobalSearchOpen(true)}
+            aria-label={t("search")}
+            className="hidden h-9 max-w-md flex-1 items-center gap-2 rounded-full border border-outline-variant bg-surface-container-low px-3 type-body text-on-surface-variant/60 transition-colors hover:bg-surface-container-high md:flex"
+          >
+            <Search className="h-4 w-4 shrink-0" />
+            <span className="truncate">{t("searchInProject")}</span>
+          </button>
+        )}
 
-        {/* Mobile search icon — larger touch target (44px) */}
-        <Button
-          variant="ghost"
-          size="icon"
-          onClick={() => setGlobalSearchOpen(true)}
-          aria-label={t("search")}
-          className="h-11 w-11 shrink-0 state-layer-on-surface rounded-full sm:h-9 sm:w-9 md:hidden"
-        >
-          <Search className="h-5 w-5 sm:h-4 sm:w-4" />
-        </Button>
+        {/* Mobile search icon — larger touch target (44px). Hidden in guest mode. */}
+        {!isGuest && (
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={() => setGlobalSearchOpen(true)}
+            aria-label={t("search")}
+            className="h-11 w-11 shrink-0 state-layer-on-surface rounded-full sm:h-9 sm:w-9 md:hidden"
+          >
+            <Search className="h-5 w-5 sm:h-4 sm:w-4" />
+          </Button>
+        )}
 
         {/* Spacer (right) — balances layout on desktop */}
         <div className="hidden flex-1 md:block" />
@@ -392,8 +481,10 @@ export function TopBar() {
             chip shows ONLY the burn-rate % with color coding. The full
             "actual / plan" breakdown lives on the Dashboard tab anyway.
             On sm+ screens the chip expands to show the actual/plan text.
-            ml-auto pushes this + the avatar to the right side of the bar. */}
-        {selectedProject && planTotal > 0 && (
+            ml-auto pushes this + the avatar to the right side of the bar.
+            GUEST MODE: planTotal/actualTotal come from the dashboard cache
+            (injected by page.tsx from the public API). */}
+        {(selectedProject || isGuest) && planTotal > 0 && (
           <button
             onClick={() => setActiveTab("dashboard")}
             className={cn(
@@ -431,8 +522,9 @@ export function TopBar() {
         {/* Pending invitations — Bell icon with numeric badge.
             Renders only when the user is authenticated AND has at least
             one pending invitation; otherwise the component returns null
-            (no layout shift). Sits just left of the language switcher. */}
-        <PendingInvitations />
+            (no layout shift). Sits just left of the language switcher.
+            Hidden in guest mode (guests have no account → no invitations). */}
+        {!isGuest && <PendingInvitations />}
 
         {/* Language switcher (flag icon) — visible on ALL screen sizes.
             Sits just left of the account avatar. Uses SVG flags (not emoji)
@@ -442,7 +534,19 @@ export function TopBar() {
         {/* Account dropdown — avatar with initials + Profil + Nastavení +
             Admin (if admin) + Theme toggle + Odhlásit. ml-auto on mobile
             ensures the avatar is in the right corner even when the budget
-            chip is not rendered (no project selected). */}
+            chip is not rendered (no project selected).
+            GUEST MODE: replaced with a "Sign in" button (guests have no
+            account to manage). */}
+        {isGuest ? (
+          <Button
+            onClick={handleGuestSignIn}
+            className="ml-auto shrink-0 gap-1.5 rounded-full h-11 sm:h-9 md:ml-0"
+            title={t("guest.signIn")}
+          >
+            <LogIn className="h-4 w-4" />
+            <span className="type-label">{t("guest.signIn")}</span>
+          </Button>
+        ) : (
         <DropdownMenu>
           <DropdownMenuTrigger asChild>
             <Button
@@ -557,14 +661,21 @@ export function TopBar() {
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>
+        )}
       </header>
 
-      {/* Dialogs */}
-      <NewProjectDialog open={addOpen} onOpenChange={setAddOpen} />
-      <GlobalSearchDialog
-        open={globalSearchOpen}
-        onOpenChange={setGlobalSearchOpen}
-      />
+      {/* Dialogs — hidden in guest mode (guests can't create projects or
+          use global search). The components themselves handle the open
+          state, so we just don't render them at all when isGuest. */}
+      {!isGuest && (
+        <>
+          <NewProjectDialog open={addOpen} onOpenChange={setAddOpen} />
+          <GlobalSearchDialog
+            open={globalSearchOpen}
+            onOpenChange={setGlobalSearchOpen}
+          />
+        </>
+      )}
     </>
   );
 }

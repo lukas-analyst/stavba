@@ -448,10 +448,19 @@
     "addProject": "Añadir proyecto",
     "searchInProject": "Buscar en el proyecto…",
     "budgetChip": "Consumo: {actual} de {plan}",
-    "budgetChipPercent": "Consumo de presupuesto: {percent} por ciento"
+    "budgetChipPercent": "Consumo de presupuesto: {percent} por ciento",
+    "guest": {
+      "badge": "Invitado",
+      "readOnly": "Solo lectura",
+      "signIn": "Iniciar sesión",
+      "tooltip": "Estás viendo este proyecto como invitado. La edición no está disponible — inicia sesión para hacer cambios."
+    }
   },
   "sidebar": {
-    "settings": "Ajustes"
+    "settings": "Ajustes",
+    "guestMode": "Viendo como invitado",
+    "guestInfo": "Inicia sesión para editar o solicitar acceso.",
+    "signIn": "Iniciar sesión"
   },
   "analytics": {
     "eventTypes": {

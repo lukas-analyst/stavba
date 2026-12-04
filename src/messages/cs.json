@@ -448,10 +448,19 @@
     "addProject": "Přidat projekt",
     "searchInProject": "Hledat v projektu…",
     "budgetChip": "Čerpání: {actual} z {plan}",
-    "budgetChipPercent": "Čerpání rozpočtu: {percent} procent"
+    "budgetChipPercent": "Čerpání rozpočtu: {percent} procent",
+    "guest": {
+      "badge": "Host",
+      "readOnly": "Pouze pro čtení",
+      "signIn": "Přihlásit se",
+      "tooltip": "Prohlížíte projekt jako host. Změny nejsou povoleny — přihlaste se pro úpravy."
+    }
   },
   "sidebar": {
-    "settings": "Nastavení"
+    "settings": "Nastavení",
+    "guestMode": "Prohlížíte jako host",
+    "guestInfo": "Přihlaste se pro úpravy nebo žádost o přístup.",
+    "signIn": "Přihlásit se"
   },
   "analytics": {
     "eventTypes": {

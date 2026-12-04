@@ -448,10 +448,19 @@
     "addProject": "Dodaj projekt",
     "searchInProject": "Szukaj w projekcie…",
     "budgetChip": "Tempo wydatków: {actual} z {plan}",
-    "budgetChipPercent": "Tempo zużycia budżetu: {percent} procent"
+    "budgetChipPercent": "Tempo zużycia budżetu: {percent} procent",
+    "guest": {
+      "badge": "Gość",
+      "readOnly": "Tylko do odczytu",
+      "signIn": "Zaloguj się",
+      "tooltip": "Przeglądasz ten projekt jako gość. Edycja nie jest dostępna — zaloguj się, aby wprowadzać zmiany."
+    }
   },
   "sidebar": {
-    "settings": "Ustawienia"
+    "settings": "Ustawienia",
+    "guestMode": "Przeglądasz jako gość",
+    "guestInfo": "Zaloguj się, aby edytować lub poprosić o dostęp.",
+    "signIn": "Zaloguj się"
   },
   "analytics": {
     "eventTypes": {

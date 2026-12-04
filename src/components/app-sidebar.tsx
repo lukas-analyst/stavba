@@ -2,10 +2,11 @@
 
 import { useCallback, useMemo } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
-import { Settings } from "lucide-react";
+import { Settings, LogIn, Eye } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useLocalizedNav, type NavItem } from "@/lib/navigation";
+import { useLocalizedNav, GUEST_VISIBLE_TABS, type NavItem } from "@/lib/navigation";
 import { useAppStore } from "@/lib/store";
 import { useProjects, useProjectMembers } from "@/lib/api";
 import { computeUserRole, roleClears } from "@/lib/roles";
@@ -40,11 +41,18 @@ export function AppSidebar() {
   const setActiveTab = useAppStore((s) => s.setActiveTab);
   const selectedProjectId = useAppStore((s) => s.selectedProjectId);
   const setSidebarOpen = useAppStore((s) => s.setSidebarOpen);
+  const isGuest = useAppStore((s) => s.isGuest);
+  const guestProjectSlug = useAppStore((s) => s.guestProjectSlug);
   const tSidebar = useTranslations("sidebar");
+  const router = useRouter();
 
   // Role-based UI: fetch the current user (session), the projects list
   // (for the selected project's `ownerId`) and the project's members.
   // The computed `userRole` drives which nav items are visible.
+  //
+  // In GUEST mode, these queries return nothing (unauthenticated) — but
+  // that's fine: we short-circuit below and use GUEST_VISIBLE_TABS instead
+  // of the role-based filter.
   const { data: session } = useSession();
   const { data: projects } = useProjects();
   const { data: membersData } = useProjectMembers(selectedProjectId);
@@ -78,6 +86,17 @@ export function AppSidebar() {
     [setActiveTab, setSidebarOpen, isMobile],
   );
 
+  // Navigate to the login page. In guest mode we preserve the project
+  // slug in the callback URL so that after authentication the user can
+  // be offered to re-open the same project (the middleware clears guest
+  // mode once a session exists, so the user lands on the normal app).
+  const handleSignIn = useCallback(() => {
+    const callbackUrl = guestProjectSlug
+      ? `/?project=${encodeURIComponent(guestProjectSlug)}`
+      : "/";
+    router.push(`/auth/login?callbackUrl=${encodeURIComponent(callbackUrl)}`);
+  }, [router, guestProjectSlug]);
+
   // Localized navigation items + sections (resolved via next-intl).
   // `useLocalizedNav` returns the same arrays as NAV_ITEMS / NAV_SECTIONS
   // but with a localized `label` field attached.
@@ -93,14 +112,21 @@ export function AppSidebar() {
   // access, so it's only meaningful when there are 2+ projects to compare.
   // With 0 or 1 project we hide it from the sidebar (deep-linking still
   // works because the tab ID stays in VALID_TABS).
+  //
+  // GUEST MODE: bypass role-based filtering entirely — guests always see
+  // the fixed GUEST_VISIBLE_TABS set (dashboard, budget, payments, time,
+  // contacts, timeline). No management/telemetry/admin/settings.
   const visibleItems = useMemo(() => {
+    if (isGuest) {
+      return navItems.filter((item) => GUEST_VISIBLE_TABS.has(item.id));
+    }
     const projectCount = projects?.length ?? 0;
     return navItems.filter((item) => {
       if (!roleClears(userRole, item.minRole)) return false;
       if (item.id === "portfolio" && projectCount < 2) return false;
       return true;
     });
-  }, [userRole, navItems, projects]);
+  }, [isGuest, userRole, navItems, projects]);
   const itemsBySection = navSections.map((section) => ({
     section,
     items: visibleItems.filter((t) => t.section === section.id),
@@ -134,18 +160,52 @@ export function AppSidebar() {
         ))}
       </div>
 
-      {/* Settings + Help — pinned to bottom (MD3 footer pattern). */}
-      <div className="border-t border-outline-variant p-2 space-y-1">
-        <Button
-          variant="ghost"
-          onClick={() => useAppStore.getState().setActiveTab("settings")}
-          className="w-full min-h-[44px] justify-start gap-2.5 px-3 type-body font-medium state-layer-on-surface rounded-full sm:min-h-9"
-        >
-          <Settings className="h-4 w-4 shrink-0" />
-          {tSidebar("settings")}
-        </Button>
-        <HelpButton />
-      </div>
+      {/* Footer — pinned to bottom (MD3 footer pattern).
+
+          GUEST MODE: instead of Settings + Help, show a guest-mode info
+          card with a prominent "Sign in" button. The guest has no
+          account, so Settings (account-level) doesn't apply. Help is
+          still useful but secondary — we keep the focus on the sign-in
+          CTA so the guest knows how to upgrade to an editable session.
+
+          AUTHENTICATED: Settings button (switches to in-app settings tab)
+          + Help button. */}
+      {isGuest ? (
+        <div className="border-t border-outline-variant p-3 space-y-2.5">
+          {/* Guest mode info card — MD3 tonal surface-container */}
+          <div className="rounded-2xl bg-surface-container p-3 space-y-1.5">
+            <div className="flex items-center gap-2">
+              <Eye className="h-4 w-4 shrink-0 text-primary" />
+              <span className="type-label font-semibold text-on-surface">
+                {tSidebar("guestMode")}
+              </span>
+            </div>
+            <p className="type-label-sm leading-snug text-on-surface-variant">
+              {tSidebar("guestInfo")}
+            </p>
+          </div>
+          {/* Sign in — primary CTA for guests */}
+          <Button
+            onClick={handleSignIn}
+            className="w-full min-h-[44px] justify-center gap-2 rounded-full sm:min-h-9"
+          >
+            <LogIn className="h-4 w-4 shrink-0" />
+            {tSidebar("signIn")}
+          </Button>
+        </div>
+      ) : (
+        <div className="border-t border-outline-variant p-2 space-y-1">
+          <Button
+            variant="ghost"
+            onClick={() => useAppStore.getState().setActiveTab("settings")}
+            className="w-full min-h-[44px] justify-start gap-2.5 px-3 type-body font-medium state-layer-on-surface rounded-full sm:min-h-9"
+          >
+            <Settings className="h-4 w-4 shrink-0" />
+            {tSidebar("settings")}
+          </Button>
+          <HelpButton />
+        </div>
+      )}
     </nav>
   );
 }

@@ -82,6 +82,7 @@ function HomeContent() {
   const selectedProjectId = useAppStore((s) => s.selectedProjectId);
   const activeTab = useAppStore((s) => s.activeTab);
   const isGuest = useAppStore((s) => s.isGuest);
+  const guestProjectSlug = useAppStore((s) => s.guestProjectSlug);
   const setGuestMode = useAppStore((s) => s.setGuestMode);
   const clearGuestMode = useAppStore((s) => s.clearGuestMode);
   const setSelectedProject = useAppStore((s) => s.setSelectedProject);
@@ -238,13 +239,25 @@ function HomeContent() {
   // Use router.push (not replace) so the browser back button works:
   // each tab/project change creates a new history entry, allowing the
   // user to go back to the previous tab instead of leaving the app.
+  //
+  // GUEST MODE: the URL MUST keep `?project=<slug>&guest=true` at all times
+  // — otherwise the middleware (which checks those params to bypass the auth
+  // guard) will redirect to /auth/login. So in guest mode we preserve the
+  // guest params from the store (guestProjectSlug) and only append/replace
+  // the `tab` param when the user switches tabs.
   useEffect(() => {
     if (!hasInitializedRef.current) {
       hasInitializedRef.current = true;
       return;
     }
     const params = new URLSearchParams();
-    if (selectedProjectId) {
+    if (isGuest) {
+      // Preserve guest params — these are the source of truth for the
+      // middleware's guest-mode bypass. Without them the user would be
+      // kicked to /auth/login on the next tab switch.
+      if (guestProjectSlug) params.set("project", guestProjectSlug);
+      params.set("guest", "true");
+    } else if (selectedProjectId) {
       const project = projects?.find((p) => p.id === selectedProjectId);
       if (project) {
         params.set("project", project.slug);
@@ -254,7 +267,7 @@ function HomeContent() {
     const query = params.toString();
     const nextUrl = query ? `${pathname}?${query}` : pathname;
     router.push(nextUrl);
-  }, [selectedProjectId, activeTab, pathname, router, projects]);
+  }, [selectedProjectId, activeTab, pathname, router, projects, isGuest, guestProjectSlug]);
 
   // === Persist last selected project to localStorage (for new sessions) ===
   useEffect(() => {

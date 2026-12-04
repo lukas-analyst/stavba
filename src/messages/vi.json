@@ -448,10 +448,19 @@
     "addProject": "Thêm dự án",
     "searchInProject": "Tìm trong dự án…",
     "budgetChip": "Tỷ lệ tiêu: {actual} / {plan}",
-    "budgetChipPercent": "Tỷ lệ tiêu ngân sách: {percent} phần trăm"
+    "budgetChipPercent": "Tỷ lệ tiêu ngân sách: {percent} phần trăm",
+    "guest": {
+      "badge": "Khách",
+      "readOnly": "Chỉ xem",
+      "signIn": "Đăng nhập",
+      "tooltip": "Bạn đang xem dự án này với tư cách khách. Không thể chỉnh sửa — hãy đăng nhập để thay đổi."
+    }
   },
   "sidebar": {
-    "settings": "Cài đặt"
+    "settings": "Cài đặt",
+    "guestMode": "Đang xem dưới dạng khách",
+    "guestInfo": "Đăng nhập để chỉnh sửa hoặc yêu cầu quyền truy cập.",
+    "signIn": "Đăng nhập"
   },
   "analytics": {
     "eventTypes": {

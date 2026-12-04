@@ -64,6 +64,31 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "telemetry", labelKey: "telemetry", icon: Activity, section: "organization", minRole: "admin" },
 ];
 
+// =====================================================================
+// GUEST_VISIBLE_TABS — tabs available to unauthenticated guest viewers
+// ---------------------------------------------------------------------
+// When a user opens `/?project=<slug>&guest=true`, they see the full app
+// chrome (TopBar + AppSidebar) but in read-only mode. Only these tabs
+// are visible — they cover the "viewing" use case (dashboard, budget,
+// payments, time, contacts, timeline).
+//
+// Excluded by design:
+//   - portfolio    → guest has only 1 project (the one in the URL)
+//   - notes        → notes are editor-only (private scratchpad)
+//   - management   → editor+ only (project settings, sharing, audit)
+//   - telemetry    → admin only
+//   - admin        → admin only (account-level)
+//   - settings     → account-level (guest has no account)
+// =====================================================================
+export const GUEST_VISIBLE_TABS: ReadonlySet<TabId> = new Set<TabId>([
+  "dashboard",
+  "budget",
+  "payments",
+  "time",
+  "contacts",
+  "timeline",
+]);
+
 // Section metadata (id + i18n key + order) — used for rendering section headings.
 // `labelKey` resolves to `nav.sections.<labelKey>` in the message bundle.
 export const NAV_SECTIONS: { id: NavSection; labelKey: string }[] = [
