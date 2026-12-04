@@ -59,7 +59,7 @@ export async function POST(request: Request) {
       .replace(/-{2,}/g, '-');
     let slug = baseSlug;
     let suffix = 1;
-    while (await db.project.findUnique({ where: { slug } })) {
+    while (await db.project.findUnique({ where: { slug }, select: { id: true } })) {
       slug = `${baseSlug}-${suffix++}`;
     }
 

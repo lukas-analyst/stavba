@@ -137,7 +137,7 @@ export async function PATCH(
     const body = result.data;
     const { name, address, description, starred, status, currency, startDate, endDate, notes, ownerId, isPublic, fullAddress, mapUrl, heatLoss, energyRating, floorArea, floors, propertyNote, totalBudget } = body;
 
-    const existing = await db.project.findUnique({ where: { id } });
+    const existing = await db.project.findUnique({ where: { id }, select: { id: true, ownerId: true, name: true } });
     if (!existing) {
       return NextResponse.json(
         { error: t("project.notFound") },
@@ -254,7 +254,7 @@ export async function DELETE(
 
     const access = await requireProjectAccess(id, "owner");
     if (!access.ok) return access.response;
-    const existing = await db.project.findUnique({ where: { id } });
+    const existing = await db.project.findUnique({ where: { id }, select: { id: true, ownerId: true, name: true } });
     if (!existing) {
       return NextResponse.json(
         { error: t("project.notFound") },

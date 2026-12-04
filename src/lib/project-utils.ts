@@ -5,11 +5,11 @@ import { db } from "@/lib/db";
 // The frontend sends slugs (e.g. "troja"), but we also accept IDs for backward compatibility.
 export async function resolveProject(slugOrId: string) {
   // Try by slug first
-  const bySlug = await db.project.findUnique({ where: { slug: slugOrId } });
+  const bySlug = await db.project.findUnique({ where: { slug: slugOrId }, select: { id: true } });
   if (bySlug) return bySlug;
 
   // Fallback: try by ID
-  const byId = await db.project.findUnique({ where: { id: slugOrId } });
+  const byId = await db.project.findUnique({ where: { id: slugOrId }, select: { id: true } });
   return byId;
 }
 

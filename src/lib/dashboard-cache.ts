@@ -131,7 +131,30 @@ function normalizeRow(row: Record<string, unknown>) {
 // =====================================================================
 export const getDashboardData = unstable_cache(
   async (projectId: string) => {
-    const project = await db.project.findUnique({ where: { id: projectId } });
+    const project = await db.project.findUnique({
+      where: { id: projectId },
+      select: {
+        id: true,
+        name: true,
+        slug: true,
+        address: true,
+        description: true,
+        status: true,
+        currency: true,
+        totalBudget: true,
+        startDate: true,
+        endDate: true,
+        isPublic: true,
+        fullAddress: true,
+        mapUrl: true,
+        heatLoss: true,
+        energyRating: true,
+        floorArea: true,
+        floors: true,
+        propertyNote: true,
+        ownerId: true,
+      },
+    });
     if (!project) return null;
 
     // ===== Run all heavy aggregations in parallel (one round-trip via Prisma's batching) =====

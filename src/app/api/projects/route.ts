@@ -213,7 +213,7 @@ export async function POST(request: Request) {
     // Ensure uniqueness
     let finalSlug = slug;
     let suffix = 1;
-    while (await dbRead.project.findUnique({ where: { slug: finalSlug } })) {
+    while (await dbRead.project.findUnique({ where: { slug: finalSlug }, select: { id: true } })) {
       finalSlug = `${slug}-${suffix++}`;
     }
 
