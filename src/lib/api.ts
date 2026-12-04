@@ -50,8 +50,6 @@ export type Project = {
   notes: string | null;
   // Volitelná metadata o nemovitosti (Task ID: project-metadata)
   fullAddress: string | null;
-  studyUrl: string | null;
-  documentationUrl: string | null;
   mapUrl: string | null;
   heatLoss: number | null;
   energyRating: string | null;

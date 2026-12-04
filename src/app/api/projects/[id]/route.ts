@@ -46,8 +46,6 @@ const patchProjectBodySchema = z.object({
   isPublic: z.boolean().optional(),
   isPublicViewer: z.boolean().optional(),
   fullAddress: optionalNullableString.optional(),
-  studyUrl: optionalNullableString.optional(),
-  documentationUrl: optionalNullableString.optional(),
   mapUrl: optionalNullableString.optional(),
   heatLoss: optionalNumberOrNull,
   energyRating: optionalNullableString.optional(),
@@ -92,8 +90,6 @@ export async function GET(
         categoryOrder: true,
         notes: true,
         fullAddress: true,
-        studyUrl: true,
-        documentationUrl: true,
         mapUrl: true,
         heatLoss: true,
         energyRating: true,
@@ -141,7 +137,7 @@ export async function PATCH(
     const result = await parseBody(patchProjectBodySchema, request, t);
     if (!result.success) return result.response;
     const body = result.data;
-    const { name, address, description, starred, status, currency, startDate, endDate, notes, ownerId, isPublic, isPublicViewer, fullAddress, studyUrl, documentationUrl, mapUrl, heatLoss, energyRating, floorArea, floors, propertyNote, totalBudget } = body;
+    const { name, address, description, starred, status, currency, startDate, endDate, notes, ownerId, isPublic, isPublicViewer, fullAddress, mapUrl, heatLoss, energyRating, floorArea, floors, propertyNote, totalBudget } = body;
 
     const existing = await db.project.findUnique({ where: { id } });
     if (!existing) {
@@ -215,8 +211,6 @@ export async function PATCH(
         isPublic: isPublic !== undefined ? Boolean(isPublic) : undefined,
         isPublicViewer: isPublicViewer !== undefined ? Boolean(isPublicViewer) : undefined,
         fullAddress: fullAddress !== undefined ? fullAddress : undefined,
-        studyUrl: studyUrl !== undefined ? studyUrl : undefined,
-        documentationUrl: documentationUrl !== undefined ? documentationUrl : undefined,
         mapUrl: mapUrl !== undefined ? mapUrl : undefined,
         heatLoss: heatLoss !== undefined ? heatLoss : undefined,
         energyRating: energyRating !== undefined ? energyRating : undefined,

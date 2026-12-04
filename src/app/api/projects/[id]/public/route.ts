@@ -58,8 +58,6 @@ export async function GET(
       isPublicViewer: true,
       fullAddress: true,
       mapUrl: true,
-      studyUrl: true,
-      documentationUrl: true,
       heatLoss: true,
       energyRating: true,
       floorArea: true,
@@ -113,8 +111,6 @@ async function handlePublicProject(project: {
   isPublicViewer: boolean;
   fullAddress: string | null;
   mapUrl: string | null;
-  studyUrl: string | null;
-  documentationUrl: string | null;
   heatLoss: number | null;
   energyRating: string | null;
   floorArea: number | null;
@@ -278,8 +274,6 @@ async function handlePublicProject(project: {
       isPublicViewer: project.isPublicViewer,
       fullAddress: project.fullAddress,
       mapUrl: project.mapUrl,
-      studyUrl: project.studyUrl,
-      documentationUrl: project.documentationUrl,
       heatLoss: project.heatLoss,
       energyRating: project.energyRating,
       floorArea: project.floorArea,
