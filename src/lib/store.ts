@@ -39,6 +39,14 @@ type AppState = {
   // Used by ProjectDetail (listener) and ProjectManagementTab (trigger).
   editDialogOpen: boolean;
   auditDialogOpen: boolean;
+  // Guest mode — when true, the user is unauthenticated and viewing
+  // a public project in read-only mode. Set by page.tsx when
+  // ?project=<slug>&guest=true is detected.
+  isGuest: boolean;
+  guestProjectId: string | null;
+  guestProjectSlug: string | null;
+  setGuestMode: (projectId: string, slug: string) => void;
+  clearGuestMode: () => void;
   setSelectedProject: (id: string | null) => void;
   setSelectedProjectId: (id: string | null) => void; // sets only ID, keeps tab
   setActiveTab: (tab: TabId) => void;
@@ -63,6 +71,15 @@ export const useAppStore = create<AppState>((set) => ({
   hiddenProjectIds: [],
   editDialogOpen: false,
   auditDialogOpen: false,
+  // Guest mode — disabled by default. Enabled by page.tsx when
+  // ?project=<slug>&guest=true is detected.
+  isGuest: false,
+  guestProjectId: null,
+  guestProjectSlug: null,
+  setGuestMode: (projectId, slug) =>
+    set({ isGuest: true, guestProjectId: projectId, guestProjectSlug: slug, selectedProjectId: projectId }),
+  clearGuestMode: () =>
+    set({ isGuest: false, guestProjectId: null, guestProjectSlug: null }),
   setSelectedProject: (id) =>
     set({ selectedProjectId: id, activeTab: "dashboard" }),
   setSelectedProjectId: (id) =>

@@ -302,6 +302,21 @@ export async function middleware(req: NextRequest) {
   // For all other pages — require authentication.
   // token might be {} (empty object from tokenVersion mismatch) — treat
   // it the same as null (not authenticated)
+
+  // GUEST MODE: Allow unauthenticated users with ?project=<slug>&guest=true
+  // to access the main app in read-only mode. The page component detects
+  // guest mode and loads data from the public API (no auth needed).
+  const url = req.nextUrl;
+  const isGuestMode =
+    url.searchParams.get("guest") === "true" &&
+    !!url.searchParams.get("project");
+
+  if (isGuestMode && (!token || !(token as { email?: string }).email)) {
+    // Guest mode — let the request through. The page component will
+    // handle data loading from the public API endpoint.
+    return intlResponse;
+  }
+
   if (!token || !(token as { email?: string }).email) {
     // Redirect to login with callback URL — preserve locale prefix.
     // We need to construct the login URL with the locale prefix so the

@@ -3,6 +3,8 @@
 import { Suspense, useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { useSearchParams, useRouter, usePathname } from "next/navigation";
+import { useSession } from "next-auth/react";
+import { useQueryClient } from "@tanstack/react-query";
 import { useProjects } from "@/lib/api";
 import { useAppStore, type TabId } from "@/lib/store";
 import { TopBar } from "@/components/top-bar";
@@ -75,8 +77,13 @@ export default function Home() {
 
 function HomeContent() {
   const { data: projects, isLoading } = useProjects();
+  const { status: sessionStatus } = useSession();
+  const queryClient = useQueryClient();
   const selectedProjectId = useAppStore((s) => s.selectedProjectId);
   const activeTab = useAppStore((s) => s.activeTab);
+  const isGuest = useAppStore((s) => s.isGuest);
+  const setGuestMode = useAppStore((s) => s.setGuestMode);
+  const clearGuestMode = useAppStore((s) => s.clearGuestMode);
   const setSelectedProject = useAppStore((s) => s.setSelectedProject);
   const setSelectedProjectId = useAppStore((s) => s.setSelectedProjectId);
   const setActiveTab = useAppStore((s) => s.setActiveTab);
@@ -91,6 +98,75 @@ function HomeContent() {
 
   useKeyboardShortcuts();
   useSwipeToOpenSidebar();
+
+  // === Guest mode detection ===
+  // When ?project=<slug>&guest=true is in the URL and the user is
+  // unauthenticated, load project data from the public API and inject
+  // it into TanStack Query cache. Tab components then read from cache
+  // without making separate API calls (staleTime: Infinity).
+  useEffect(() => {
+    const guestParam = searchParams.get("guest");
+    const projectParam = searchParams.get("project");
+    const isGuestUrl = guestParam === "true" && !!projectParam;
+
+    // Clear guest mode if user is authenticated or URL doesn't have guest param
+    if (!isGuestUrl || sessionStatus === "authenticated") {
+      if (isGuest) clearGuestMode();
+      return;
+    }
+
+    // Guest mode — load public project data
+    if (isGuestUrl && sessionStatus === "unauthenticated" && !isGuest) {
+      // Use a flag instead of setState to avoid lint error
+      let cancelled = false;
+      fetch(`/api/projects/${projectParam}/public`)
+        .then(async (res) => {
+          if (!res.ok) throw new Error("not found");
+          return res.json();
+        })
+        .then((data) => {
+          if (cancelled) return;
+          const projectId = data.project.id;
+          const slug = data.project.slug;
+
+          // Inject data into TanStack Query cache
+          // Dashboard data (totals, byPhase, byCategory, timeline)
+          queryClient.setQueryData(["dashboard", projectId], {
+            project: data.project,
+            totals: data.totals,
+            byPhase: data.byPhase,
+            byCategory: data.byCategory,
+            timeline: data.timeline,
+          });
+
+          // Budget items
+          queryClient.setQueryData(["budget", projectId], data.budgetItems);
+
+          // Payments
+          queryClient.setQueryData(["payments", projectId], data.payments);
+
+          // Time entries
+          queryClient.setQueryData(["time", projectId], data.timeEntries);
+
+          // Contacts (if available)
+          if (data.contacts) {
+            queryClient.setQueryData(["contacts", projectId], data.contacts);
+          }
+
+          // Attachments
+          queryClient.setQueryData(["attachments", projectId], data.attachments);
+
+          // Set guest mode in store
+          setGuestMode(projectId, slug);
+        })
+        .catch(() => {
+          if (cancelled) return;
+          // Redirect to login if project not found or not public
+          router.push("/auth/login");
+        });
+      return () => { cancelled = true; };
+    }
+  }, [searchParams, sessionStatus, isGuest, clearGuestMode, setGuestMode, queryClient, router]);
 
   // === Initialize sidebar state on mount ===
   // Desktop: open by default (or check localStorage)
@@ -218,11 +294,19 @@ function HomeContent() {
 
   const selectedProject = projects?.find((p) => p.id === selectedProjectId);
 
+  // Guest mode — construct a minimal Project object from the guest data
+  // so ProjectDetail can render. In guest mode, we don't have the full
+  // Project type (no ownerId, isPublic, etc.) but ProjectDetail only
+  // needs id + name for rendering tabs.
+  const guestProject = isGuest && selectedProjectId
+    ? { id: selectedProjectId, name: "", slug: "", address: null, description: null, starred: false, isPublic: true, ownerId: "", status: "", currency: "CZK", totalBudget: 0, startDate: null, endDate: null, categoryOrder: null, notes: null, fullAddress: null, mapUrl: null, heatLoss: null, energyRating: null, floorArea: null, floors: null, propertyNote: null, createdAt: "", updatedAt: "" }
+    : undefined;
+
   return (
     <div className="flex h-screen w-full flex-col overflow-hidden bg-background">
       {/* Session timeout warning — emits a toast 5 min before JWT
           expiry; renders nothing visually. */}
-      <SessionTimeoutWarning />
+      {!isGuest && <SessionTimeoutWarning />}
 
       {/* TopBar — sticky, full width, same on mobile + desktop */}
       <TopBar />
@@ -276,10 +360,12 @@ function HomeContent() {
 
         {/* === Main content === */}
         <main className="flex-1 overflow-y-auto">
-          {isLoading ? (
+          {!isGuest && (isLoading) ? (
             <div className="flex h-full items-center justify-center">
               <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
             </div>
+          ) : isGuest && guestProject ? (
+            <ProjectDetail project={guestProject} />
           ) : activeTab === "admin" ? (
             // Admin tab is account-level — render it directly even when
             // no project is selected. When a project IS selected, we still
@@ -303,7 +389,7 @@ function HomeContent() {
       </div>
 
       {/* Contextual FAB — mobile only, context-aware per active tab */}
-      {selectedProject && <ContextualFab />}
+      {(selectedProject || isGuest) && !isGuest && <ContextualFab />}
     </div>
   );
 }
