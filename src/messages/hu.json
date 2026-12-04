@@ -1031,7 +1031,8 @@
           "studyUrl": "Építészeti tanulmány",
           "documentationUrl": "Projektdokumentáció",
           "note": "Jegyzet",
-          "externalLinks": "Külső hivatkozások"
+          "externalLinks": "Külső hivatkozások",
+          "mapLink": "Helyszín a térképen"
         },
         "toasts": {
           "urlError": "A hivatkozások érvényes URL-ek kell legyenek (http:// vagy https://).",

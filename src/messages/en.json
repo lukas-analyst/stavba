@@ -1031,7 +1031,8 @@
           "studyUrl": "Architectural study",
           "documentationUrl": "Project documentation",
           "note": "Note",
-          "externalLinks": "External links"
+          "externalLinks": "External links",
+          "mapLink": "Location on map"
         },
         "toasts": {
           "urlError": "Links must be valid URLs (http:// or https://).",

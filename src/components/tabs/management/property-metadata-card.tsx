@@ -120,10 +120,6 @@ export function PropertyMetadataCard({
     project.heatLoss != null ? String(project.heatLoss) : "",
   );
   const [energyRating, setEnergyRating] = useState(project.energyRating ?? "");
-  const [studyUrl, setStudyUrl] = useState(project.studyUrl ?? "");
-  const [documentationUrl, setDocumentationUrl] = useState(
-    project.documentationUrl ?? "",
-  );
   const [mapUrl, setMapUrl] = useState(project.mapUrl ?? "");
   const [propertyNote, setPropertyNote] = useState(project.propertyNote ?? "");
   const t = useTranslations("tabs.management.property");
@@ -138,8 +134,6 @@ export function PropertyMetadataCard({
     project.floors ?? "",
     project.heatLoss ?? "",
     project.energyRating ?? "",
-    project.studyUrl ?? "",
-    project.documentationUrl ?? "",
     project.mapUrl ?? "",
     project.propertyNote ?? "",
   ].join("\u0000");
@@ -151,26 +145,20 @@ export function PropertyMetadataCard({
     setFloors(project.floors != null ? String(project.floors) : "");
     setHeatLoss(project.heatLoss != null ? String(project.heatLoss) : "");
     setEnergyRating(project.energyRating ?? "");
-    setStudyUrl(project.studyUrl ?? "");
-    setDocumentationUrl(project.documentationUrl ?? "");
     setMapUrl(project.mapUrl ?? "");
     setPropertyNote(project.propertyNote ?? "");
   }
 
-  const studyUrlValid = isValidUrl(studyUrl.trim());
-  const docUrlValid = isValidUrl(documentationUrl.trim());
   const mapUrlValid = mapUrl.trim() === "" || isValidUrl(mapUrl.trim());
 
   const handleSave = async () => {
-    if (!studyUrlValid || !docUrlValid || !mapUrlValid) {
+    if (!mapUrlValid) {
       toast.error(t("toasts.urlError"));
       return;
     }
     try {
       await updateProject.mutateAsync({
         fullAddress: fullAddress.trim() || null,
-        studyUrl: studyUrl.trim() || null,
-        documentationUrl: documentationUrl.trim() || null,
         mapUrl: mapUrl.trim() || null,
         heatLoss: heatLoss === "" ? null : Number(heatLoss),
         energyRating: energyRating || null,
@@ -195,8 +183,6 @@ export function PropertyMetadataCard({
     setFloors(project.floors != null ? String(project.floors) : "");
     setHeatLoss(project.heatLoss != null ? String(project.heatLoss) : "");
     setEnergyRating(project.energyRating ?? "");
-    setStudyUrl(project.studyUrl ?? "");
-    setDocumentationUrl(project.documentationUrl ?? "");
     setMapUrl(project.mapUrl ?? "");
     setPropertyNote(project.propertyNote ?? "");
     setEditing(false);
@@ -344,48 +330,6 @@ export function PropertyMetadataCard({
               </div>
             </div>
             <div className="space-y-1">
-              <Label htmlFor="mgmt-studyurl" className="type-label font-medium text-on-surface-variant">
-                {t("label.studyUrl")}
-              </Label>
-              <div className="relative">
-                <Input
-                  id="mgmt-studyurl"
-                  type="url"
-                  value={studyUrl}
-                  onChange={(e) => setStudyUrl(e.target.value)}
-                  placeholder="https://…"
-                  className={cn("h-9 rounded-md border-outline-variant bg-surface-container-low pr-9", !studyUrlValid && "border-danger")}
-                />
-                <ExternalLink className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-              </div>
-              {!studyUrlValid && (
-                <p className="type-label text-danger">
-                  {t("error.url")}
-                </p>
-              )}
-            </div>
-            <div className="space-y-1">
-              <Label htmlFor="mgmt-docurl" className="type-label font-medium text-on-surface-variant">
-                {t("label.documentationUrl")}
-              </Label>
-              <div className="relative">
-                <Input
-                  id="mgmt-docurl"
-                  type="url"
-                  value={documentationUrl}
-                  onChange={(e) => setDocumentationUrl(e.target.value)}
-                  placeholder="https://…"
-                  className={cn("h-9 rounded-md border-outline-variant bg-surface-container-low pr-9", !docUrlValid && "border-danger")}
-                />
-                <ExternalLink className="pointer-events-none absolute right-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted-foreground" />
-              </div>
-              {!docUrlValid && (
-                <p className="type-label text-danger">
-                  {t("error.url")}
-                </p>
-              )}
-            </div>
-            <div className="space-y-1">
               <Label htmlFor="mgmt-mapurl" className="type-label font-medium text-on-surface-variant">
                 {t("label.mapUrl")}
               </Label>
@@ -474,20 +418,14 @@ export function PropertyMetadataCard({
                 )}
               </dd>
             </div>
-            {/* Externí odkazy — hezké názvy (ExternalLinkButton s i18n labely) */}
-            {(project.studyUrl || project.documentationUrl || buildMapUrl({ mapUrl: project.mapUrl, fullAddress: project.fullAddress, address: project.address })) && (
+            {/* Map odkaz — pouze mapUrl (studyUrl/documentationUrl přesunuty do Projektových příloh) */}
+            {buildMapUrl({ mapUrl: project.mapUrl, fullAddress: project.fullAddress, address: project.address }) && (
               <div className="sm:col-span-2 space-y-2">
                 <dt className="flex items-center gap-1 type-label font-medium text-on-surface-variant">
-                  <ExternalLink className="h-3 w-3" /> {t("readOnly.externalLinks")}
+                  <MapPin className="h-3 w-3" /> {t("readOnly.mapLink")}
                 </dt>
                 <dd>
                   <div className="flex flex-wrap items-center gap-2">
-                    {project.studyUrl && (
-                      <ExternalLinkButton href={project.studyUrl} type="study" size="sm" />
-                    )}
-                    {project.documentationUrl && (
-                      <ExternalLinkButton href={project.documentationUrl} type="documentation" size="sm" />
-                    )}
                     {(() => {
                       const mapHref = buildMapUrl({ mapUrl: project.mapUrl, fullAddress: project.fullAddress, address: project.address });
                       return mapHref ? (

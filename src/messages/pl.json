@@ -1031,7 +1031,8 @@
           "studyUrl": "Projekt architektoniczny",
           "documentationUrl": "Dokumentacja projektu",
           "note": "Notatka",
-          "externalLinks": "Linki zewnętrzne"
+          "externalLinks": "Linki zewnętrzne",
+          "mapLink": "Lokalizacja na mapie"
         },
         "toasts": {
           "urlError": "Linki muszą być prawidłowymi URL (http:// lub https://).",

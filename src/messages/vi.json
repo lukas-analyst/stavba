@@ -1031,7 +1031,8 @@
           "studyUrl": "Nghiên cứu kiến trúc",
           "documentationUrl": "Tài liệu dự án",
           "note": "Ghi chú",
-          "externalLinks": "Liên kết ngoài"
+          "externalLinks": "Liên kết ngoài",
+          "mapLink": "Vị trí trên bản đồ"
         },
         "toasts": {
           "urlError": "Liên kết phải là URL hợp lệ (http:// hoặc https://).",

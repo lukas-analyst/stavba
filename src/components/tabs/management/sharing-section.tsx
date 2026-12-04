@@ -977,7 +977,7 @@ export function SharingSection({
           </div>
 
           {/* ===== QR code — CollapsibleSection (open on desktop, closed on mobile) ===== */}
-          <CollapsibleSection title={t("qr.title")}>
+          <CollapsibleSection title={t("qr.title")} defaultOpen={false}>
             <p className="type-label text-on-surface-variant">
               {t("qr.description")}
             </p>

@@ -1031,7 +1031,8 @@
           "studyUrl": "Architektonická studie",
           "documentationUrl": "Projektová dokumentace",
           "note": "Poznámka",
-          "externalLinks": "Externí odkazy"
+          "externalLinks": "Externí odkazy",
+          "mapLink": "Lokalita na mapě"
         },
         "toasts": {
           "urlError": "Odkazy musí být platné URL (http:// nebo https://).",

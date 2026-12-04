@@ -1031,7 +1031,8 @@
           "studyUrl": "Estudio arquitectónico",
           "documentationUrl": "Documentación del proyecto",
           "note": "Nota",
-          "externalLinks": "Enlaces externos"
+          "externalLinks": "Enlaces externos",
+          "mapLink": "Ubicación en el mapa"
         },
         "toasts": {
           "urlError": "Los enlaces deben ser URLs válidas (http:// o https://).",

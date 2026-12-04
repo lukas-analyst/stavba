@@ -297,16 +297,9 @@ export function DashboardTab({ projectId }: { projectId: string }) {
             </a>
           );
         })()}
-        {(project.studyUrl || project.documentationUrl || (attachments && attachments.length > 0)) && (
+        {(attachments && attachments.length > 0) && (
           <div className="flex flex-wrap items-center gap-2 pt-1">
-            {/* Stará URL pole — backward compat (zobrazeny jen pokud nebyly migrovány) */}
-            {project.studyUrl && (
-              <ExternalLinkButton href={project.studyUrl} type="study" size="xs" />
-            )}
-            {project.documentationUrl && (
-              <ExternalLinkButton href={project.documentationUrl} type="documentation" size="xs" />
-            )}
-            {/* Nové přílohy z project_attachments tabulky */}
+            {/* Přílohy z project_attachments tabulky */}
             {attachments?.map((att) => (
               <ExternalLinkButton
                 key={att.id}
