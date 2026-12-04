@@ -216,7 +216,7 @@ export default function PublicProjectPage({
     toast.error(t("toasts.notPublic"));
     // Slight delay so the toast can render before the redirect.
     const redirectTimer = setTimeout(() => {
-      router.push("/auth/login");
+      router.push(`/${locale}/auth/login`);
     }, 400);
     return () => clearTimeout(redirectTimer);
   }, [notFound, router, t]);
@@ -230,7 +230,7 @@ export default function PublicProjectPage({
       // call). Previously this redirected to /auth/login, but the public
       // page is the typical entry point for brand-new users who don't
       // have an account yet — registration is the more useful landing.
-      router.push(`/auth/register?callbackUrl=/p/${slug}`);
+      router.push(`/${locale}/auth/register?callbackUrl=/p/${slug}`);
       return;
     }
     setRequesting(true);

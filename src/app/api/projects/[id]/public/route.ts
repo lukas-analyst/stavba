@@ -55,7 +55,6 @@ export async function GET(
       startDate: true,
       endDate: true,
       isPublic: true,
-      isPublicViewer: true,
       fullAddress: true,
       mapUrl: true,
       heatLoss: true,
@@ -108,7 +107,6 @@ async function handlePublicProject(project: {
   startDate: Date | null;
   endDate: Date | null;
   isPublic: boolean;
-  isPublicViewer: boolean;
   fullAddress: string | null;
   mapUrl: string | null;
   heatLoss: number | null;
@@ -271,7 +269,6 @@ async function handlePublicProject(project: {
       totalBudget: project.totalBudget,
       startDate: project.startDate ? project.startDate.toISOString() : null,
       endDate: project.endDate ? project.endDate.toISOString() : null,
-      isPublicViewer: project.isPublicViewer,
       fullAddress: project.fullAddress,
       mapUrl: project.mapUrl,
       heatLoss: project.heatLoss,
