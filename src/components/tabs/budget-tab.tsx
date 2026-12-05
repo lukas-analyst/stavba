@@ -325,6 +325,9 @@ function BudgetTab({ projectId, dragEndHandlerRef }: { projectId: string; dragEn
   const [editingItem, setEditingItem] = useState<BudgetItem | null>(null);
   const [addTaskFor, setAddTaskFor] = useState<BudgetItem | null>(null);
   const [highlightId, setHighlightId] = useState<string | null>(null);
+  // Guest mode — when true, the tab renders in read-only mode (no Add/edit/delete,
+  // no selection mode, no bulk actions, no DnD reordering).
+  const isGuest = useAppStore((s) => s.isGuest);
   const rowRefs = useRef<Map<string, HTMLTableRowElement>>(new Map());
   // Accessibility (A4): visually-hidden live region announced to
   // screen-reader users after a successful drag-and-drop reorder.
@@ -376,6 +379,8 @@ function BudgetTab({ projectId, dragEndHandlerRef }: { projectId: string; dragEn
   // Listen for FAB "add item" trigger (mobile contextual FAB)
   useEffect(() => {
     const handler = (e: Event) => {
+      // Ignore FAB events in guest mode — guests can't add items.
+      if (isGuest) return;
       const action = (e as CustomEvent<string>).detail;
       if (action === "add-item") {
         setAddOpen(true);
@@ -383,7 +388,7 @@ function BudgetTab({ projectId, dragEndHandlerRef }: { projectId: string; dragEn
     };
     window.addEventListener("stavba:fab-add", handler);
     return () => window.removeEventListener("stavba:fab-add", handler);
-  }, []);
+  }, [isGuest]);
 
   const toggleCat = useCallback((cat: string) => {
     setCollapsedCats((prev) => {
@@ -693,18 +698,21 @@ function BudgetTab({ projectId, dragEndHandlerRef }: { projectId: string; dragEn
               (filled) to indicate the active state; otherwise it's a soft
               outline button. The active state also disables the row
               onClick (edit dialog) and reveals a sticky bulk-action bar
-              at the bottom of the budget root container. */}
-          <Button
-            onClick={toggleSelectionMode}
-            variant={selectionMode ? "default" : "outline"}
-            size="icon"
-            aria-pressed={selectionMode}
-            aria-label={t("toolbar.selectionMode")}
-            title={t("toolbar.selectionMode")}
-            className="h-9 w-9 shrink-0 rounded-full"
-          >
-            <ListChecks className="h-4 w-4" />
-          </Button>
+              at the bottom of the budget root container.
+              Hidden in guest mode (guests can't select/delete items). */}
+          {!isGuest && (
+            <Button
+              onClick={toggleSelectionMode}
+              variant={selectionMode ? "default" : "outline"}
+              size="icon"
+              aria-pressed={selectionMode}
+              aria-label={t("toolbar.selectionMode")}
+              title={t("toolbar.selectionMode")}
+              className="h-9 w-9 shrink-0 rounded-full"
+            >
+              <ListChecks className="h-4 w-4" />
+            </Button>
+          )}
 
           {/* MD3 Segmented Button — completion status
               Hidden on mobile (< sm) and replaced by the compact
@@ -829,15 +837,18 @@ function BudgetTab({ projectId, dragEndHandlerRef }: { projectId: string; dragEn
 
         {/* Desktop "Add item" button — hidden on mobile (mobile uses the FAB).
             Pushed to the end of the toolbar with ml-auto so it sits at the
-            right edge of the row it lands on. */}
-        <Button
-          onClick={() => setAddOpen(true)}
-          className="hidden sm:flex ml-auto gap-1.5 rounded-full"
-          size="sm"
-        >
-          <Plus className="h-4 w-4" />
-          {t("toolbar.add")}
-        </Button>
+            right edge of the row it lands on.
+            Hidden in guest mode (guests can't add items). */}
+        {!isGuest && (
+          <Button
+            onClick={() => setAddOpen(true)}
+            className="hidden sm:flex ml-auto gap-1.5 rounded-full"
+            size="sm"
+          >
+            <Plus className="h-4 w-4" />
+            {t("toolbar.add")}
+          </Button>
+        )}
       </div>
 
       {/* Budget table grouped by category — wrapped in SortableContext for category DnD */}
@@ -878,6 +889,7 @@ function BudgetTab({ projectId, dragEndHandlerRef }: { projectId: string; dragEn
                 onAddItem={() => {
                   setAddOpenForCategory(category);
                 }}
+                readOnly={isGuest}
               >
                 {/* Inner SortableContext for items within this category */}
                 <SortableContext items={itemIds} strategy={verticalListSortingStrategy}>
@@ -954,6 +966,7 @@ function BudgetTab({ projectId, dragEndHandlerRef }: { projectId: string; dragEn
                             onToggleSelection={toggleSelection}
                             allItems={items}
                             projectCurrency={project?.currency ?? "CZK"}
+                            readOnly={isGuest}
                           />
                         );
                       })}
@@ -970,8 +983,9 @@ function BudgetTab({ projectId, dragEndHandlerRef }: { projectId: string; dragEn
       {/* Bulk-action bar — sticky at the bottom of the budget root container.
           Only rendered when at least one item is selected. Shows the count
           of selected items + action buttons: mark complete/incomplete,
-          reject/unreject, delete selected, cancel selection. */}
-      {selectionMode && selectedIds.size > 0 && (
+          reject/unreject, delete selected, cancel selection.
+          Never rendered in guest mode (guests can't select items). */}
+      {!isGuest && selectionMode && selectedIds.size > 0 && (
         <div className="sticky bottom-4 z-40 rounded-lg border border-outline-variant bg-surface-container-high p-3 shadow-lg">
           <div className="flex flex-wrap items-center gap-2">
             <span className="type-body font-medium">

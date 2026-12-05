@@ -96,6 +96,7 @@ import { EmptyStateBox } from "@/components/empty-state-box";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useAnalytics } from "@/hooks/use-analytics";
 import { QueryError } from "@/components/ui/query-error";
+import { useAppStore } from "@/lib/store";
 
 export function ContactsTab({ projectId }: { projectId: string }) {
   const { data: contacts, isLoading, isError, refetch } = useContacts(projectId);
@@ -105,10 +106,14 @@ export function ContactsTab({ projectId }: { projectId: string }) {
   const [editContact, setEditContact] = useState<Contact | null>(null);
   const [detailContact, setDetailContact] = useState<Contact | null>(null);
   const t = useTranslations("tabs.contacts");
+  // Guest mode — when true, the tab is read-only (no Add/Edit/Delete).
+  const isGuest = useAppStore((s) => s.isGuest);
 
-  // Listen for FAB "add contact" trigger (mobile contextual FAB)
+  // Listen for FAB "add contact" trigger (mobile contextual FAB).
+  // No-op in guest mode — the add dialog should never open.
   useEffect(() => {
     const handler = (e: Event) => {
+      if (isGuest) return;
       const action = (e as CustomEvent<string>).detail;
       if (action === "add-contact") {
         setAddOpen(true);
@@ -116,7 +121,7 @@ export function ContactsTab({ projectId }: { projectId: string }) {
     };
     window.addEventListener("stavba:fab-add", handler);
     return () => window.removeEventListener("stavba:fab-add", handler);
-  }, []);
+  }, [isGuest]);
 
   // Build a lookup of contactId → stat for quick access in cards
   const statsByContactId = new Map<string, ContactStat>();
@@ -145,9 +150,11 @@ export function ContactsTab({ projectId }: { projectId: string }) {
           title={t("empty.title")}
           description={t("empty.description")}
           action={
-            <Button size="sm" onClick={() => setAddOpen(true)}>
-              <Plus className="mr-1 h-4 w-4" /> {t("empty.button.first")}
-            </Button>
+            !isGuest && (
+              <Button size="sm" onClick={() => setAddOpen(true)}>
+                <Plus className="mr-1 h-4 w-4" /> {t("empty.button.first")}
+              </Button>
+            )
           }
         />
       ) : (
@@ -237,6 +244,8 @@ function ContactCard({
   const t = useTranslations("tabs.contacts");
   const tContactTypes = useTranslations("contactTypes");
   const locale = useLocale() as Locale;
+  // Guest mode — hide edit/delete affordances on cards.
+  const isGuest = useAppStore((s) => s.isGuest);
   const contactTypeInfo = CONTACT_TYPES.find((c) => c.value === contact.type);
   const contactTypeEmoji = contactTypeInfo?.emoji ?? "•";
   const contactTypeLabelStr = tContactTypes(contact.type);
@@ -269,38 +278,40 @@ function ContactCard({
               </Badge>
             </div>
           </div>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button
-                variant="ghost"
-                size="icon"
-                aria-label="More options"
-                className="h-7 w-7 rounded-full state-layer-on-surface opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
-                onClick={(e) => e.stopPropagation()}
-              >
-                <MoreHorizontal className="h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
-              <DropdownMenuItem
-                onClick={(e) => {
-                  e.stopPropagation();
-                  onEdit();
-                }}
-              >
-                <Pencil className="mr-2 h-3.5 w-3.5" /> {t("menu.edit")}
-              </DropdownMenuItem>
-              <DropdownMenuItem
-                className="text-destructive focus:text-destructive"
-                onClick={(e) => {
-                  e.stopPropagation();
-                  setConfirm(true);
-                }}
-              >
-                <Trash2 className="mr-2 h-3.5 w-3.5" /> {t("menu.delete")}
-              </DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          {!isGuest && (
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="More options"
+                  className="h-7 w-7 rounded-full state-layer-on-surface opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <MoreHorizontal className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" onClick={(e) => e.stopPropagation()}>
+                <DropdownMenuItem
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    onEdit();
+                  }}
+                >
+                  <Pencil className="mr-2 h-3.5 w-3.5" /> {t("menu.edit")}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  className="text-destructive focus:text-destructive"
+                  onClick={(e) => {
+                    e.stopPropagation();
+                    setConfirm(true);
+                  }}
+                >
+                  <Trash2 className="mr-2 h-3.5 w-3.5" /> {t("menu.delete")}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+          )}
         </div>
       </CardHeader>
       <CardContent className="space-y-2">
@@ -423,46 +434,48 @@ function ContactCard({
         </CardFooter>
       )}
 
-      <Dialog open={confirm} onOpenChange={setConfirm}>
-        <DialogContent className="max-w-sm">
-          <DialogHeader>
-            <DialogTitle>{t("delete.title")}</DialogTitle>
-            <DialogDescription>
-              {t.rich("delete.body", {
-                name: contact.name,
-                strong: (chunks) => <strong>{chunks}</strong>,
-              })}
-            </DialogDescription>
-          </DialogHeader>
-          <DialogFooter>
-            <Button variant="outline" onClick={() => setConfirm(false)}>
-              {t("delete.cancel")}
-            </Button>
-            <Button
-              variant="destructive"
-              disabled={deleteContact.isPending}
-              onClick={async () => {
-                try {
-                  // Close any open dialogs that reference this contact
-                  // BEFORE the mutation fires, so the React Query
-                  // invalidation (which removes the card from the DOM)
-                  // does not race with the dialog rendering a stale
-                  // contact reference.
-                  onDelete?.(contact.id);
-                  await deleteContact.mutateAsync(contact.id);
-                  toast.success(t("toasts.deleteSuccess"));
-                  setConfirm(false);
-                } catch (err) {
-                  toast.error(err instanceof Error ? err.message : t("toasts.deleteError"));
-                }
-              }}
-            >
-              {deleteContact.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
-              {t("delete.confirm")}
-            </Button>
-          </DialogFooter>
-        </DialogContent>
-      </Dialog>
+      {!isGuest && (
+        <Dialog open={confirm} onOpenChange={setConfirm}>
+          <DialogContent className="max-w-sm">
+            <DialogHeader>
+              <DialogTitle>{t("delete.title")}</DialogTitle>
+              <DialogDescription>
+                {t.rich("delete.body", {
+                  name: contact.name,
+                  strong: (chunks) => <strong>{chunks}</strong>,
+                })}
+              </DialogDescription>
+            </DialogHeader>
+            <DialogFooter>
+              <Button variant="outline" onClick={() => setConfirm(false)}>
+                {t("delete.cancel")}
+              </Button>
+              <Button
+                variant="destructive"
+                disabled={deleteContact.isPending}
+                onClick={async () => {
+                  try {
+                    // Close any open dialogs that reference this contact
+                    // BEFORE the mutation fires, so the React Query
+                    // invalidation (which removes the card from the DOM)
+                    // does not race with the dialog rendering a stale
+                    // contact reference.
+                    onDelete?.(contact.id);
+                    await deleteContact.mutateAsync(contact.id);
+                    toast.success(t("toasts.deleteSuccess"));
+                    setConfirm(false);
+                  } catch (err) {
+                    toast.error(err instanceof Error ? err.message : t("toasts.deleteError"));
+                  }
+                }}
+              >
+                {deleteContact.isPending && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
+                {t("delete.confirm")}
+              </Button>
+            </DialogFooter>
+          </DialogContent>
+        </Dialog>
+      )}
     </Card>
   );
 }
@@ -510,8 +523,22 @@ function ContactPersonsSection({
   const deletePerson = useDeleteContactPerson(projectId, contactId);
   const t = useTranslations("tabs.contacts");
   const tCommon = useTranslations("common");
+  // Guest mode — hide add/delete affordances for persons.
+  const isGuest = useAppStore((s) => s.isGuest);
 
   const [showAddForm, setShowAddForm] = useState(false);
+  // If guest mode is enabled while the add form is open, collapse it
+  // so the form never renders in read-only mode.
+  //
+  // The "adjust state during render" pattern (per React docs:
+  // https://react.dev/learn/you-might-not-need-an-effect#adjusting-some-state-when-a-prop-changes)
+  // is used instead of `useEffect` to avoid the cascading-render smell that
+  // trips the `react-hooks/set-state-in-effect` lint rule.
+  const [prevIsGuest, setPrevIsGuest] = useState(isGuest);
+  if (prevIsGuest !== isGuest) {
+    setPrevIsGuest(isGuest);
+    if (isGuest) setShowAddForm(false);
+  }
   const [newPerson, setNewPerson] = useState({
     firstName: "",
     lastName: "",
@@ -561,18 +588,20 @@ function ContactPersonsSection({
             </span>
           )}
         </h4>
-        <Button
-          variant="outline"
-          size="sm"
-          className="h-7 gap-1 rounded-full px-2 type-label"
-          onClick={() => setShowAddForm(!showAddForm)}
-        >
-          {showAddForm ? <X className="h-3 w-3" /> : <Plus className="h-3 w-3" />} {showAddForm ? tCommon("cancel") : t("persons.button.add")}
-        </Button>
+        {!isGuest && (
+          <Button
+            variant="outline"
+            size="sm"
+            className="h-7 gap-1 rounded-full px-2 type-label"
+            onClick={() => setShowAddForm(!showAddForm)}
+          >
+            {showAddForm ? <X className="h-3 w-3" /> : <Plus className="h-3 w-3" />} {showAddForm ? tCommon("cancel") : t("persons.button.add")}
+          </Button>
+        )}
       </div>
 
-      {/* Add form (expandable) */}
-      {showAddForm && (
+      {/* Add form (expandable) — hidden in guest mode */}
+      {showAddForm && !isGuest && (
         <div className="space-y-2 rounded-lg border border-outline-variant bg-surface-container-low p-3">
           <div className="grid grid-cols-2 gap-2">
             <div className="space-y-1">
@@ -691,18 +720,20 @@ function ContactPersonsSection({
                     )}
                   </div>
                 </div>
-                {/* Delete button */}
-                <Button
-                  variant="ghost"
-                  size="icon"
-                  className="h-7 w-7 shrink-0 rounded-full state-layer-on-surface opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
-                  onClick={() => handleDelete(p.id, `${p.firstName} ${p.lastName}`)}
-                  disabled={deletePerson.isPending}
-                  aria-label={t("persons.aria.delete", { firstName: p.firstName, lastName: p.lastName })}
-                  title={t("persons.deleteTitle")}
-                >
-                  <Trash2 className="h-3.5 w-3.5 text-muted-foreground hover:text-danger" />
-                </Button>
+                {/* Delete button — hidden in guest mode */}
+                {!isGuest && (
+                  <Button
+                    variant="ghost"
+                    size="icon"
+                    className="h-7 w-7 shrink-0 rounded-full state-layer-on-surface opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                    onClick={() => handleDelete(p.id, `${p.firstName} ${p.lastName}`)}
+                    disabled={deletePerson.isPending}
+                    aria-label={t("persons.aria.delete", { firstName: p.firstName, lastName: p.lastName })}
+                    title={t("persons.deleteTitle")}
+                  >
+                    <Trash2 className="h-3.5 w-3.5 text-muted-foreground hover:text-danger" />
+                  </Button>
+                )}
               </div>
             );
           })}
@@ -736,6 +767,8 @@ function ContactDetailDialog({
   const t = useTranslations("tabs.contacts");
   const tContactTypes = useTranslations("contactTypes");
   const locale = useLocale() as Locale;
+  // Guest mode — hide the Edit button in the detail dialog header.
+  const isGuest = useAppStore((s) => s.isGuest);
   if (!contact) return null;
   const contactTypeInfo = CONTACT_TYPES.find((c) => c.value === contact.type);
   const contactTypeEmoji = contactTypeInfo?.emoji ?? "•";
@@ -778,9 +811,11 @@ function ContactDetailDialog({
                   )}
                 </div>
               </div>
-              <Button variant="outline" size="sm" onClick={onEdit} className="shrink-0">
-                <Pencil className="mr-1.5 h-3.5 w-3.5" /> {t("detail.button.edit")}
-              </Button>
+              {!isGuest && (
+                <Button variant="outline" size="sm" onClick={onEdit} className="shrink-0">
+                  <Pencil className="mr-1.5 h-3.5 w-3.5" /> {t("detail.button.edit")}
+                </Button>
+              )}
             </div>
           </DialogHeader>
 

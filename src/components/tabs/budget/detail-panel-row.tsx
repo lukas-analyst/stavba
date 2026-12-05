@@ -31,11 +31,13 @@ export function DetailPanelRow({
   projectId,
   childItems = [],
   selectionMode = false,
+  readOnly = false,
 }: {
   item: BudgetItem;
   projectId: string;
   childItems?: BudgetItem[];
   selectionMode?: boolean;
+  readOnly?: boolean;
 }) {
   const updateItem = useUpdateBudgetItem(projectId);
   const { trackEvent } = useAnalytics(projectId);
@@ -79,6 +81,7 @@ export function DetailPanelRow({
               value={item.note}
               onCommit={(v) => update("note", v)}
               placeholder={t("placeholder.note")}
+              readOnly={readOnly}
             />
           </div>
 

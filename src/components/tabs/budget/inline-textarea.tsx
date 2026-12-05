@@ -16,14 +16,28 @@ export function InlineTextarea({
   placeholder,
   maxLength = 500,
   maxRows = 5,
+  readOnly = false,
 }: {
   value: string | null;
   onCommit: (v: string | null) => void;
   placeholder?: string;
   maxLength?: number;
   maxRows?: number;
+  /** When true, renders as plain text (no textarea). Used in guest mode. */
+  readOnly?: boolean;
 }) {
   const charCount = (value ?? "").length;
+
+  // Read-only mode: render as plain text paragraph (no textarea, no char count).
+  if (readOnly) {
+    return (
+      <div className="space-y-1">
+        <p className="type-body whitespace-pre-wrap min-h-[1.5rem] px-1 py-0.5">
+          {value ?? <span className="text-muted-foreground/50">{placeholder ?? "—"}</span>}
+        </p>
+      </div>
+    );
+  }
 
   return (
     <div className="space-y-1">

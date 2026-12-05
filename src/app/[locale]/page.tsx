@@ -130,7 +130,31 @@ function HomeContent() {
           const projectId = data.project.id;
           const slug = data.project.slug;
 
-          // Inject data into TanStack Query cache
+          // Inject data into TanStack Query cache.
+          //
+          // GUEST MODE STALETIME: we set staleTime=Infinity + gcTime=Infinity
+          // for ALL guest cache entries via setQueryDefaults. This prevents
+          // React Query from refetching (the authenticated API would 401)
+          // and from garbage-collecting the data when the user switches tabs.
+          // The data injected here is the ONLY source — there is no fallback.
+          const guestQueryKeys = [
+            ["dashboard", projectId],
+            ["budget", projectId],
+            ["payments", projectId],
+            ["time", projectId],
+            ["contacts", projectId],
+            ["attachments", projectId],
+          ];
+          for (const key of guestQueryKeys) {
+            queryClient.setQueryDefaults(key, {
+              staleTime: Infinity,
+              gcTime: Infinity,
+              refetchOnMount: false,
+              refetchOnWindowFocus: false,
+              refetchOnReconnect: false,
+            });
+          }
+
           // Dashboard data (totals, byPhase, byCategory, timeline)
           queryClient.setQueryData(["dashboard", projectId], {
             project: data.project,

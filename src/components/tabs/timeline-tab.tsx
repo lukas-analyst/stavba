@@ -2,6 +2,7 @@
 
 import { useState, useMemo, useEffect } from "react";
 import { useDashboard, useUpdateBudgetItem, useBudgetItems } from "@/lib/api";
+import { useAppStore } from "@/lib/store";
 import { Skeleton } from "@/components/ui/skeleton";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -112,6 +113,8 @@ function isMilestoneItem(item: { dateFrom: string | null; dateTo: string | null 
 export function TimelineTab({ projectId }: { projectId: string }) {
   const { data, isLoading, isError, refetch } = useDashboard(projectId);
   const updateItem = useUpdateBudgetItem(projectId);
+  // Guest mode — when true, the timeline is read-only (no double-click edit, no drag).
+  const isGuest = useAppStore((s) => s.isGuest);
   const t = useTranslations("tabs.timeline");
   const tc = useTranslations("common");
   const tPhases = useTranslations("phases");
@@ -612,14 +615,18 @@ export function TimelineTab({ projectId }: { projectId: string }) {
                               isCritical={criticalPath.has(it.id)}
                               zoom={zoom}
                               rangeStart={rangeStart}
-                              onDoubleClick={() => setEditingItem({
-                                id: it.id,
-                                dateFrom: it.dateFrom,
-                                dateTo: it.dateTo,
-                                subcategory: it.subcategory,
-                                category: it.category,
-                              })}
+                              onDoubleClick={() => {
+                                if (isGuest) return; // guests can't edit dates
+                                setEditingItem({
+                                  id: it.id,
+                                  dateFrom: it.dateFrom,
+                                  dateTo: it.dateTo,
+                                  subcategory: it.subcategory,
+                                  category: it.category,
+                                });
+                              }}
                               onDragEnd={(newFrom, newTo) => {
+                                if (isGuest) return; // guests can't drag-reschedule
                                 const dragData: Record<string, unknown> = {};
                                 if (newFrom) dragData.dateFrom = newFrom.toISOString();
                                 if (newTo) dragData.dateTo = newTo.toISOString();

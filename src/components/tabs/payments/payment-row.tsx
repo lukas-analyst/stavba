@@ -44,6 +44,7 @@ export const PaymentRow = memo(function PaymentRow({
   rowId,
   projectId,
   projectCurrency = "CZK",
+  readOnly = false,
   onEdit,
   onDelete,
   onAddInstallment,
@@ -57,6 +58,13 @@ export const PaymentRow = memo(function PaymentRow({
   // Project's default currency — used to format the converted amount
   // shown in parentheses when `payment.currency` is set (foreign).
   projectCurrency?: string;
+  /**
+   * When true (guest mode), the row renders as plain display-only text:
+   * inline editors are frozen, the row isn't clickable to open the edit
+   * dialog, and the actions dropdown menu (edit / delete / add installment)
+   * is hidden. All data stays visible.
+   */
+  readOnly?: boolean;
   onEdit: () => void;
   onDelete: () => void;
   // Show "Add installment" menu item — only for installment-parent rows.
@@ -113,23 +121,31 @@ export const PaymentRow = memo(function PaymentRow({
     <TableRow
       id={rowId}
       className={cn(
-        "group cursor-pointer hover:bg-muted/30 cv-row",
+        "group cv-row",
+        // Only treat the row as a clickable "edit" affordance when edits
+        // are allowed — in guest mode it's a plain display row.
+        !readOnly && "cursor-pointer hover:bg-muted/30",
         isChild && "bg-success/5",
         highlighted && "bg-warning-soft/60 ring-2 ring-inset ring-warning/50",
       )}
-      onClick={() => onEdit()}
-      title={t("row.aria.clickToEdit")}
+      onClick={readOnly ? undefined : () => onEdit()}
+      title={readOnly ? undefined : t("row.aria.clickToEdit")}
       // Accessibility (A3): keyboard users can focus the row and press
       // Enter to open the edit dialog (same as a click). The aria-label
       // includes the payment description so screen-reader users hear
-      // which row they're on before activating it.
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          onEdit();
-        }
-      }}
+      // which row they're on before activating it. In guest mode the row
+      // isn't focusable (nothing to activate).
+      tabIndex={readOnly ? undefined : 0}
+      onKeyDown={
+        readOnly
+          ? undefined
+          : (e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                onEdit();
+              }
+            }
+      }
       aria-label={t("row.aria.editRow", {
         description: payment.description || payment.vendor || "",
       })}
@@ -180,6 +196,7 @@ export const PaymentRow = memo(function PaymentRow({
             value={payment.date}
             onCommit={(v) => update("date", v)}
             ariaLabel={t("column.date")}
+            readOnly={readOnly}
           />
         </div>
       </TableCell>
@@ -255,20 +272,27 @@ export const PaymentRow = memo(function PaymentRow({
       </TableCell>
 
       <TableCell className={cn(childIndent, rowBg)} onClick={(e) => e.stopPropagation()}>
-        <Select value={payment.type} onValueChange={(v) => update("type", v)}>
-          <SelectTrigger className="h-7 w-auto border-0 px-1 type-label-sm shadow-none hover:bg-surface-container-high gap-1">
-            <Badge variant="outline" className="type-label-sm">
-              {paymentTypeEmoji} {paymentTypeLabelStr}
-            </Badge>
-          </SelectTrigger>
-          <SelectContent>
-            {PAYMENT_TYPES.map((pt) => (
-              <SelectItem key={pt.value} value={pt.value}>
-                {pt.emoji} {tPaymentTypes(pt.value)}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        {readOnly ? (
+          // Read-only: render the type as a plain badge (no Select trigger).
+          <Badge variant="outline" className="type-label-sm">
+            {paymentTypeEmoji} {paymentTypeLabelStr}
+          </Badge>
+        ) : (
+          <Select value={payment.type} onValueChange={(v) => update("type", v)}>
+            <SelectTrigger className="h-7 w-auto border-0 px-1 type-label-sm shadow-none hover:bg-surface-container-high gap-1">
+              <Badge variant="outline" className="type-label-sm">
+                {paymentTypeEmoji} {paymentTypeLabelStr}
+              </Badge>
+            </SelectTrigger>
+            <SelectContent>
+              {PAYMENT_TYPES.map((pt) => (
+                <SelectItem key={pt.value} value={pt.value}>
+                  {pt.emoji} {tPaymentTypes(pt.value)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
       </TableCell>
       <TableCell className={cn("type-label text-on-surface-variant", childIndent, rowBg)}>
         {payment.contact?.name || "—"}
@@ -299,6 +323,7 @@ export const PaymentRow = memo(function PaymentRow({
               suffix={` ${projectSymbol}`}
               className="font-semibold text-warning"
               ariaLabel={t("column.amount")}
+              readOnly={readOnly}
             />
           )}
           {isParent && meta?.invoiceTotal != null && (
@@ -314,50 +339,59 @@ export const PaymentRow = memo(function PaymentRow({
         </div>
       </TableCell>
       <TableCell className={cn(childIndent, rowBg)} onClick={(e) => e.stopPropagation()}>
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button variant="ghost" size="icon" aria-label="More options" className="h-8 w-8 opacity-100 sm:opacity-0 sm:group-hover:opacity-100">
-              <MoreHorizontal className="h-4 w-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={onEdit}>
-              <Pencil className="mr-2 h-3.5 w-3.5" /> {t("row.menu.edit")}
-            </DropdownMenuItem>
-            {isParent && onAddInstallment && (
-              <DropdownMenuItem onClick={onAddInstallment}>
-                <Plus className="mr-2 h-3.5 w-3.5" /> {t("row.menu.addInstallment")}
-              </DropdownMenuItem>
-            )}
-            <DropdownMenuItem
-              className="text-destructive focus:text-destructive"
-              onClick={() => setConfirm(true)}
-            >
-              <Trash2 className="mr-2 h-3.5 w-3.5" /> {t("row.menu.delete")}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-        <Dialog open={confirm} onOpenChange={setConfirm}>
-          <DialogContent className="max-w-sm">
-            <DialogHeader>
-              <DialogTitle>{t("row.delete.title")}</DialogTitle>
-              <DialogDescription>
-                {t.rich("row.delete.body", {
-                  amount: formatCurrency(payment.amount, paymentCurrency, locale),
-                  strong: (chunks) => <strong>{chunks}</strong>,
-                })}
-              </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <Button variant="outline" onClick={() => setConfirm(false)}>
-                {t("row.delete.cancel")}
-              </Button>
-              <Button variant="destructive" onClick={() => { setConfirm(false); onDelete(); }}>
-                {t("row.delete.confirm")}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+        {/* In read-only (guest) mode the actions dropdown (edit / add
+            installment / delete) is hidden — guests can only view. The
+            delete-confirm Dialog is co-located here, but since the only
+            trigger that opens it lives in the dropdown, it can never
+            mount in guest mode so we skip both. */}
+        {!readOnly && (
+          <>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button variant="ghost" size="icon" aria-label="More options" className="h-8 w-8 opacity-100 sm:opacity-0 sm:group-hover:opacity-100">
+                  <MoreHorizontal className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={onEdit}>
+                  <Pencil className="mr-2 h-3.5 w-3.5" /> {t("row.menu.edit")}
+                </DropdownMenuItem>
+                {isParent && onAddInstallment && (
+                  <DropdownMenuItem onClick={onAddInstallment}>
+                    <Plus className="mr-2 h-3.5 w-3.5" /> {t("row.menu.addInstallment")}
+                  </DropdownMenuItem>
+                )}
+                <DropdownMenuItem
+                  className="text-destructive focus:text-destructive"
+                  onClick={() => setConfirm(true)}
+                >
+                  <Trash2 className="mr-2 h-3.5 w-3.5" /> {t("row.menu.delete")}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <Dialog open={confirm} onOpenChange={setConfirm}>
+              <DialogContent className="max-w-sm">
+                <DialogHeader>
+                  <DialogTitle>{t("row.delete.title")}</DialogTitle>
+                  <DialogDescription>
+                    {t.rich("row.delete.body", {
+                      amount: formatCurrency(payment.amount, paymentCurrency, locale),
+                      strong: (chunks) => <strong>{chunks}</strong>,
+                    })}
+                  </DialogDescription>
+                </DialogHeader>
+                <DialogFooter>
+                  <Button variant="outline" onClick={() => setConfirm(false)}>
+                    {t("row.delete.cancel")}
+                  </Button>
+                  <Button variant="destructive" onClick={() => { setConfirm(false); onDelete(); }}>
+                    {t("row.delete.confirm")}
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </>
+        )}
       </TableCell>
     </TableRow>
   );

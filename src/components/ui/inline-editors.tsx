@@ -20,6 +20,7 @@ export function InlineNumber({
   className,
   align = "right",
   ariaLabel,
+  readOnly = false,
 }: {
   value: number | null;
   onCommit: (v: number | null) => void;
@@ -32,9 +33,33 @@ export function InlineNumber({
    * visible value alone (a number) has no semantic meaning without context.
    */
   ariaLabel?: string;
+  /**
+   * When true, renders as plain text (no click-to-edit). Used in guest mode
+   * so guests can see all values but can't edit them.
+   */
+  readOnly?: boolean;
 }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(value?.toString() ?? "");
+
+  // Read-only mode: render as plain text span (no button, no input).
+  if (readOnly) {
+    return (
+      <span
+        className={cn(
+          "block w-full px-1 py-0.5 type-body",
+          align === "right" ? "text-right" : "text-left",
+          className,
+        )}
+      >
+        {value === null || value === undefined ? (
+          <span className="text-muted-foreground/50">—</span>
+        ) : (
+          <span className="tabular-nums">{formatNumber(value, suffix ?? "")}</span>
+        )}
+      </span>
+    );
+  }
 
   if (editing) {
     return (
@@ -96,6 +121,7 @@ export function InlineDate({
   onCommit,
   align = "left",
   ariaLabel,
+  readOnly = false,
 }: {
   value: string | null;
   onCommit: (v: string | null) => void;
@@ -107,9 +133,31 @@ export function InlineDate({
    * without context.
    */
   ariaLabel?: string;
+  /**
+   * When true, renders as plain text (no click-to-edit). Used in guest mode.
+   */
+  readOnly?: boolean;
 }) {
   const [editing, setEditing] = useState(false);
   const [draft, setDraft] = useState(value ? value.substring(0, 10) : "");
+
+  // Read-only mode: render as plain text span (no button, no input).
+  if (readOnly) {
+    return (
+      <span
+        className={cn(
+          "block w-full px-1 py-0.5 type-body",
+          align === "right" ? "text-right" : "text-left",
+        )}
+      >
+        {value ? (
+          <span>{formatDate(value)}</span>
+        ) : (
+          <span className="text-muted-foreground/50">—</span>
+        )}
+      </span>
+    );
+  }
 
   if (editing) {
     return (

@@ -64,6 +64,7 @@ export function SortableCategoryCard({
   onAddItem,
   projectCurrency,
   children,
+  readOnly = false,
 }: {
   id: string;
   categoryName: string;
@@ -75,6 +76,8 @@ export function SortableCategoryCard({
   onAddItem?: () => void;
   projectCurrency: string;
   children: React.ReactNode;
+  /** When true, hides the drag handle and "add item" button. Used in guest mode. */
+  readOnly?: boolean;
 }) {
   const t = useTranslations("tabs.budget.category");
   const locale = useLocale() as Locale;
@@ -113,15 +116,18 @@ export function SortableCategoryCard({
             className="group flex w-full items-center gap-2 px-4 py-2.5 text-left hover:bg-muted/50"
             {...attributes}
           >
-            {/* Drag handle — larger touch target on mobile (32px → 20px on desktop) */}
-            <span
-              {...listeners}
-              className="flex h-8 w-8 cursor-grab items-center justify-center rounded text-muted-foreground/40 hover:bg-muted hover:text-foreground active:cursor-grabbing md:h-5 md:w-5"
-              aria-label={t("aria.drag")}
-              onClick={(e) => e.stopPropagation()}
-            >
-              <GripVertical className="h-4 w-4" />
-            </span>
+            {/* Drag handle — larger touch target on mobile (32px → 20px on desktop).
+                Hidden in read-only mode (guests can't reorder categories). */}
+            {!readOnly && (
+              <span
+                {...listeners}
+                className="flex h-8 w-8 cursor-grab items-center justify-center rounded text-muted-foreground/40 hover:bg-muted hover:text-foreground active:cursor-grabbing md:h-5 md:w-5"
+                aria-label={t("aria.drag")}
+                onClick={(e) => e.stopPropagation()}
+              >
+                <GripVertical className="h-4 w-4" />
+              </span>
+            )}
             {collapsed ? (
               <ChevronRight className="h-4 w-4" />
             ) : (
@@ -138,8 +144,9 @@ export function SortableCategoryCard({
               </Badge>
             )}
             {/* Add item to this category (green plus) — span instead of button
-                to avoid nested <button> inside CollapsibleTrigger */}
-            {onAddItem && (
+                to avoid nested <button> inside CollapsibleTrigger.
+                Hidden in read-only mode (guests can't add items). */}
+            {onAddItem && !readOnly && (
               <span
                 role="button"
                 tabIndex={0}

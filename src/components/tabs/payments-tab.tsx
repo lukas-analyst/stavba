@@ -54,6 +54,7 @@ import {
   type SortKey,
 } from "./payments/types";
 import { QueryError } from "@/components/ui/query-error";
+import { useAppStore } from "@/lib/store";
 
 // ===== Sorting =====
 // `sortPayments` is kept here in the main tab file (per task spec:
@@ -94,6 +95,7 @@ function sortPayments(a: Payment, b: Payment, key: SortKey, locale: Locale): num
 }
 
 export function PaymentsTab({ projectId }: { projectId: string }) {
+  const isGuest = useAppStore((s) => s.isGuest);
   const { data: payments, isLoading, isError, refetch } = usePayments(projectId);
   const { data: budgetItems } = useBudgetItems(projectId);
   const { data: contacts } = useContacts(projectId);
@@ -150,9 +152,12 @@ export function PaymentsTab({ projectId }: { projectId: string }) {
   // the parent row.
   const [highlightInvoiceId, setHighlightInvoiceId] = useState<string | null>(null);
 
-  // Listen for FAB "add payment" trigger (mobile contextual FAB)
+  // Listen for FAB "add payment" trigger (mobile contextual FAB).
+  // In guest mode the FAB is hidden (handled in page.tsx), but we guard the
+  // handler too so any stray `stavba:fab-add` events are a no-op.
   useEffect(() => {
     const handler = (e: Event) => {
+      if (isGuest) return;
       const action = (e as CustomEvent<string>).detail;
       if (action === "add-payment") {
         setAddOpen(true);
@@ -160,7 +165,7 @@ export function PaymentsTab({ projectId }: { projectId: string }) {
     };
     window.addEventListener("stavba:fab-add", handler);
     return () => window.removeEventListener("stavba:fab-add", handler);
-  }, []);
+  }, [isGuest]);
 
   // Group payments: standalone payments + installment groups
   // A payment is an "installment parent" if it has invoiceTotal != null (regardless of children).
@@ -345,17 +350,20 @@ export function PaymentsTab({ projectId }: { projectId: string }) {
             ) : null;
           })()}
         </div>
-        {/* Desktop "Add payment" button — hidden on mobile (mobile uses the FAB).
-            Pushed to the end of the toolbar with ml-auto so it sits at the
-            right edge of the row it lands on. */}
-        <Button
-          onClick={() => setAddOpen(true)}
-          className="hidden sm:flex ml-auto gap-1.5 rounded-full"
-          size="sm"
-        >
-          <Plus className="h-4 w-4" />
-          {t("toolbar.add")}
-        </Button>
+        {/* Desktop "Add payment" button — hidden on mobile (mobile uses the FAB)
+            and in guest mode (no edits allowed). Pushed to the end of the
+            toolbar with ml-auto so it sits at the right edge of the row it
+            lands on. */}
+        {!isGuest && (
+          <Button
+            onClick={() => setAddOpen(true)}
+            className="hidden sm:flex ml-auto gap-1.5 rounded-full"
+            size="sm"
+          >
+            <Plus className="h-4 w-4" />
+            {t("toolbar.add")}
+          </Button>
+        )}
       </div>
 
       {isLoading ? (
@@ -370,7 +378,7 @@ export function PaymentsTab({ projectId }: { projectId: string }) {
               : t("empty.description.noMatch")
           }
           action={
-            payments?.length === 0 ? (
+            payments?.length === 0 && !isGuest ? (
               <Button size="sm" onClick={() => setAddOpen(true)}>
                 <Plus className="mr-1 h-4 w-4" /> {t("empty.button.first")}
               </Button>
@@ -385,6 +393,7 @@ export function PaymentsTab({ projectId }: { projectId: string }) {
             <InvoicesOverview
               groups={filteredGroups}
               onAddInstallment={(parent) => setInstallmentPrefillParent(parent)}
+              readOnly={isGuest}
               onShow={(parentId) => {
                 setHighlightInvoiceId(parentId);
                 // Defer scroll until after React commits the (possible) state-driven className change.
@@ -426,6 +435,7 @@ export function PaymentsTab({ projectId }: { projectId: string }) {
                         payment={p}
                         projectId={projectId}
                         projectCurrency={projectCurrency}
+                        readOnly={isGuest}
                         onEdit={() => setEditPayment(p)}
                         updatePayment={updatePayment}
                         onDelete={async () => {
@@ -460,6 +470,7 @@ export function PaymentsTab({ projectId }: { projectId: string }) {
                       rowId={`invoice-row-${parent.id}`}
                       projectId={projectId}
                       projectCurrency={projectCurrency}
+                      readOnly={isGuest}
                       onEdit={() => setEditPayment(parent)}
                       updatePayment={updatePayment}
                       onAddInstallment={() => setInstallmentPrefillParent(parent)}
@@ -493,6 +504,7 @@ export function PaymentsTab({ projectId }: { projectId: string }) {
                         highlighted={highlightInvoiceId === parent.id}
                         projectId={projectId}
                         projectCurrency={projectCurrency}
+                        readOnly={isGuest}
                         onEdit={() => setEditPayment(c)}
                         updatePayment={updatePayment}
                         onDelete={async () => {
@@ -507,14 +519,17 @@ export function PaymentsTab({ projectId }: { projectId: string }) {
                       />,
                     );
                   });
-                  // "Add installment" row — small inline button at the end of the group.
-                  rows.push(
-                    <AddInstallmentRow
-                      key={`add-${parent.id}`}
-                      parent={parent}
-                      onAdd={() => setInstallmentPrefillParent(parent)}
-                    />,
-                  );
+                  // "Add installment" row — small inline button at the end of
+                  // the group. Hidden in guest mode (no edits allowed).
+                  if (!isGuest) {
+                    rows.push(
+                      <AddInstallmentRow
+                        key={`add-${parent.id}`}
+                        parent={parent}
+                        onAdd={() => setInstallmentPrefillParent(parent)}
+                      />,
+                    );
+                  }
                   return rows;
                 })}
               </TableBody>

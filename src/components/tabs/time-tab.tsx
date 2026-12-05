@@ -76,6 +76,7 @@ import { useLocale, useTranslations } from "next-intl";
 import type { Locale } from "@/i18n/config";
 import { SegmentedButton } from "@/components/ui/segmented-button";
 import { QueryError } from "@/components/ui/query-error";
+import { useAppStore } from "@/lib/store";
 
 type SortKey = "date" | "worker" | "hours" | "workerType";
 
@@ -106,6 +107,8 @@ export function TimeTab({ projectId }: { projectId: string }) {
   const tAll = useTranslations();
   const activeLocale = useLocale() as Locale;
   const bcp47 = toBcp47(activeLocale);
+  // Guest mode: when true the tab is read-only — no Add/Edit/Delete actions.
+  const isGuest = useAppStore((s) => s.isGuest);
   const [addOpen, setAddOpen] = useState(false);
   const [editEntry, setEditEntry] = useState<TimeEntry | null>(null);
   const [search, setSearch] = useState("");
@@ -137,9 +140,12 @@ export function TimeTab({ projectId }: { projectId: string }) {
     setRenderLimit(50);
   }
 
-  // Listen for FAB "add time" trigger (mobile contextual FAB)
+  // Listen for FAB "add time" trigger (mobile contextual FAB).
+  // No-op in guest mode — the FAB itself is hidden, but we guard here too
+  // so a stray event can't open the add dialog for unauthenticated viewers.
   useEffect(() => {
     const handler = (e: Event) => {
+      if (isGuest) return;
       const action = (e as CustomEvent<string>).detail;
       if (action === "add-time") {
         setAddOpen(true);
@@ -147,7 +153,7 @@ export function TimeTab({ projectId }: { projectId: string }) {
     };
     window.addEventListener("stavba:fab-add", handler);
     return () => window.removeEventListener("stavba:fab-add", handler);
-  }, []);
+  }, [isGuest]);
 
   // Unique categories derived from budget items for the category filter
   const categories = useMemo(() => {
@@ -313,17 +319,20 @@ export function TimeTab({ projectId }: { projectId: string }) {
             {t("weekly.title")}
           </span>
         )}
-        {/* Desktop "Add time entry" button — hidden on mobile (mobile uses the FAB).
-            Pushed to the end of the toolbar with ml-auto so it sits at the
-            right edge of the row it lands on. */}
-        <Button
-          onClick={() => setAddOpen(true)}
-          className="hidden sm:flex ml-auto gap-1.5 rounded-full"
-          size="sm"
-        >
-          <Plus className="h-4 w-4" />
-          {t("toolbar.add")}
-        </Button>
+        {/* Desktop "Add time entry" button — hidden on mobile (mobile uses the
+            FAB) and in guest mode (guests can't create entries). Pushed to the
+            end of the toolbar with ml-auto so it sits at the right edge of the
+            row it lands on. */}
+        {!isGuest && (
+          <Button
+            onClick={() => setAddOpen(true)}
+            className="hidden sm:flex ml-auto gap-1.5 rounded-full"
+            size="sm"
+          >
+            <Plus className="h-4 w-4" />
+            {t("toolbar.add")}
+          </Button>
+        )}
       </div>
 
       {isLoading ? (
@@ -344,6 +353,7 @@ export function TimeTab({ projectId }: { projectId: string }) {
           entries={entries ?? []}
           projectId={projectId}
           onEdit={(entry) => setEditEntry(entry)}
+          readOnly={isGuest}
         />
       ) : filtered.length === 0 ? (
         <EmptyStateBox
@@ -355,7 +365,7 @@ export function TimeTab({ projectId }: { projectId: string }) {
               : t("empty.description.noMatch")
           }
           action={
-            entries?.length === 0 ? (
+            entries?.length === 0 && !isGuest ? (
               <Button size="sm" onClick={() => setAddOpen(true)}>
                 <Plus className="mr-1 h-4 w-4" /> {t("empty.button.firstRecord")}
               </Button>
@@ -386,6 +396,7 @@ export function TimeTab({ projectId }: { projectId: string }) {
                     projectId={projectId}
                     onEdit={() => setEditEntry(entry)}
                     updateTimeEntry={updateTimeEntry}
+                    readOnly={isGuest}
                     onDelete={async () => {
                       try {
                         await deleteTimeEntry.mutateAsync(entry.id);
@@ -644,10 +655,13 @@ function WeeklyTimesheet({
   entries,
   projectId,
   onEdit,
+  readOnly = false,
 }: {
   entries: TimeEntry[];
   projectId: string;
   onEdit: (entry: TimeEntry) => void;
+  /** When true (guest mode), cells are non-interactive — no click-through to edit. */
+  readOnly?: boolean;
 }) {
   const t = useTranslations("tabs.time");
   const tc = useTranslations("common");
@@ -694,6 +708,8 @@ function WeeklyTimesheet({
   })();
 
   const handleCellClick = (cell: WeeklyCell) => {
+    // No-op in guest mode — cells are view-only.
+    if (readOnly) return;
     if (cell.firstEntry) {
       trackEvent("weekly_edit_entry", { hours: cell.hours });
       onEdit(cell.firstEntry);
@@ -783,11 +799,11 @@ function WeeklyTimesheet({
                         key={i}
                         className={cn(
                           "text-center tabular-nums",
-                          cell.firstEntry && "cursor-pointer",
+                          cell.firstEntry && !readOnly && "cursor-pointer",
                         )}
                         onClick={() => cell.firstEntry && handleCellClick(cell)}
                         title={
-                          cell.firstEntry
+                          cell.firstEntry && !readOnly
                             ? tc("edit")
                             : undefined
                         }
@@ -894,12 +910,16 @@ function TimeRow({
   onEdit,
   onDelete,
   updateTimeEntry,
+  readOnly = false,
 }: {
   entry: TimeEntry;
   projectId: string;
   onEdit: () => void;
   onDelete: () => void;
   updateTimeEntry?: ReturnType<typeof useUpdateTimeEntry>;
+  /** When true (guest mode), inline editors render as plain text, the row
+   * isn't click-to-edit, and the edit/delete dropdown is hidden. */
+  readOnly?: boolean;
 }) {
   const t = useTranslations("tabs.time");
   const tc = useTranslations("common");
@@ -918,20 +938,27 @@ function TimeRow({
 
   return (
     <TableRow
-      className="group cursor-pointer hover:bg-muted/30 cv-row"
-      onClick={() => onEdit()}
-      title={t("aria.rowClick")}
+      className={cn(
+        "group hover:bg-muted/30 cv-row",
+        !readOnly && "cursor-pointer",
+      )}
+      onClick={readOnly ? undefined : () => onEdit()}
+      title={readOnly ? undefined : t("aria.rowClick")}
       // Accessibility (A3): keyboard users can focus the row and press
       // Enter to open the edit dialog (same as a click). The aria-label
       // includes the worker name so screen-reader users hear which row
       // they're on before activating it.
-      tabIndex={0}
-      onKeyDown={(e) => {
-        if (e.key === "Enter") {
-          e.preventDefault();
-          onEdit();
-        }
-      }}
+      tabIndex={readOnly ? -1 : 0}
+      onKeyDown={
+        readOnly
+          ? undefined
+          : (e) => {
+              if (e.key === "Enter") {
+                e.preventDefault();
+                onEdit();
+              }
+            }
+      }
       aria-label={t("aria.editRow", { workerName: entry.workerName || "" })}
     >
       <TableCell className="w-16">
@@ -949,6 +976,7 @@ function TimeRow({
             value={entry.date}
             onCommit={(v) => update("date", v)}
             ariaLabel={t("column.date")}
+            readOnly={readOnly}
           />
           {entry.dateTo && (
             <span className="type-label text-time">
@@ -974,7 +1002,7 @@ function TimeRow({
         <Select
           value={entry.workerType}
           onValueChange={(v) => update("workerType", v)}
-          disabled={!!entry.contact}
+          disabled={!!entry.contact || readOnly}
         >
           <SelectTrigger className="h-7 w-auto border-0 px-1 type-label-sm shadow-none hover:bg-surface-container-high gap-1 data-[disabled]:opacity-100">
             <Badge variant="outline" className="type-label-sm">
@@ -1004,58 +1032,66 @@ function TimeRow({
           suffix=" h"
           className="font-semibold text-time"
           ariaLabel={t("column.hours")}
+          readOnly={readOnly}
         />
       </TableCell>
       <TableCell
         className="text-right"
         onClick={(e) => e.stopPropagation()}
       >
-        <DropdownMenu>
-          <DropdownMenuTrigger asChild>
-            <Button
-              variant="ghost"
-              size="icon"
-              aria-label="More options"
-              className="h-8 w-8 opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
-              onClick={(e) => e.stopPropagation()}
-            >
-              <MoreHorizontal className="h-4 w-4" />
-            </Button>
-          </DropdownMenuTrigger>
-          <DropdownMenuContent align="end">
-            <DropdownMenuItem onClick={onEdit}>
-              <Pencil className="mr-2 h-3.5 w-3.5" /> {tc("edit")}
-            </DropdownMenuItem>
-            <DropdownMenuItem
-              className="text-destructive focus:text-destructive"
-              onClick={() => setConfirm(true)}
-            >
-              <Trash2 className="mr-2 h-3.5 w-3.5" /> {tc("delete")}
-            </DropdownMenuItem>
-          </DropdownMenuContent>
-        </DropdownMenu>
-        <Dialog open={confirm} onOpenChange={setConfirm}>
-          <DialogContent className="max-w-sm">
-            <DialogHeader>
-              <DialogTitle>{t("dialog.delete.title")}</DialogTitle>
-              <DialogDescription>
-                {t.rich("dialog.delete.body", {
-                  workerName: entry.workerName,
-                  hours: formatNumber(entry.hours, " h", activeLocale),
-                  strong: (chunks) => <strong>{chunks}</strong>,
-                })}
-              </DialogDescription>
-            </DialogHeader>
-            <DialogFooter>
-              <Button variant="outline" onClick={() => setConfirm(false)}>
-                {tc("cancel")}
-              </Button>
-              <Button variant="destructive" onClick={() => { setConfirm(false); onDelete(); }}>
-                {tc("delete")}
-              </Button>
-            </DialogFooter>
-          </DialogContent>
-        </Dialog>
+        {/* Edit/delete actions — hidden in guest (read-only) mode. The
+            confirm Dialog is bundled with the dropdown since it can only be
+            triggered from the now-hidden delete menu item. */}
+        {!readOnly && (
+          <>
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  aria-label="More options"
+                  className="h-8 w-8 opacity-100 sm:opacity-0 sm:group-hover:opacity-100"
+                  onClick={(e) => e.stopPropagation()}
+                >
+                  <MoreHorizontal className="h-4 w-4" />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end">
+                <DropdownMenuItem onClick={onEdit}>
+                  <Pencil className="mr-2 h-3.5 w-3.5" /> {tc("edit")}
+                </DropdownMenuItem>
+                <DropdownMenuItem
+                  className="text-destructive focus:text-destructive"
+                  onClick={() => setConfirm(true)}
+                >
+                  <Trash2 className="mr-2 h-3.5 w-3.5" /> {tc("delete")}
+                </DropdownMenuItem>
+              </DropdownMenuContent>
+            </DropdownMenu>
+            <Dialog open={confirm} onOpenChange={setConfirm}>
+              <DialogContent className="max-w-sm">
+                <DialogHeader>
+                  <DialogTitle>{t("dialog.delete.title")}</DialogTitle>
+                  <DialogDescription>
+                    {t.rich("dialog.delete.body", {
+                      workerName: entry.workerName,
+                      hours: formatNumber(entry.hours, " h", activeLocale),
+                      strong: (chunks) => <strong>{chunks}</strong>,
+                    })}
+                  </DialogDescription>
+                </DialogHeader>
+                <DialogFooter>
+                  <Button variant="outline" onClick={() => setConfirm(false)}>
+                    {tc("cancel")}
+                  </Button>
+                  <Button variant="destructive" onClick={() => { setConfirm(false); onDelete(); }}>
+                    {tc("delete")}
+                  </Button>
+                </DialogFooter>
+              </DialogContent>
+            </Dialog>
+          </>
+        )}
       </TableCell>
     </TableRow>
   );

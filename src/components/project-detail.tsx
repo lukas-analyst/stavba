@@ -77,6 +77,10 @@ export function ProjectDetail({ project }: { project: Project }) {
   const setEditDialogOpen = useAppStore((s) => s.setEditDialogOpen);
   const auditDialogOpen = useAppStore((s) => s.auditDialogOpen);
   const setAuditDialogOpen = useAppStore((s) => s.setAuditDialogOpen);
+  // Guest mode — skip rendering edit/audit dialogs (they're only triggered
+  // from the management tab, which is hidden in guest mode, but this is
+  // a defense-in-depth guard against any stray store state).
+  const isGuest = useAppStore((s) => s.isGuest);
   const qc = useQueryClient();
 
   // === Analytics: track page_view + timeSpent for the current tab ===
@@ -215,17 +219,23 @@ export function ProjectDetail({ project }: { project: Project }) {
         {activeTab === "admin" && <AdminTab />}
       </div>
 
-      {/* Dialogs — managed by Zustand store (replaces window events) */}
-      <ProjectDialog
-        open={editDialogOpen}
-        onOpenChange={setEditDialogOpen}
-        project={project}
-      />
-      <AuditLogDialog
-        open={auditDialogOpen}
-        onOpenChange={setAuditDialogOpen}
-        projectId={project.id}
-      />
+      {/* Dialogs — managed by Zustand store (replaces window events).
+          Skipped in guest mode (defense-in-depth — the management tab that
+          triggers these is already hidden from guests). */}
+      {!isGuest && (
+        <>
+          <ProjectDialog
+            open={editDialogOpen}
+            onOpenChange={setEditDialogOpen}
+            project={project}
+          />
+          <AuditLogDialog
+            open={auditDialogOpen}
+            onOpenChange={setAuditDialogOpen}
+            projectId={project.id}
+          />
+        </>
+      )}
     </>
   );
 }

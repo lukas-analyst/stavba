@@ -36,6 +36,7 @@ export function SortableBudgetItemRows({
   onToggleSelection,
   allItems,
   projectCurrency,
+  readOnly = false,
 }: {
   sortableId: string;
   item: BudgetItem;
@@ -56,6 +57,7 @@ export function SortableBudgetItemRows({
   onToggleSelection: (id: string) => void;
   allItems?: BudgetItem[];
   projectCurrency: string;
+  readOnly?: boolean;
 }) {
   const {
     attributes,
@@ -98,6 +100,7 @@ export function SortableBudgetItemRows({
         onToggleSelection={onToggleSelection}
         allItems={allItems}
         projectCurrency={projectCurrency}
+        readOnly={readOnly}
       />
     </RowDragContext.Provider>
   );
@@ -126,6 +129,7 @@ export function SortableChildRow({
   onToggleSelection,
   allItems,
   projectCurrency,
+  readOnly = false,
 }: {
   childId: string;
   item: BudgetItem;
@@ -143,6 +147,7 @@ export function SortableChildRow({
   onToggleSelection: (id: string) => void;
   allItems?: BudgetItem[];
   projectCurrency: string;
+  readOnly?: boolean;
 }) {
   const {
     attributes,
@@ -181,6 +186,7 @@ export function SortableChildRow({
         onToggleSelection={onToggleSelection}
         allItems={allItems}
         projectCurrency={projectCurrency}
+        readOnly={readOnly}
       />
     </RowDragContext.Provider>
   );
@@ -209,6 +215,7 @@ function BudgetItemRows({
   onToggleSelection,
   allItems,
   projectCurrency,
+  readOnly = false,
 }: {
   item: BudgetItem;
   childItems: BudgetItem[];
@@ -231,6 +238,7 @@ function BudgetItemRows({
   // row doesn't subscribe to the React Query cache itself.
   allItems?: BudgetItem[];
   projectCurrency: string;
+  readOnly?: boolean;
 }) {
   const reorder = useReorder(projectId);
   const handleMoveChild = (siblings: BudgetItem[], idx: number, dir: -1 | 1) => {
@@ -283,6 +291,7 @@ function BudgetItemRows({
         onToggleSelection={onToggleSelection}
         allItems={allItems}
         projectCurrency={projectCurrency}
+        readOnly={readOnly}
       />
       {isExpanded && !isChild && (
         <DetailPanelRow
@@ -290,6 +299,7 @@ function BudgetItemRows({
           projectId={projectId}
           childItems={childItems}
           selectionMode={selectionMode}
+          readOnly={readOnly}
         />
       )}
       {isExpanded && hasChildren && !isChild && (
@@ -316,6 +326,7 @@ function BudgetItemRows({
                 onToggleSelection={onToggleSelection}
                 allItems={allItems}
                 projectCurrency={projectCurrency}
+                readOnly={readOnly}
               />
             );
           })}

@@ -102,6 +102,7 @@ export const BudgetRow = memo(function BudgetRow({
   onToggleSelection,
   allItems,
   projectCurrency,
+  readOnly = false,
 }: {
   item: BudgetItem;
   projectId: string;
@@ -126,6 +127,8 @@ export const BudgetRow = memo(function BudgetRow({
   // this particular row.
   allItems?: BudgetItem[];
   projectCurrency: string;
+  /** When true, all edit controls are hidden and inline editors render as plain text. Used in guest mode. */
+  readOnly?: boolean;
 }) {
   const updateItem = useUpdateBudgetItem(projectId);
   const deleteItem = useDeleteBudgetItem(projectId);
@@ -189,10 +192,10 @@ export const BudgetRow = memo(function BudgetRow({
       style={dragCtx?.sortableStyle}
       {...(dragCtx?.sortableAttributes ?? {})}
       onClick={() => {
-        // Disable the edit-dialog shortcut when in selection mode —
-        // clicking the row body in selection mode does nothing (the
-        // user must use the explicit checkbox to toggle selection).
-        if (selectionMode) return;
+        // Disable the edit-dialog shortcut when in selection mode OR read-only —
+        // clicking the row body does nothing (the user must use the explicit
+        // menu action, which is also hidden in read-only mode).
+        if (selectionMode || readOnly) return;
         onEdit(item);
       }}
       // Accessibility (A3): keyboard users can focus the row and press
@@ -202,9 +205,9 @@ export const BudgetRow = memo(function BudgetRow({
       // (tabIndex=undefined) to avoid a misleading focusable-but-inert
       // element. aria-label is also omitted in selection mode (the
       // checkbox already announces the row via its own aria-label).
-      tabIndex={!selectionMode ? 0 : undefined}
+      tabIndex={!selectionMode && !readOnly ? 0 : undefined}
       onKeyDown={
-        !selectionMode
+        !selectionMode && !readOnly
           ? (e) => {
               if (e.key === "Enter") {
                 e.preventDefault();
@@ -220,10 +223,9 @@ export const BudgetRow = memo(function BudgetRow({
       }
       className={cn(
         "group transition-colors",
-        // In selection mode the row body is no longer clickable (the
-        // edit dialog is invoked via the actions menu instead), so we
-        // drop the `cursor-pointer` hint to avoid misleading the user.
-        selectionMode ? "cursor-default" : "cursor-pointer",
+        // In selection mode OR read-only the row body is not clickable, so
+        // we drop the `cursor-pointer` hint to avoid misleading the user.
+        (selectionMode || readOnly) ? "cursor-default" : "cursor-pointer",
         // Virtual paint hint — browser skips painting off-screen rows,
         // dramatically improving scroll perf for 100+ item projects.
         // Children rows inherit from parent's expanded state.
@@ -269,8 +271,9 @@ export const BudgetRow = memo(function BudgetRow({
       {/* Drag handle cell — top-level items AND child tasks.
           Children get a lighter, indented handle to hint at sub-level.
           Cell width is wider on mobile (w-12) to comfortably fit the
-          32px touch target; collapses to w-8 on desktop. */}
-      {dragCtx?.listeners ? (
+          32px touch target; collapses to w-8 on desktop.
+          Hidden in read-only mode (guests can't reorder). */}
+      {dragCtx?.listeners && !readOnly ? (
         <TableCell className="w-12 align-middle sm:w-8">
           <span
             {...dragCtx.listeners}
@@ -412,7 +415,7 @@ export const BudgetRow = memo(function BudgetRow({
                 )}
               </Badge>
             )}
-            {!isChild && onAddTask && (
+            {!isChild && onAddTask && !readOnly && (
               <button
                 onClick={(e) => {
                   e.stopPropagation();
@@ -446,26 +449,36 @@ export const BudgetRow = memo(function BudgetRow({
 
       {/* Fáze */}
       <TableCell onClick={(e) => e.stopPropagation()}>
-        <Select
-          value={item.phase}
-          onValueChange={(v) => update("phase", v)}
-        >
-          <SelectTrigger className="h-7 border-0 px-1 type-label shadow-none hover:bg-muted">
-            <Badge
-              variant="outline"
-              className={cn("h-5 px-1.5 type-label-sm", PHASE_COLORS[item.phase] ?? "")}
-            >
-              {tPhases(item.phase)}
-            </Badge>
-          </SelectTrigger>
-          <SelectContent>
-            {PHASES.map((p) => (
-              <SelectItem key={p} value={p}>
-                {tPhases(p)}
-              </SelectItem>
-            ))}
-          </SelectContent>
-        </Select>
+        {readOnly ? (
+          // Read-only: render as plain Badge (no Select dropdown)
+          <Badge
+            variant="outline"
+            className={cn("h-5 px-1.5 type-label-sm", PHASE_COLORS[item.phase] ?? "")}
+          >
+            {tPhases(item.phase)}
+          </Badge>
+        ) : (
+          <Select
+            value={item.phase}
+            onValueChange={(v) => update("phase", v)}
+          >
+            <SelectTrigger className="h-7 border-0 px-1 type-label shadow-none hover:bg-muted">
+              <Badge
+                variant="outline"
+                className={cn("h-5 px-1.5 type-label-sm", PHASE_COLORS[item.phase] ?? "")}
+              >
+                {tPhases(item.phase)}
+              </Badge>
+            </SelectTrigger>
+            <SelectContent>
+              {PHASES.map((p) => (
+                <SelectItem key={p} value={p}>
+                  {tPhases(p)}
+                </SelectItem>
+              ))}
+            </SelectContent>
+          </Select>
+        )}
       </TableCell>
 
       {/* Plán (Kč) — Variant D:
@@ -509,6 +522,7 @@ export const BudgetRow = memo(function BudgetRow({
                   className="text-right tabular-nums text-muted-foreground hover:text-foreground"
                   suffix={` ${projectSymbol}`}
                   ariaLabel={tColumn("plan")}
+                  readOnly={readOnly}
                 />
               </span>
             )}
@@ -532,6 +546,7 @@ export const BudgetRow = memo(function BudgetRow({
             className={cn("text-right font-medium")}
             suffix={` ${projectSymbol}`}
             ariaLabel={tColumn("plan")}
+            readOnly={readOnly}
           />
         )}
       </TableCell>
@@ -543,6 +558,7 @@ export const BudgetRow = memo(function BudgetRow({
           onCommit={(v) => update("planDays", v)}
           className={cn("text-right type-label", childCount > 0 && "font-semibold")}
           ariaLabel={tColumn("days")}
+          readOnly={readOnly}
         />
       </TableCell>
 
@@ -552,6 +568,7 @@ export const BudgetRow = memo(function BudgetRow({
           value={item.dateFrom}
           onCommit={(v) => update("dateFrom", v)}
           ariaLabel={tColumn("dateFrom")}
+          readOnly={readOnly}
         />
       </TableCell>
 
@@ -561,6 +578,7 @@ export const BudgetRow = memo(function BudgetRow({
           value={item.dateTo}
           onCommit={(v) => update("dateTo", v)}
           ariaLabel={tColumn("dateTo")}
+          readOnly={readOnly}
         />
       </TableCell>
 
@@ -599,6 +617,7 @@ export const BudgetRow = memo(function BudgetRow({
                   className="text-right tabular-nums text-muted-foreground hover:text-foreground"
                   suffix={` ${projectSymbol}`}
                   ariaLabel={tColumn("actual")}
+                  readOnly={readOnly}
                 />
               </span>
             )}
@@ -609,6 +628,7 @@ export const BudgetRow = memo(function BudgetRow({
             onCommit={(v) => update("actualCost", v)}
             className={cn("text-right", overBudget && "font-semibold text-danger")}
             ariaLabel={tColumn("actual")}
+            readOnly={readOnly}
           />
         )}
         {overBudget && (
@@ -623,8 +643,28 @@ export const BudgetRow = memo(function BudgetRow({
         {displayActualHours > 0 ? formatNumber(displayActualHours, " h") : "—"}
       </TableCell>
 
-      {/* Stav: Nutné + Hotovo + Rejected (X) — stopPropagation prevents row edit dialog */}
+      {/* Stav: Nutné + Hotovo + Rejected (X) — stopPropagation prevents row edit dialog.
+          Hidden in read-only mode (guests can't toggle status). */}
       <TableCell className="text-center" onClick={(e) => e.stopPropagation()}>
+        {readOnly ? (
+          // Read-only: render status as static badges (no toggle buttons)
+          <div className="flex items-center justify-center gap-1">
+            {item.required && (
+              <span title={t("required.titleRequired")} className="inline-flex h-5 w-5 items-center justify-center rounded-full bg-warning-soft type-label-sm font-bold text-warning-strong">
+                !
+              </span>
+            )}
+            {item.completed && !item.rejected && (
+              <CheckCircle2 className="h-4 w-4 text-success" />
+            )}
+            {item.rejected && (
+              <X className="h-4 w-4 text-danger" />
+            )}
+            {!item.required && !item.completed && !item.rejected && (
+              <span className="text-muted-foreground/30">—</span>
+            )}
+          </div>
+        ) : (
         <div className="flex items-center justify-center gap-1">
           <Button
             type="button"
@@ -685,10 +725,13 @@ export const BudgetRow = memo(function BudgetRow({
             <X className="h-4 w-4 sm:h-3.5 sm:w-3.5" />
           </Button>
         </div>
+        )}
       </TableCell>
 
-      {/* Akce — stopPropagation prevents row edit dialog when opening menu */}
+      {/* Akce — stopPropagation prevents row edit dialog when opening menu.
+          Hidden in read-only mode (guests can't edit/duplicate/delete/move). */}
       <TableCell onClick={(e) => e.stopPropagation()}>
+        {!readOnly && (
         <div className="flex items-center">
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
@@ -753,6 +796,7 @@ export const BudgetRow = memo(function BudgetRow({
             </DropdownMenuContent>
           </DropdownMenu>
         </div>
+        )}
         <Dialog open={confirmDelete} onOpenChange={setConfirmDelete}>
           <DialogContent className="max-w-sm">
             <DialogHeader>

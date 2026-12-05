@@ -31,10 +31,13 @@ export function InvoicesOverview({
   groups,
   onAddInstallment,
   onShow,
+  readOnly = false,
 }: {
   groups: { parent: Payment; installments: Payment[] }[];
   onAddInstallment: (parent: Payment) => void;
   onShow: (parentId: string) => void;
+  /** When true, hides the "Add installment" button. Used in guest mode. */
+  readOnly?: boolean;
 }) {
   const t = useTranslations("tabs.payments");
   const locale = useLocale() as Locale;
@@ -168,6 +171,7 @@ export function InvoicesOverview({
                   className="h-7 flex-1"
                   onClick={() => onAddInstallment(c.parent)}
                   title={t("invoices.button.addInstallmentTitle")}
+                  style={readOnly ? { display: "none" } : undefined}
                 >
                   <Plus className="mr-1 h-3.5 w-3.5" /> {t("invoices.button.addInstallment")}
                 </Button>
