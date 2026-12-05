@@ -16,6 +16,7 @@ import { SessionTimeoutWarning } from "@/components/session-timeout-warning";
 import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useSwipeToOpenSidebar } from "@/hooks/use-swipe-sidebar";
+import { useGuestClaim } from "@/hooks/use-guest-claim";
 import { Loader2, X } from "lucide-react";
 
 const VALID_TABS: ReadonlySet<TabId> = new Set<TabId>([
@@ -99,6 +100,10 @@ function HomeContent() {
 
   useKeyboardShortcuts();
   useSwipeToOpenSidebar();
+  // Guest claim — when a guest registers/logs in, attribute their anonymous
+  // telemetry activity to their new user account. No-op if there was no
+  // guest session (no guestId in localStorage).
+  useGuestClaim();
 
   // === Guest mode detection ===
   // When ?project=<slug>&guest=true is in the URL and the user is

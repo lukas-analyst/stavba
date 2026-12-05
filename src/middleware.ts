@@ -73,6 +73,13 @@ function isPublicProjectApi(pathname: string): boolean {
   return /^\/api\/projects\/[^/]+\/public\/?$/.test(pathname);
 }
 
+// Guest analytics endpoint — public (no auth) telemetry for guest viewers.
+// Bypassed by the auth guard so unauthenticated guests can POST page_view
+// events. Still subject to the CSRF guard (same-origin check).
+function isGuestAnalyticsApi(pathname: string): boolean {
+  return pathname === "/api/analytics/guest";
+}
+
 // Public routes that should NEVER get a locale prefix and don't require
 // auth. next-intl middleware is skipped for these so the URL stays clean.
 function isLocaleExemptPath(pathname: string): boolean {
@@ -182,6 +189,14 @@ export async function middleware(req: NextRequest) {
 
   // Public project view API — no auth, no intl. Read-only.
   if (isPublicProjectApi(pathname)) {
+    return NextResponse.next();
+  }
+
+  // Guest analytics API — public (no auth) telemetry endpoint for guest
+  // viewers. Bypassed by the auth guard, but STILL subject to the CSRF
+  // guard (which was already checked above for all /api/* non-GET methods).
+  // This lets unauthenticated guests POST page_view events.
+  if (isGuestAnalyticsApi(pathname)) {
     return NextResponse.next();
   }
 

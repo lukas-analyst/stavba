@@ -1882,7 +1882,11 @@
         "unknownUser": "Nieznany",
         "unknownProject": "Projekt {id}",
         "tooltipHour": "{hour}:00 — {count, plural, one {# zdarzenie} few {# zdarzenia} many {# zdarzeń} other {# zdarzeń}}",
-        "tooltipDay": "{day}: {count}"
+        "tooltipDay": "{day}: {count}",
+        "guestBadge": {
+          "label": "Gość",
+          "title": "To zdarzenie zostało wygenerowane przez nieuwierzytelnionego widza gościa. Po rejestracji/logowaniu aktywność jest przypisywana użytkownikowi."
+        }
       },
       "filter": {
         "label": "Filtry:",
@@ -3103,7 +3107,11 @@
       "analytics": {
         "eventTypeRequired": "Typ zdarzenia jest wymagany.",
         "createFailed": "Rejestrowanie zdarzenia analitycznego nie powiodło się. Spróbuj ponownie.",
-        "fetchFailed": "Pobranie analityki nie powiodło się. Spróbuj ponownie."
+        "fetchFailed": "Pobranie analityki nie powiodło się. Spróbuj ponownie.",
+        "invalidGuestId": "Nieprawidłowy identyfikator gościa.",
+        "eventTypeNotAllowed": "Ten typ zdarzenia nie jest dozwolony dla gości.",
+        "rateLimited": "Zbyt wiele żądań. Spróbuj ponownie później.",
+        "claimFailed": "Przypisanie aktywności gościa nie powiodło się. Spróbuj ponownie."
       },
       "admin": {
         "backfillFailed": "Backfill nie powiódł się. Spróbuj ponownie.",

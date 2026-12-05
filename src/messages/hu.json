@@ -1882,7 +1882,11 @@
         "unknownUser": "Ismeretlen",
         "unknownProject": "{id} projekt",
         "tooltipHour": "{hour}:00 — {count, plural, one {# esemény} other {# esemény}}",
-        "tooltipDay": "{day}: {count}"
+        "tooltipDay": "{day}: {count}",
+        "guestBadge": {
+          "label": "Vendég",
+          "title": "Ezt az eseményt egy nem hitelesített vendég néző hozta létre. Regisztráció/bejelentkezés után a tevékenység a felhasználóhoz rendeljük."
+        }
       },
       "filter": {
         "label": "Szűrők:",
@@ -3103,7 +3107,11 @@
       "analytics": {
         "eventTypeRequired": "Az esemény típusa kötelező.",
         "createFailed": "Az analitikai esemény naplózása sikertelen. Kérjük, próbálja újra.",
-        "fetchFailed": "Az analitika lekérése sikertelen. Kérjük, próbálja újra."
+        "fetchFailed": "Az analitika lekérése sikertelen. Kérjük, próbálja újra.",
+        "invalidGuestId": "Érvénytelen vendég-azonosító.",
+        "eventTypeNotAllowed": "Ez az eseménytípus nem engedélyezett vendégek számára.",
+        "rateLimited": "Túl sok kérés. Kérjük, próbálja újra később.",
+        "claimFailed": "A vendég tevékenység hozzárendelése sikertelen. Kérjük, próbálja újra."
       },
       "admin": {
         "backfillFailed": "Backfill sikertelen. Kérjük, próbálja újra.",

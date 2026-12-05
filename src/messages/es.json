@@ -1882,7 +1882,11 @@
         "unknownUser": "Desconocido",
         "unknownProject": "Proyecto {id}",
         "tooltipHour": "{hour}:00 — {count, plural, one {# evento} other {# eventos}}",
-        "tooltipDay": "{day}: {count}"
+        "tooltipDay": "{day}: {count}",
+        "guestBadge": {
+          "label": "Invitado",
+          "title": "Este evento fue generado por un espectador invitado no autenticado. Después del registro/inicio de sesión, la actividad se atribuye al usuario."
+        }
       },
       "filter": {
         "label": "Filtros:",
@@ -3103,7 +3107,11 @@
       "analytics": {
         "eventTypeRequired": "El tipo de evento es obligatorio.",
         "createFailed": "Error al registrar evento de analítica. Inténtelo de nuevo.",
-        "fetchFailed": "Error al obtener analítica. Inténtelo de nuevo."
+        "fetchFailed": "Error al obtener analítica. Inténtelo de nuevo.",
+        "invalidGuestId": "Identificador de invitado no válido.",
+        "eventTypeNotAllowed": "Este tipo de evento no está permitido para invitados.",
+        "rateLimited": "Demasiadas solicitudes. Inténtelo de nuevo más tarde.",
+        "claimFailed": "Error al asignar la actividad del invitado. Inténtelo de nuevo."
       },
       "admin": {
         "backfillFailed": "Backfill fallido. Inténtelo de nuevo.",

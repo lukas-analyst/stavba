@@ -1882,7 +1882,11 @@
         "unknownUser": "Không xác định",
         "unknownProject": "Dự án {id}",
         "tooltipHour": "{hour}:00 — {count, plural, one {# sự kiện} other {# sự kiện}}",
-        "tooltipDay": "{day}: {count}"
+        "tooltipDay": "{day}: {count}",
+        "guestBadge": {
+          "label": "Khách",
+          "title": "Sự kiện này được tạo bởi người xem chưa xác thực (khách). Sau khi đăng ký/đăng nhập, hoạt động được gán cho người dùng."
+        }
       },
       "filter": {
         "label": "Bộ lọc:",
@@ -3103,7 +3107,11 @@
       "analytics": {
         "eventTypeRequired": "Loại sự kiện là bắt buộc.",
         "createFailed": "Ghi sự kiện phân tích thất bại. Vui lòng thử lại.",
-        "fetchFailed": "Tải phân tích thất bại. Vui lòng thử lại."
+        "fetchFailed": "Tải phân tích thất bại. Vui lòng thử lại.",
+        "invalidGuestId": "Định danh khách không hợp lệ.",
+        "eventTypeNotAllowed": "Loại sự kiện này không được phép cho khách.",
+        "rateLimited": "Quá nhiều yêu cầu. Vui lòng thử lại sau.",
+        "claimFailed": "Gán hoạt động khách thất bại. Vui lòng thử lại."
       },
       "admin": {
         "backfillFailed": "Backfill thất bại. Vui lòng thử lại.",

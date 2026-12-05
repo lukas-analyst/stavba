@@ -1882,7 +1882,11 @@
         "unknownUser": "Sconosciuto",
         "unknownProject": "Progetto {id}",
         "tooltipHour": "{hour}:00 — {count, plural, one {# evento} other {# eventi}}",
-        "tooltipDay": "{day}: {count}"
+        "tooltipDay": "{day}: {count}",
+        "guestBadge": {
+          "label": "Ospite",
+          "title": "Questo evento è stato generato da uno spettatore ospite non autenticato. Dopo la registrazione/login, l'attività viene attribuita all'utente."
+        }
       },
       "filter": {
         "label": "Filtri:",
@@ -3103,7 +3107,11 @@
       "analytics": {
         "eventTypeRequired": "Il tipo di evento è obbligatorio.",
         "createFailed": "Registrazione dell'evento di analisi non riuscita. Riprova.",
-        "fetchFailed": "Recupero dell'analisi non riuscito. Riprova."
+        "fetchFailed": "Recupero dell'analisi non riuscito. Riprova.",
+        "invalidGuestId": "Identificativo ospite non valido.",
+        "eventTypeNotAllowed": "Questo tipo di evento non è consentito per gli ospiti.",
+        "rateLimited": "Troppe richieste. Riprova più tardi.",
+        "claimFailed": "Assegnazione dell'attività ospite non riuscita. Riprova."
       },
       "admin": {
         "backfillFailed": "Backfill non riuscito. Riprova.",

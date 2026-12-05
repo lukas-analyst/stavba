@@ -1882,7 +1882,11 @@
         "unknownUser": "Neznámý",
         "unknownProject": "Projekt {id}",
         "tooltipHour": "{hour}:00 — {count, plural, one {# událost} few {# události} many {# událostí} other {# událostí}}",
-        "tooltipDay": "{day}: {count}"
+        "tooltipDay": "{day}: {count}",
+        "guestBadge": {
+          "label": "Host",
+          "title": "Tuto událost vygeneroval nepřihlášený návštěvník (host). Po registraci/přihlášení se aktivita přiřadí k uživateli."
+        }
       },
       "filter": {
         "label": "Filtry:",
@@ -3103,7 +3107,11 @@
       "analytics": {
         "eventTypeRequired": "Typ události je povinný.",
         "createFailed": "Záznam analytiky selhal. Zkuste to prosím znovu.",
-        "fetchFailed": "Načtení analytiky selhalo. Zkuste to prosím znovu."
+        "fetchFailed": "Načtení analytiky selhalo. Zkuste to prosím znovu.",
+        "invalidGuestId": "Neplatný identifikátor hosta.",
+        "eventTypeNotAllowed": "Tento typ události není pro hosty povolen.",
+        "rateLimited": "Příliš mnoho požadavků. Zkuste to za chvíli.",
+        "claimFailed": "Přidělení aktivity hosta selhalo. Zkuste to prosím znovu."
       },
       "admin": {
         "backfillFailed": "Backfill selhal. Zkuste to prosím znovu.",

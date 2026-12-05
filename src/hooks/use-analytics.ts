@@ -2,6 +2,8 @@
 
 import { useCallback, useEffect, useRef } from "react";
 import { usePathname } from "next/navigation";
+import { useAppStore } from "@/lib/store";
+import { getGuestId } from "@/lib/guest-id";
 
 // ============================================================
 // Analytics tracking hooks (internal use only — no third-party)
@@ -17,6 +19,13 @@ import { usePathname } from "next/navigation";
 // Events are sent via `navigator.sendBeacon` (survives page unload)
 // or fetch fallback. All errors are silently ignored — telemetry
 // must never break the app.
+//
+// GUEST MODE:
+//   When `isGuest` is true (unauthenticated viewer via ?project=<slug>&guest=true),
+//   events are sent to the public `/api/analytics/guest` endpoint instead of
+//   the authenticated `/api/analytics` endpoint. The guestId (from localStorage)
+//   and projectId are included in the payload so events can later be attributed
+//   to the user's account if they register/login.
 // ============================================================
 
 const PAGE_VIEW_DEBOUNCE_MS = 1500;
@@ -28,7 +37,8 @@ const MAX_SESSION_SECONDS = 15 * 60;
 
 /**
  * Stable `trackEvent` function.
- * Posts the event to /api/analytics.
+ * Posts the event to /api/analytics (authenticated) or /api/analytics/guest
+ * (guest mode).
  *
  * Usage:
  *   const { trackEvent } = useAnalytics();
@@ -38,6 +48,9 @@ export function useAnalytics(projectId?: string) {
   const pathname = usePathname();
   // Normalize pathname — remove duplicate slashes and ensure single leading /
   const normalizedPath = pathname ? pathname.replace(/\/+/g, "/") : "/";
+  // Guest mode — when true, events go to the public guest analytics endpoint
+  const isGuest = useAppStore((s) => s.isGuest);
+  const selectedProjectId = useAppStore((s) => s.selectedProjectId);
 
   const trackEvent = useCallback(
     (
@@ -50,6 +63,40 @@ export function useAnalytics(projectId?: string) {
       // Normalize pageUrl — remove duplicate slashes
       const rawUrl = pageUrl ?? normalizedPath ?? window.location.pathname;
       const cleanUrl = rawUrl.replace(/\/+/g, "/");
+
+      // In guest mode, send events to the public endpoint with guestId + projectId
+      if (isGuest) {
+        const guestId = getGuestId();
+        const effectiveProjectId = projectId ?? selectedProjectId;
+        if (!guestId || !effectiveProjectId) return; // can't track without these
+
+        const guestPayload = JSON.stringify({
+          eventType,
+          pageUrl: cleanUrl,
+          timeSpent: timeSpent !== undefined ? Math.min(timeSpent, MAX_SESSION_SECONDS) : undefined,
+          guestId,
+          projectId: effectiveProjectId,
+          metadata: { ...metadata },
+        });
+        try {
+          if (navigator.sendBeacon) {
+            const blob = new Blob([guestPayload], { type: "application/json" });
+            const queued = navigator.sendBeacon("/api/analytics/guest", blob);
+            if (queued) return;
+          }
+          void fetch("/api/analytics/guest", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: guestPayload,
+            keepalive: true,
+          }).catch(() => {});
+        } catch {
+          // ignore
+        }
+        return;
+      }
+
+      // Authenticated mode — send to the normal endpoint
       const payload = JSON.stringify({
         eventType,
         pageUrl: cleanUrl,
@@ -74,7 +121,7 @@ export function useAnalytics(projectId?: string) {
         // ignore
       }
     },
-    [normalizedPath, projectId],
+    [normalizedPath, projectId, isGuest, selectedProjectId],
   );
 
   return { trackEvent };
