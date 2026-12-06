@@ -260,54 +260,81 @@ export async function GET(request: Request) {
 
     // Top pages — group by pageUrl (only non-null), get views + avg time spent
     // Also compute timeByPage (with totalTime) and timeByUser.
-    const pageViewEvents = await dbRead.analyticsEvent.findMany({
-      where: { ...pageViewWhere, pageUrl: { not: null } },
-      select: { pageUrl: true, timeSpent: true, userId: true, createdAt: true },
-      // For very large datasets this could be heavy; consider materialised views.
+    //
+    // PERFORMANCE: Previously this fetched ALL page_view events into memory
+    // and aggregated them in JS. With guest page_view events, this could
+    // return thousands of rows, causing the API to be slow or timeout.
+    // Now we use SQL GROUP BY to aggregate server-side — returns only a
+    // few rows (one per distinct pageUrl / userId) instead of thousands.
+    const [pageStatsRows, userTimeStatsRows] = await Promise.all([
+      dbRead.analyticsEvent.groupBy({
+        by: ["pageUrl"],
+        where: { ...pageViewWhere, pageUrl: { not: null } },
+        _count: { _all: true },
+        _sum: { timeSpent: true },
+      }),
+      dbRead.analyticsEvent.groupBy({
+        by: ["userId"],
+        where: pageViewWhere,
+        _count: { _all: true },
+        _sum: { timeSpent: true },
+      }),
+    ]);
+
+    // Also need the count of events WITH timeSpent (for avg calculation)
+    // — Prisma groupBy doesn't support conditional counts, so we do a
+    // separate aggregate for that.
+    const pageTimeEntriesAgg = await dbRead.analyticsEvent.groupBy({
+      by: ["pageUrl"],
+      where: { ...pageViewWhere, pageUrl: { not: null }, timeSpent: { not: null } },
+      _count: { _all: true },
     });
-    const pageStats = new Map<
-      string,
-      { views: number; totalTime: number; timeEntries: number }
-    >();
+    const pageTimeEntriesMap = new Map(
+      pageTimeEntriesAgg.map((r) => [r.pageUrl, r._count._all]),
+    );
+
+    const topPages = pageStatsRows
+      .filter((r) => r.pageUrl !== null)
+      .map((r) => {
+        const views = r._count._all;
+        const totalTime = r._sum.timeSpent ?? 0;
+        const timeEntries = pageTimeEntriesMap.get(r.pageUrl) ?? 0;
+        return {
+          pageUrl: r.pageUrl as string,
+          views,
+          avgTimeSpent: timeEntries > 0 ? Math.round(totalTime / timeEntries) : 0,
+        };
+      })
+      .sort((a, b) => b.views - a.views)
+      .slice(0, 15);
+
+    const timeByPage = pageStatsRows
+      .filter((r) => r.pageUrl !== null)
+      .map((r) => {
+        const views = r._count._all;
+        const totalTime = r._sum.timeSpent ?? 0;
+        const timeEntries = pageTimeEntriesMap.get(r.pageUrl) ?? 0;
+        return {
+          pageUrl: r.pageUrl as string,
+          totalTime,
+          views,
+          avgTime: timeEntries > 0 ? Math.round(totalTime / timeEntries) : 0,
+        };
+      })
+      .sort((a, b) => b.totalTime - a.totalTime);
+
+    // Build userTimeStats from the grouped query (no in-memory iteration)
     const userTimeStats = new Map<
       string,
       { views: number; totalTime: number }
     >();
-    for (const ev of pageViewEvents) {
-      if (ev.pageUrl) {
-        const cur = pageStats.get(ev.pageUrl) ?? {
-          views: 0,
-          totalTime: 0,
-          timeEntries: 0,
-        };
-        cur.views += 1;
-        if (ev.timeSpent !== null) {
-          cur.totalTime += ev.timeSpent;
-          cur.timeEntries += 1;
-        }
-        pageStats.set(ev.pageUrl, cur);
-      }
-      const u = userTimeStats.get(ev.userId ?? "__null__") ?? { views: 0, totalTime: 0 };
-      u.views += 1;
-      if (ev.timeSpent !== null) u.totalTime += ev.timeSpent;
-      userTimeStats.set(ev.userId ?? "__null__", u);
+    for (const r of userTimeStatsRows) {
+      const key = r.userId ?? "__null__";
+      userTimeStats.set(key, {
+        views: r._count._all,
+        totalTime: r._sum.timeSpent ?? 0,
+      });
     }
-    const topPages = Array.from(pageStats.entries())
-      .map(([pageUrl, s]) => ({
-        pageUrl,
-        views: s.views,
-        avgTimeSpent: s.timeEntries > 0 ? Math.round(s.totalTime / s.timeEntries) : 0,
-      }))
-      .sort((a, b) => b.views - a.views)
-      .slice(0, 15);
-    const timeByPage = Array.from(pageStats.entries())
-      .map(([pageUrl, s]) => ({
-        pageUrl,
-        totalTime: s.totalTime,
-        views: s.views,
-        avgTime: s.timeEntries > 0 ? Math.round(s.totalTime / s.timeEntries) : 0,
-      }))
-      .sort((a, b) => b.totalTime - a.totalTime);
 
     // Build eventsByType map
     const eventsByType: Record<string, number> = {};
@@ -383,26 +410,22 @@ export async function GET(request: Request) {
       .slice(0, 10);
 
     // === projects array — distinct projectIds parsed from metadata ===
-    // We scan events with non-null metadata that contains "projectId".
-    // Only fetch metadata column to keep payload small.
-    const projectMetaRows = await dbRead.analyticsEvent.findMany({
-      where: {
-        ...where,
-        metadata: { contains: `"projectId"` },
-      },
-      select: { metadata: true },
-      distinct: ["metadata"],
-    });
+    // PERFORMANCE: Previously used `distinct: ["metadata"]` which returns
+    // one row per unique metadata string. With guest events, each event
+    // has a unique metadata string (different guestId + page), causing
+    // thousands of rows. Now we use a raw SQL query with DISTINCT on the
+    // JSON-extracted projectId — returns only a few rows (one per project).
+    const projectMetaRows = await dbRead.$queryRaw<{ projectId: string | null }[]>`
+      SELECT DISTINCT (metadata::json)->>'projectId' AS "projectId"
+      FROM "analytics_events"
+      WHERE metadata IS NOT NULL
+        AND metadata LIKE '%"projectId"%'
+        ${typeFilter ? Prisma.sql`AND "eventType" = ${typeFilter}` : Prisma.sql`AND "eventType" != 'page_view'`}
+    `;
     const projectIds = new Set<string>();
     for (const row of projectMetaRows) {
-      if (!row.metadata) continue;
-      try {
-        const parsed = JSON.parse(row.metadata);
-        if (parsed && typeof parsed === "object" && typeof parsed.projectId === "string") {
-          projectIds.add(parsed.projectId);
-        }
-      } catch {
-        // ignore malformed JSON
+      if (row.projectId && typeof row.projectId === "string") {
+        projectIds.add(row.projectId);
       }
     }
     const projectIdList = Array.from(projectIds);
