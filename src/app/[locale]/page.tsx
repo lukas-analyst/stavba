@@ -178,6 +178,7 @@ function HomeContent() {
             ["time", projectId],
             ["contacts", projectId],
             ["attachments", projectId],
+            ["spendingTrend", projectId],
           ];
           for (const key of guestQueryKeys) {
             queryClient.setQueryDefaults(key, {
@@ -189,13 +190,19 @@ function HomeContent() {
             });
           }
 
-          // Dashboard data (totals, byPhase, byCategory, timeline)
+          // Dashboard data — include ALL fields the DashboardTab expects:
+          // totals, byPhase, byCategory, byContact, alerts, timeline, recent.
+          // Without byContact/alerts/recent, the "Práce dle kontaktu" section
+          // and timeline insights would be empty.
           queryClient.setQueryData(["dashboard", projectId], {
             project: data.project,
             totals: data.totals,
             byPhase: data.byPhase,
             byCategory: data.byCategory,
+            byContact: data.byContact ?? [],
+            alerts: data.alerts ?? { upcoming: [], overdue: [], unscheduled: [] },
             timeline: data.timeline,
+            recent: data.recent ?? { payments: [], timeEntries: [] },
           });
 
           // Budget items
@@ -214,6 +221,13 @@ function HomeContent() {
 
           // Attachments
           queryClient.setQueryData(["attachments", projectId], data.attachments);
+
+          // Spending trend — computed server-side from payments + timeEntries.
+          // Without this, the "Trend čerpání rozpočtu" chart would be empty
+          // (the authenticated /spending-trend endpoint returns 401 for guests).
+          if (data.spendingTrend) {
+            queryClient.setQueryData(["spendingTrend", projectId], data.spendingTrend);
+          }
 
           // Set guest mode in store (also clears guestLoading + guestError)
           setGuestMode(projectId, slug);

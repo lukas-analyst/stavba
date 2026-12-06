@@ -257,6 +257,11 @@ async function handlePublicProject(project: {
 
   // Compose response — full project data, PII stripped.
   // Cache-Control for CDN caching (public, 60s fresh, 5min stale).
+  //
+  // GUEST MODE: includes byContact, alerts, recent, and spendingTrend
+  // so the guest sees the same dashboard as an authenticated viewer.
+  // Without these, the "Práce dle kontaktu" section, timeline insights,
+  // and "Trend čerpání rozpočtu" chart would be empty.
   return NextResponse.json({
     project: {
       id: project.id,
@@ -280,7 +285,10 @@ async function handlePublicProject(project: {
     totals: dashboard.totals,
     byPhase: dashboard.byPhase,
     byCategory: dashboard.byCategory,
+    byContact: dashboard.byContact,
+    alerts: dashboard.alerts,
     timeline: dashboard.timeline,
+    recent: dashboard.recent,
     budgetItems: budgetItems.map((item) => ({
       ...item,
       dateFrom: item.dateFrom ? item.dateFrom.toISOString() : null,
@@ -297,9 +305,68 @@ async function handlePublicProject(project: {
     })),
     attachments,
     contacts,
+    // Spending trend — computed from the payments + time entries already
+    // fetched above. The authenticated endpoint computes this separately
+    // via /api/projects/[id]/spending-trend (which requires auth), so for
+    // guests we include it directly in the public API response.
+    spendingTrend: computeSpendingTrend(payments, timeEntries),
   }, {
     headers: {
       "Cache-Control": "public, s-maxage=60, stale-while-revalidate=300",
     },
   });
+}
+
+// =====================================================================
+// computeSpendingTrend — monthly spending + hours for the last 12 months
+// ---------------------------------------------------------------------
+// Mirrors the logic in /api/projects/[id]/spending-trend but runs on the
+// payments + timeEntries already fetched by the public API (no extra DB
+// queries). Used by the dashboard "Trend čerpání rozpočtu" chart in
+// guest mode.
+// =====================================================================
+function computeSpendingTrend(
+  payments: { amountConverted: number | null; date: Date | null }[],
+  timeEntries: { hours: number; date: Date | null }[],
+): { months: { key: string; label: string; spend: number; hours: number }[]; totals: { totalSpend: number; totalHours: number; paymentCount: number; timeEntryCount: number } } {
+  const now = new Date();
+  const months: { key: string; label: string; spend: number; hours: number }[] = [];
+  const labels = ["Led", "Úno", "Bře", "Dub", "Kvě", "Čvn", "Čvc", "Srp", "Zář", "Říj", "Lis", "Pro"];
+
+  // Build last 12 months
+  for (let i = 11; i >= 0; i--) {
+    const d = new Date(now.getFullYear(), now.getMonth() - i, 1);
+    const key = `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}`;
+    months.push({ key, label: labels[d.getMonth()], spend: 0, hours: 0 });
+  }
+  const monthMap = new Map(months.map((m) => [m.key, m]));
+
+  const getMonthKey = (date: Date) =>
+    `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(2, "0")}`;
+
+  for (const p of payments) {
+    if (!p.date) continue;
+    const key = getMonthKey(p.date);
+    const m = monthMap.get(key);
+    if (m) m.spend += p.amountConverted ?? 0;
+  }
+  for (const t of timeEntries) {
+    if (!t.date) continue;
+    const key = getMonthKey(t.date);
+    const m = monthMap.get(key);
+    if (m) m.hours += t.hours;
+  }
+
+  const totalSpend = payments.reduce((s, p) => s + (p.amountConverted ?? 0), 0);
+  const totalHours = timeEntries.reduce((s, t) => s + t.hours, 0);
+
+  return {
+    months,
+    totals: {
+      totalSpend,
+      totalHours,
+      paymentCount: payments.length,
+      timeEntryCount: timeEntries.length,
+    },
+  };
 }

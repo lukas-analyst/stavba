@@ -692,7 +692,7 @@ export function TimelineTab({ projectId }: { projectId: string }) {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-1 type-body">
-            {data?.alerts.upcoming.slice(0, 3).map((it) => (
+            {data?.alerts?.upcoming?.slice(0, 3).map((it) => (
               <div key={it.id} className="flex items-center justify-between">
                 <span className="truncate">{it.subcategory || it.category}</span>
                 <span className="ml-2 font-medium text-info">{formatDate(it.dateFrom)}</span>
@@ -708,7 +708,7 @@ export function TimelineTab({ projectId }: { projectId: string }) {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-1 type-body">
-            {data?.alerts.overdue.slice(0, 3).map((it) => (
+            {data?.alerts?.overdue?.slice(0, 3).map((it) => (
               <div key={it.id} className="flex items-center justify-between">
                 <span className="truncate">{it.subcategory || it.category}</span>
                 <span className="ml-2 font-medium text-danger">{formatDate(it.dateTo)}</span>
@@ -724,7 +724,7 @@ export function TimelineTab({ projectId }: { projectId: string }) {
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-1 type-body">
-            {data?.alerts.unscheduled.slice(0, 3).map((it) => (
+            {data?.alerts?.unscheduled?.slice(0, 3).map((it) => (
               <div key={it.id} className="flex items-center justify-between">
                 <span className="truncate">{it.subcategory || it.category}</span>
                 <span className="ml-2 font-medium text-warning">{formatCzk(it.planCost)}</span>
