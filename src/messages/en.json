@@ -1173,6 +1173,15 @@
         "link": {
           "title": "Project link"
         },
+        "guestLink": {
+          "title": "Guest link",
+          "description": "Share this link with anyone — it opens the same app as you, but in read-only mode. The guest can see the dashboard, budget, payments, time, contacts, and timeline. They cannot edit anything or see project management, telemetry, or notes.",
+          "privateWarning": "The project is not public — set it to public first to use this link.",
+          "copyButton": "Copy guest link",
+          "copied": "Guest link copied to clipboard",
+          "error": "Failed to copy guest link",
+          "info": "The guest can create an account later — their activity (viewed pages, time spent) will be automatically attributed to their new account."
+        },
         "info": {
           "public": "Anyone with the link can see the full project including contacts and payments.",
           "publicViewer": "Unregistered users will see the full project including contacts and payments."

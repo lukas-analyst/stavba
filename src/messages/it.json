@@ -1173,6 +1173,15 @@
         "link": {
           "title": "Link del progetto"
         },
+        "guestLink": {
+          "title": "Link ospite",
+          "description": "Condividi questo link con chiunque — apre la stessa app di te, ma in modalità solo lettura. L'ospite può vedere dashboard, budget, pagamenti, tempo, contatti e timeline. Non può modificare nulla né vedere la gestione del progetto, telemetria o note.",
+          "privateWarning": "Il progetto non è pubblico — impostalo come pubblico prima per usare questo link.",
+          "copyButton": "Copia link ospite",
+          "copied": "Link ospite copiato negli appunti",
+          "error": "Impossibile copiare il link ospite",
+          "info": "L'ospite può creare un account in seguito — la sua attività (pagine viste, tempo trascorso) verrà automaticamente attribuita al nuovo account."
+        },
         "info": {
           "public": "Chiunque con il link può vedere l'intero progetto inclusi contatti e pagamenti.",
           "publicViewer": "Gli utenti non registrati vedranno l'intero progetto inclusi contatti e pagamenti."

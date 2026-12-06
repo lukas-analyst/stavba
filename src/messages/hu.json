@@ -1173,6 +1173,15 @@
         "link": {
           "title": "Projekt hivatkozás"
         },
+        "guestLink": {
+          "title": "Vendég hivatkozás",
+          "description": "Ossza meg ezt a hivatkozást bárkivel — ugyanazt az alkalmazást nyitja meg, mint Ön, de csak olvasható módban. A vendég láthatja az irányítópultot, költségvetést, fizetéseket, időt, névjegyeket és idővonalat. Nem tud semmit szerkeszteni, és nem látja a projektkezelést, telemetriát vagy jegyzeteket.",
+          "privateWarning": "A projekt nem nyilvános — a hivatkozás használatához először állítsa nyilvánosra.",
+          "copyButton": "Vendég hivatkozás másolása",
+          "copied": "Vendég hivatkozás a vágólapra másolva",
+          "error": "Nem sikerült a vendég hivatkozást másolni",
+          "info": "A vendég később fiókot hozhat létre — a tevékenysége (megnézett oldalak, töltött idő) automatikusan hozzárendelődik az új fiókjához."
+        },
         "info": {
           "public": "A linkkel rendelkezők a teljes projektet látják, beleértve a kapcsolatokat és fizetéseket.",
           "publicViewer": "A nem regisztrált felhasználók a teljes projektet látni fogják, beleértve a névjegyeket és a fizetéseket is."

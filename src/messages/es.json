@@ -1173,6 +1173,15 @@
         "link": {
           "title": "Enlace del proyecto"
         },
+        "guestLink": {
+          "title": "Enlace de invitado",
+          "description": "Comparte este enlace con cualquier persona — abre la misma aplicación que tú, pero en modo solo lectura. El invitado puede ver el panel, presupuesto, pagos, tiempo, contactos y cronograma. No puede editar nada ni ver la gestión del proyecto, telemetría o notas.",
+          "privateWarning": "El proyecto no es público — establécelo como público primero para usar este enlace.",
+          "copyButton": "Copiar enlace de invitado",
+          "copied": "Enlace de invitado copiado al portapapeles",
+          "error": "Error al copiar el enlace de invitado",
+          "info": "El invitado puede crear una cuenta más tarde — su actividad (páginas vistas, tiempo pasado) se atribuirá automáticamente a su nueva cuenta."
+        },
         "info": {
           "public": "Cualquiera con el enlace puede ver el proyecto completo, incluidos contactos y pagos.",
           "publicViewer": "Los usuarios no registrados verán el proyecto completo, incluidos contactos y pagos."

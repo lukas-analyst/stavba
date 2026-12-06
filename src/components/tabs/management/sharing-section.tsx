@@ -230,6 +230,26 @@ export function SharingSection({
     }
   };
 
+  // Copy the guest link (`/?project=<slug>&guest=true`) to the clipboard.
+  // This link opens the FULL APP in read-only guest mode — the guest sees
+  // the same UI as an authenticated viewer (Dashboard, Budget, Payments,
+  // Time, Contacts, Timeline) but cannot edit anything. Requires the
+  // project to be public (otherwise the guest API returns 404).
+  const handleCopyGuestLink = async () => {
+    try {
+      const url = `${window.location.origin}/?project=${encodeURIComponent(projectSlug)}&guest=true`;
+      await navigator.clipboard.writeText(url);
+      if (isPublic) {
+        toast.success(t("guestLink.copied"));
+      } else {
+        toast.warning(t("guestLink.privateWarning"));
+      }
+      trackEvent("project_share", { action: "copy_guest_link", isPublic });
+    } catch (err) {
+      toast.error(err instanceof Error ? err.message : t("guestLink.error"));
+    }
+  };
+
   // Toggle project public visibility. Uses optimistic update via
   // useUpdateProject mutation (which invalidates projects list, etc.).
   const handleTogglePublic = (next: boolean) => {
@@ -912,6 +932,62 @@ export function SharingSection({
               >
                 <Copy className="h-3.5 w-3.5" />
                 {t("button.copy")}
+              </Button>
+            </div>
+          </div>
+
+          {/* ===== Guest link section — opens full app in read-only mode =====
+              Unlike the `/p/<slug>` link above (which shows a simplified
+              public page), the guest link `/?project=<slug>&guest=true` opens
+              the SAME app UI as an authenticated viewer — just in read-only
+              mode. This is the "Option A" guest mode from the design doc.
+              Only meaningful when the project is public (otherwise the guest
+              API returns 404 and the guest is redirected to login). */}
+          <div
+            className={cn(
+              "rounded-lg border p-3 transition-colors",
+              isPublic
+                ? "border-primary/30 bg-primary/5"
+                : "border-outline-variant bg-surface-container-lowest",
+            )}
+          >
+            <div className="mb-2 flex items-center gap-1.5 type-label text-on-surface-variant">
+              <Eye className="h-3.5 w-3.5" /> {t("guestLink.title")}
+              <InfoIcon text={t("guestLink.info")} />
+            </div>
+            <p className="mb-3 type-label text-on-surface-variant leading-snug">
+              {t("guestLink.description")}
+            </p>
+            {/* Private warning — shown when project is NOT public.
+                The guest link still works as a URL, but the public API
+                returns 404 so the guest gets redirected to login. */}
+            {!isPublic && (
+              <div className="mb-3 flex items-center gap-1.5 type-label text-warning">
+                <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
+                <span>{t("guestLink.privateWarning")}</span>
+              </div>
+            )}
+            <div className="grid grid-cols-[1fr_auto] items-center gap-2">
+              <div
+                className="min-w-0 truncate rounded-md border border-outline-variant bg-surface-container-low px-3 py-1.5 type-label-sm"
+                title={
+                  shareUrl
+                    ? `${shareUrl.substring(0, shareUrl.lastIndexOf("/p/"))}/?project=${encodeURIComponent(projectSlug)}&guest=true`
+                    : `/?project=${encodeURIComponent(projectSlug)}&guest=true`
+                }
+              >
+                {shareUrl
+                  ? `${shareUrl.substring(0, shareUrl.lastIndexOf("/p/"))}/?project=${encodeURIComponent(projectSlug)}&guest=true`
+                  : `/?project=${encodeURIComponent(projectSlug)}&guest=true`}
+              </div>
+              <Button
+                variant={isPublic ? "default" : "outline"}
+                size="sm"
+                className="h-8 shrink-0 rounded-full gap-1.5"
+                onClick={handleCopyGuestLink}
+              >
+                <Copy className="h-3.5 w-3.5" />
+                {t("guestLink.copyButton")}
               </Button>
             </div>
           </div>

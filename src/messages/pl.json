@@ -1173,6 +1173,15 @@
         "link": {
           "title": "Link do projektu"
         },
+        "guestLink": {
+          "title": "Link dla gości",
+          "description": "Udostępnij ten link każdemu — otwiera tę samą aplikację co Ty, ale w trybie tylko do odczytu. Gość widzi pulpit, budżet, płatności, czas, kontakty i oś czasu. Nie może niczego edytować ani widzieć zarządzania projektem, telemetrii ani notatek.",
+          "privateWarning": "Projekt nie jest publiczny — aby użyć tego linku, najpierw ustaw go jako publiczny.",
+          "copyButton": "Kopiuj link dla gości",
+          "copied": "Link dla gości skopiowany do schowka",
+          "error": "Nie udało się skopiować linku dla gości",
+          "info": "Gość może później założyć konto — jego aktywność (obejrzane strony, spędzony czas) zostanie automatycznie przypisana do nowego konta."
+        },
         "info": {
           "public": "Każdy z linkiem widzi cały projekt łącznie z kontaktami i płatnościami.",
           "publicViewer": "Niezarejestrowani użytkownicy zobaczą pełny projekt, w tym kontakty i płatności."

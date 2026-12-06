@@ -1173,6 +1173,15 @@
         "link": {
           "title": "Odkaz na projekt"
         },
+        "guestLink": {
+          "title": "Odkaz pro hosty",
+          "description": "Sdílejte tento odkaz s kýmkoliv — otevře stejnou aplikaci jako vy, ale v režimu pouze pro čtení. Host vidí přehled, rozpočet, platby, čas, kontakty a časovou osu. Nemůže nic upravovat ani vidět správu projektu, telemetrii nebo poznámky.",
+          "privateWarning": "Projekt není veřejný — pro použití tohoto odkazu ho nejprve nastavte jako veřejný.",
+          "copyButton": "Kopírovat odkaz pro hosty",
+          "copied": "Odkaz pro hosty zkopírován do schránky",
+          "error": "Nepodařilo se zkopírovat odkaz pro hosty",
+          "info": "Host může později vytvořit účet — jeho aktivita (zobrazené stránky, strávený čas) se automaticky přiřadí k jeho novému účtu."
+        },
         "info": {
           "public": "Kdokoliv s odkazem vidí celý projekt včetně kontaktů a plateb.",
           "publicViewer": "Neregistrovaní uživatelé uvidí celý projekt včetně kontaktů a plateb."
