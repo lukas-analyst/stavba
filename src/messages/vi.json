@@ -462,6 +462,20 @@
     "guestInfo": "Đăng nhập để chỉnh sửa hoặc yêu cầu quyền truy cập.",
     "signIn": "Đăng nhập"
   },
+  "guest": {
+    "error": {
+      "notFound": {
+        "title": "Không tìm thấy dự án",
+        "description": "Dự án này không tồn tại hoặc không truy cập công khai. Nếu bạn có tài khoản, hãy đăng nhập — bạn có thể có quyền truy cập với tư cách thành viên."
+      },
+      "fetchFailed": {
+        "title": "Không thể tải dự án",
+        "description": "Đã xảy ra lỗi khi tải dữ liệu dự án. Vui lòng thử lại sau."
+      },
+      "signIn": "Đăng nhập",
+      "home": "Về trang chủ"
+    }
+  },
   "analytics": {
     "eventTypes": {
       "page_view": "Xem trang",

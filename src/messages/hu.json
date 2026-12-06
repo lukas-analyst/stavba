@@ -462,6 +462,20 @@
     "guestInfo": "Jelentkezzen be a szerkesztéshez vagy a hozzáférés kéréséhez.",
     "signIn": "Bejelentkezés"
   },
+  "guest": {
+    "error": {
+      "notFound": {
+        "title": "A projekt nem található",
+        "description": "Ez a projekt nem létezik vagy nem nyilvánosan elérhető. Ha van fiókja, jelentkezzen be — esetleg tagként hozzáférhet."
+      },
+      "fetchFailed": {
+        "title": "Nem sikerült betölteni a projektet",
+        "description": "Hiba történt a projektadatok betöltésekor. Kérjük, próbálja újra később."
+      },
+      "signIn": "Bejelentkezés",
+      "home": "Ugrás a kezdőlapra"
+    }
+  },
   "analytics": {
     "eventTypes": {
       "page_view": "Oldalmegtekintés",

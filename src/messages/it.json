@@ -462,6 +462,20 @@
     "guestInfo": "Accedi per modificare o richiedere l'accesso.",
     "signIn": "Accedi"
   },
+  "guest": {
+    "error": {
+      "notFound": {
+        "title": "Progetto non trovato",
+        "description": "Questo progetto non esiste o non è accessibile pubblicamente. Se hai un account, accedi — potresti avere accesso come membro."
+      },
+      "fetchFailed": {
+        "title": "Impossibile caricare il progetto",
+        "description": "Si è verificato un errore durante il caricamento dei dati del progetto. Riprova tra un momento."
+      },
+      "signIn": "Accedi",
+      "home": "Vai alla home"
+    }
+  },
   "analytics": {
     "eventTypes": {
       "page_view": "Visita di pagina",

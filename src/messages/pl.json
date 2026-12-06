@@ -462,6 +462,20 @@
     "guestInfo": "Zaloguj się, aby edytować lub poprosić o dostęp.",
     "signIn": "Zaloguj się"
   },
+  "guest": {
+    "error": {
+      "notFound": {
+        "title": "Projekt nie został znaleziony",
+        "description": "Ten projekt nie istnieje lub nie jest publicznie dostępny. Jeśli masz konto, zaloguj się — możesz mieć dostęp jako członek."
+      },
+      "fetchFailed": {
+        "title": "Nie udało się załadować projektu",
+        "description": "Wystąpił błąd podczas ładowania danych projektu. Spróbuj ponownie za chwilę."
+      },
+      "signIn": "Zaloguj się",
+      "home": "Przejdź do strony głównej"
+    }
+  },
   "analytics": {
     "eventTypes": {
       "page_view": "Odsłona strony",

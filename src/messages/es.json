@@ -462,6 +462,20 @@
     "guestInfo": "Inicia sesión para editar o solicitar acceso.",
     "signIn": "Iniciar sesión"
   },
+  "guest": {
+    "error": {
+      "notFound": {
+        "title": "Proyecto no encontrado",
+        "description": "Este proyecto no existe o no es accesible públicamente. Si tienes una cuenta, inicia sesión — podrías tener acceso como miembro."
+      },
+      "fetchFailed": {
+        "title": "Error al cargar el proyecto",
+        "description": "Ocurrió un error al cargar los datos del proyecto. Inténtalo de nuevo en un momento."
+      },
+      "signIn": "Iniciar sesión",
+      "home": "Ir al inicio"
+    }
+  },
   "analytics": {
     "eventTypes": {
       "page_view": "Visita de página",

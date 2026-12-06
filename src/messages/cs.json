@@ -462,6 +462,20 @@
     "guestInfo": "Přihlaste se pro úpravy nebo žádost o přístup.",
     "signIn": "Přihlásit se"
   },
+  "guest": {
+    "error": {
+      "notFound": {
+        "title": "Projekt nebyl nalezen",
+        "description": "Tento projekt neexistuje nebo není veřejně dostupný. Pokud máte účet, přihlaste se — možná máte k projektu přístup jako člen."
+      },
+      "fetchFailed": {
+        "title": "Nepodařilo se načíst projekt",
+        "description": "Došlo k chybě při načítání dat projektu. Zkuste to prosím znovu za chvíli."
+      },
+      "signIn": "Přihlásit se",
+      "home": "Přejít na úvodní stránku"
+    }
+  },
   "analytics": {
     "eventTypes": {
       "page_view": "Zobrazení stránky",

@@ -45,8 +45,14 @@ type AppState = {
   isGuest: boolean;
   guestProjectId: string | null;
   guestProjectSlug: string | null;
+  // Guest loading/error states — managed in the store so they're
+  // automatically cleared when clearGuestMode() is called.
+  guestLoading: boolean;
+  guestError: string | null;
   setGuestMode: (projectId: string, slug: string) => void;
   clearGuestMode: () => void;
+  setGuestLoading: (loading: boolean) => void;
+  setGuestError: (error: string | null) => void;
   setSelectedProject: (id: string | null) => void;
   setSelectedProjectId: (id: string | null) => void; // sets only ID, keeps tab
   setActiveTab: (tab: TabId) => void;
@@ -76,10 +82,14 @@ export const useAppStore = create<AppState>((set) => ({
   isGuest: false,
   guestProjectId: null,
   guestProjectSlug: null,
+  guestLoading: false,
+  guestError: null,
   setGuestMode: (projectId, slug) =>
-    set({ isGuest: true, guestProjectId: projectId, guestProjectSlug: slug, selectedProjectId: projectId }),
+    set({ isGuest: true, guestProjectId: projectId, guestProjectSlug: slug, selectedProjectId: projectId, guestLoading: false, guestError: null }),
   clearGuestMode: () =>
-    set({ isGuest: false, guestProjectId: null, guestProjectSlug: null }),
+    set({ isGuest: false, guestProjectId: null, guestProjectSlug: null, guestLoading: false, guestError: null }),
+  setGuestLoading: (loading) => set({ guestLoading: loading }),
+  setGuestError: (error) => set({ guestError: error, guestLoading: false }),
   setSelectedProject: (id) =>
     set({ selectedProjectId: id, activeTab: "dashboard" }),
   setSelectedProjectId: (id) =>

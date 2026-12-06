@@ -17,7 +17,8 @@ import { useKeyboardShortcuts } from "@/hooks/use-keyboard-shortcuts";
 import { useIsMobile } from "@/hooks/use-mobile";
 import { useSwipeToOpenSidebar } from "@/hooks/use-swipe-sidebar";
 import { useGuestClaim } from "@/hooks/use-guest-claim";
-import { Loader2, X } from "lucide-react";
+import { Loader2, X, AlertCircle, LogIn } from "lucide-react";
+import { useTranslations } from "next-intl";
 
 const VALID_TABS: ReadonlySet<TabId> = new Set<TabId>([
   "portfolio",
@@ -84,8 +85,12 @@ function HomeContent() {
   const activeTab = useAppStore((s) => s.activeTab);
   const isGuest = useAppStore((s) => s.isGuest);
   const guestProjectSlug = useAppStore((s) => s.guestProjectSlug);
+  const guestLoading = useAppStore((s) => s.guestLoading);
+  const guestError = useAppStore((s) => s.guestError);
   const setGuestMode = useAppStore((s) => s.setGuestMode);
   const clearGuestMode = useAppStore((s) => s.clearGuestMode);
+  const setGuestLoading = useAppStore((s) => s.setGuestLoading);
+  const setGuestError = useAppStore((s) => s.setGuestError);
   const setSelectedProject = useAppStore((s) => s.setSelectedProject);
   const setSelectedProjectId = useAppStore((s) => s.setSelectedProjectId);
   const setActiveTab = useAppStore((s) => s.setActiveTab);
@@ -110,12 +115,24 @@ function HomeContent() {
   // unauthenticated, load project data from the public API and inject
   // it into TanStack Query cache. Tab components then read from cache
   // without making separate API calls (staleTime: Infinity).
+  //
+  // EDGE CASES:
+  //   - Session loading: wait (don't fetch yet — the user might be authenticated)
+  //   - Project not found / not public: show an error page (NOT redirect to login)
+  //   - Authenticated user visits guest URL: clear guest mode, show normal app
+  //   - Deep-link tab (?tab=budget): initialize the tab from URL
   useEffect(() => {
     const guestParam = searchParams.get("guest");
     const projectParam = searchParams.get("project");
+    const tabParam = searchParams.get("tab");
     const isGuestUrl = guestParam === "true" && !!projectParam;
 
-    // Clear guest mode if user is authenticated or URL doesn't have guest param
+    // Wait for session to resolve — don't fetch public data if the user
+    // might be authenticated (they'd see the normal app instead).
+    if (sessionStatus === "loading") return;
+
+    // Clear guest mode if user is authenticated or URL doesn't have guest param.
+    // clearGuestMode() also resets guestLoading + guestError (see store.ts).
     if (!isGuestUrl || sessionStatus === "authenticated") {
       if (isGuest) clearGuestMode();
       return;
@@ -123,11 +140,23 @@ function HomeContent() {
 
     // Guest mode — load public project data
     if (isGuestUrl && sessionStatus === "unauthenticated" && !isGuest) {
-      // Use a flag instead of setState to avoid lint error
+      setGuestLoading(true);
+
+      // Initialize the tab from URL if provided (deep-link support).
+      // This runs BEFORE the data fetch completes so the tab is set
+      // correctly when the data arrives.
+      if (tabParam && VALID_TABS.has(tabParam as TabId)) {
+        setActiveTab(tabParam as TabId);
+      }
+
       let cancelled = false;
       fetch(`/api/projects/${projectParam}/public`)
         .then(async (res) => {
-          if (!res.ok) throw new Error("not found");
+          if (!res.ok) {
+            // 404 = project not found or not public — show error page
+            // (don't redirect to login — the user might just have a wrong URL)
+            throw new Error(res.status === 404 ? "not_found" : "fetch_failed");
+          }
           return res.json();
         })
         .then((data) => {
@@ -186,17 +215,22 @@ function HomeContent() {
           // Attachments
           queryClient.setQueryData(["attachments", projectId], data.attachments);
 
-          // Set guest mode in store
+          // Set guest mode in store (also clears guestLoading + guestError)
           setGuestMode(projectId, slug);
         })
-        .catch(() => {
+        .catch((err) => {
           if (cancelled) return;
-          // Redirect to login if project not found or not public
-          router.push("/auth/login");
+          // Show error page instead of redirecting to login.
+          // The user might have a wrong URL — redirecting them to login
+          // would be confusing ("why am I being asked to log in?").
+          const message = err?.message === "not_found"
+            ? "not_found"
+            : "fetch_failed";
+          setGuestError(message);
         });
       return () => { cancelled = true; };
     }
-  }, [searchParams, sessionStatus, isGuest, clearGuestMode, setGuestMode, queryClient, router]);
+  }, [searchParams, sessionStatus, isGuest, clearGuestMode, setGuestMode, setGuestLoading, setGuestError, queryClient, setActiveTab]);
 
   // === Initialize sidebar state on mount ===
   // Desktop: open by default (or check localStorage)
@@ -274,11 +308,23 @@ function HomeContent() {
   // guard) will redirect to /auth/login. So in guest mode we preserve the
   // guest params from the store (guestProjectSlug) and only append/replace
   // the `tab` param when the user switches tabs.
+  //
+  // RACE CONDITION FIX: while guest mode is being detected (guestLoading=true)
+  // or when a guest error occurred, skip the URL sync entirely. The guest
+  // detection effect hasn't called setGuestMode() yet, so `isGuest` is still
+  // false and this effect would strip the `?guest=true` param, causing the
+  // middleware to redirect to /auth/login.
   useEffect(() => {
     if (!hasInitializedRef.current) {
       hasInitializedRef.current = true;
       return;
     }
+    // Skip URL sync while guest mode is loading or errored — the guest
+    // detection effect is still in progress and `isGuest` hasn't been
+    // set yet. Pushing a URL without guest params would trigger a
+    // middleware redirect to /auth/login.
+    if (guestLoading || guestError) return;
+
     const params = new URLSearchParams();
     if (isGuest) {
       // Preserve guest params — these are the source of truth for the
@@ -296,7 +342,7 @@ function HomeContent() {
     const query = params.toString();
     const nextUrl = query ? `${pathname}?${query}` : pathname;
     router.push(nextUrl);
-  }, [selectedProjectId, activeTab, pathname, router, projects, isGuest, guestProjectSlug]);
+  }, [selectedProjectId, activeTab, pathname, router, projects, isGuest, guestProjectSlug, guestLoading, guestError]);
 
   // === Persist last selected project to localStorage (for new sessions) ===
   useEffect(() => {
@@ -314,7 +360,15 @@ function HomeContent() {
 
   // Auto-select the starred/first project on initial load.
   // Order of precedence: URL param (handled above) → localStorage → starred → first.
+  //
+  // SKIP in guest mode — the guest's selectedProjectId is set by
+  // setGuestMode() from the public API response, not from the projects
+  // list (which is empty for unauthenticated guests). Running this effect
+  // in guest mode would either do nothing (projects is empty) or, after
+  // the guest claims and the projects list loads, accidentally switch
+  // away from the guest project to the user's first project.
   useEffect(() => {
+    if (isGuest) return; // don't interfere with guest mode
     if (!selectedProjectId && projects && projects.length > 0) {
       // Try localStorage fallback for new sessions without URL param
       if (typeof window !== "undefined") {
@@ -332,7 +386,7 @@ function HomeContent() {
       const starred = projects.find((p) => p.starred);
       setSelectedProject(starred?.id ?? projects[0].id);
     }
-  }, [projects, selectedProjectId, setSelectedProject, setSelectedProjectId, setActiveTab]);
+  }, [projects, selectedProjectId, setSelectedProject, setSelectedProjectId, setActiveTab, isGuest]);
 
   const selectedProject = projects?.find((p) => p.id === selectedProjectId);
 
@@ -348,12 +402,14 @@ function HomeContent() {
     <div className="flex h-screen w-full flex-col overflow-hidden bg-background">
       {/* Session timeout warning — emits a toast 5 min before JWT
           expiry; renders nothing visually. */}
-      {!isGuest && <SessionTimeoutWarning />}
+      {!isGuest && !guestError && <SessionTimeoutWarning />}
 
-      {/* TopBar — sticky, full width, same on mobile + desktop */}
-      <TopBar />
+      {/* TopBar — hidden when guestError is set (the error page is a
+          standalone full-screen view, no chrome needed). */}
+      {!guestError && <TopBar />}
 
-      {/* Main area: sidebar + content */}
+      {/* Main area: sidebar + content — hidden when guestError is set */}
+      {!guestError && (
       <div className="flex flex-1 overflow-hidden">
         {/* === Desktop sidebar (persistent, pushes content) === */}
         {sidebarOpen && !isMobile && (
@@ -402,7 +458,13 @@ function HomeContent() {
 
         {/* === Main content === */}
         <main className="flex-1 overflow-y-auto">
-          {!isGuest && (isLoading) ? (
+          {/* Guest loading state — shown while fetching the public API.
+              Uses a centered spinner (same as authenticated loading). */}
+          {guestLoading ? (
+            <div className="flex h-full items-center justify-center">
+              <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
+            </div>
+          ) : !isGuest && (isLoading) ? (
             <div className="flex h-full items-center justify-center">
               <Loader2 className="h-8 w-8 animate-spin text-muted-foreground" />
             </div>
@@ -429,9 +491,68 @@ function HomeContent() {
           )}
         </main>
       </div>
+      )}
+
+      {/* Guest error page — full-screen, no TopBar/Sidebar */}
+      {guestError && <GuestError error={guestError} />}
 
       {/* Contextual FAB — mobile only, context-aware per active tab */}
-      {(selectedProject || isGuest) && !isGuest && <ContextualFab />}
+      {(selectedProject || isGuest) && !isGuest && !guestError && <ContextualFab />}
+    </div>
+  );
+}
+
+// ===== GuestError — shown when the guest URL points to a project that
+// doesn't exist or isn't public. Instead of silently redirecting to
+// /auth/login (which would be confusing — "why am I being asked to log
+// in?"), we show a friendly error page with two CTAs:
+//   1. "Sign in" — if the user has an account, they can log in and
+//      potentially access the project as a member.
+//   2. "Go to homepage" — for users who arrived here via a stale link
+//      and just want to get to the app.
+// ============================================================ */
+function GuestError({ error }: { error: string }) {
+  const t = useTranslations("guest");
+  const router = useRouter();
+  const isNotFound = error === "not_found";
+
+  return (
+    <div className="flex min-h-full items-center justify-center p-6">
+      <div className="max-w-md text-center space-y-4">
+        {/* Icon — AlertCircle in danger color */}
+        <div className="flex justify-center">
+          <div className="flex h-16 w-16 items-center justify-center rounded-full bg-danger-soft">
+            <AlertCircle className="h-8 w-8 text-danger" />
+          </div>
+        </div>
+
+        {/* Title + description */}
+        <div className="space-y-2">
+          <h1 className="type-title-lg font-semibold text-on-surface">
+            {isNotFound ? t("error.notFound.title") : t("error.fetchFailed.title")}
+          </h1>
+          <p className="type-body text-on-surface-variant leading-relaxed">
+            {isNotFound ? t("error.notFound.description") : t("error.fetchFailed.description")}
+          </p>
+        </div>
+
+        {/* CTAs */}
+        <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:justify-center">
+          <button
+            onClick={() => router.push("/auth/login")}
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 type-label font-medium text-primary-foreground transition-colors hover:bg-primary/90 sm:h-9"
+          >
+            <LogIn className="h-4 w-4" />
+            {t("error.signIn")}
+          </button>
+          <button
+            onClick={() => router.push("/")}
+            className="inline-flex h-11 items-center justify-center rounded-full border border-outline-variant px-6 type-label font-medium text-on-surface-variant transition-colors hover:bg-surface-container-high sm:h-9"
+          >
+            {t("error.home")}
+          </button>
+        </div>
+      </div>
     </div>
   );
 }

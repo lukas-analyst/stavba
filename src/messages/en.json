@@ -462,6 +462,20 @@
     "guestInfo": "Sign in to edit or request access.",
     "signIn": "Sign in"
   },
+  "guest": {
+    "error": {
+      "notFound": {
+        "title": "Project not found",
+        "description": "This project doesn't exist or isn't publicly accessible. If you have an account, sign in — you might have access as a member."
+      },
+      "fetchFailed": {
+        "title": "Failed to load project",
+        "description": "An error occurred while loading the project data. Please try again in a moment."
+      },
+      "signIn": "Sign in",
+      "home": "Go to homepage"
+    }
+  },
   "analytics": {
     "eventTypes": {
       "page_view": "Page view",
