@@ -18,16 +18,20 @@ import { useQuery, useMutation, useQueryClient } from "@tanstack/react-query";
 // a mutation on project A only invalidates project A's cache, not all
 // projects globally. The /api/revalidate endpoint accepts any tag
 // string that starts with a known prefix.
-export function bustServerCache(projectId: string, tags: string[] = ["dashboards"]) {
-  if (typeof window === "undefined") return; // server-side no-op
-  fetch("/api/revalidate", {
+export function bustServerCache(projectId: string, tags: string[] = ["dashboards"]): Promise<void> {
+  if (typeof window === "undefined") return Promise.resolve(); // server-side no-op
+  return fetch("/api/revalidate", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ tags }),
     keepalive: true, // survives page navigation
-  }).catch(() => {
-    // Silent — server cache will expire via TTL (60s) anyway.
-  });
+  })
+    .then(() => {
+      // Server cache busted — caller can now safely refetch.
+    })
+    .catch(() => {
+      // Silent — server cache will expire via TTL (60s) anyway.
+    });
 }
 
 // ===== Types =====
@@ -331,10 +335,11 @@ export function useUpdateProject(id: string) {
       }
     },
     onSettled: () => {
-      qc.invalidateQueries({ queryKey: ["projects"] });
-      qc.invalidateQueries({ queryKey: ["project", id] });
-      qc.invalidateQueries({ queryKey: ["dashboard", id] });
-      bustServerCache(id);
+      bustServerCache(id).then(() => {
+        qc.invalidateQueries({ queryKey: ["projects"] });
+        qc.invalidateQueries({ queryKey: ["project", id] });
+        qc.invalidateQueries({ queryKey: ["dashboard", id] });
+      });
     },
     mutationFn: async (data: Partial<Project>) => {
       const res = await fetch(`/api/projects/${id}`, {
@@ -392,9 +397,10 @@ export function useCreateBudgetItem(projectId: string) {
       return res.json();
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["budget", projectId] });
-      qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
-      bustServerCache(projectId, ["dashboards", "budgets"]);
+      bustServerCache(projectId, ["dashboards", "budgets"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["budget", projectId] });
+        qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
+      });
     },
   });
 }
@@ -446,9 +452,15 @@ export function useUpdateBudgetItem(projectId: string) {
       }
     },
     onSettled: () => {
-      qc.invalidateQueries({ queryKey: ["budget", projectId] });
-      qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
-      bustServerCache(projectId, ["dashboards", "budgets"]);
+      // CRITICAL: bust the server cache BEFORE invalidating client queries.
+      // If we invalidate first, the client refetch hits the server before
+      // the cache is busted → returns STALE data → timeline shows "no items
+      // with dates" until the next manual refresh. Awaiting the bust ensures
+      // the refetch gets fresh data.
+      bustServerCache(projectId, ["dashboards", "budgets"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["budget", projectId] });
+        qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
+      });
     },
     mutationFn: async ({ id, data }: { id: string; data: Partial<BudgetItem> }) => {
       const res = await fetch(`/api/budget-items/${id}`, {
@@ -477,9 +489,10 @@ export function useDeleteBudgetItem(projectId: string) {
       return res.json();
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["budget", projectId] });
-      qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
-      bustServerCache(projectId, ["dashboards", "budgets"]);
+      bustServerCache(projectId, ["dashboards", "budgets"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["budget", projectId] });
+        qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
+      });
     },
   });
 }
@@ -496,9 +509,10 @@ export function useDuplicateBudgetItem(projectId: string) {
       return res.json();
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["budget", projectId] });
-      qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
-      bustServerCache(projectId, ["dashboards", "budgets"]);
+      bustServerCache(projectId, ["dashboards", "budgets"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["budget", projectId] });
+        qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
+      });
     },
   });
 }
@@ -568,10 +582,11 @@ export function useReorder(projectId: string) {
       }
     },
     onSettled: () => {
-      qc.invalidateQueries({ queryKey: ["budget", projectId] });
-      qc.invalidateQueries({ queryKey: ["projects"] });
-      qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
-      bustServerCache(projectId, ["dashboards", "budgets"]);
+      bustServerCache(projectId, ["dashboards", "budgets"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["budget", projectId] });
+        qc.invalidateQueries({ queryKey: ["projects"] });
+        qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
+      });
     },
     mutationFn: async (data: {
       items?: { id: string; sortOrder: number }[];
@@ -701,10 +716,11 @@ export function useCreatePayment(projectId: string) {
       return res.json();
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["payments", projectId] });
-      qc.invalidateQueries({ queryKey: ["budget", projectId] });
-      qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
-      bustServerCache(projectId, ["dashboards", "payments"]);
+      bustServerCache(projectId, ["dashboards", "payments"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["payments", projectId] });
+        qc.invalidateQueries({ queryKey: ["budget", projectId] });
+        qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
+      });
     },
   });
 }
@@ -730,10 +746,11 @@ export function useUpdatePayment(projectId: string) {
       }
     },
     onSettled: () => {
-      qc.invalidateQueries({ queryKey: ["payments", projectId] });
-      qc.invalidateQueries({ queryKey: ["budget", projectId] });
-      qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
-      bustServerCache(projectId, ["dashboards", "payments"]);
+      bustServerCache(projectId, ["dashboards", "payments"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["payments", projectId] });
+        qc.invalidateQueries({ queryKey: ["budget", projectId] });
+        qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
+      });
     },
     mutationFn: async ({ id, data }: { id: string; data: Partial<Payment> }) => {
       const res = await fetch(`/api/payments/${id}`, {
@@ -762,10 +779,11 @@ export function useDeletePayment(projectId: string) {
       return res.json();
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["payments", projectId] });
-      qc.invalidateQueries({ queryKey: ["budget", projectId] });
-      qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
-      bustServerCache(projectId, ["dashboards", "payments"]);
+      bustServerCache(projectId, ["dashboards", "payments"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["payments", projectId] });
+        qc.invalidateQueries({ queryKey: ["budget", projectId] });
+        qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
+      });
     },
   });
 }
@@ -800,10 +818,11 @@ export function useCreateTimeEntry(projectId: string) {
       return res.json();
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["time", projectId] });
-      qc.invalidateQueries({ queryKey: ["budget", projectId] });
-      qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
-      bustServerCache(projectId, ["dashboards", "time-entries"]);
+      bustServerCache(projectId, ["dashboards", "time-entries"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["time", projectId] });
+        qc.invalidateQueries({ queryKey: ["budget", projectId] });
+        qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
+      });
     },
   });
 }
@@ -829,10 +848,11 @@ export function useUpdateTimeEntry(projectId: string) {
       }
     },
     onSettled: () => {
-      qc.invalidateQueries({ queryKey: ["time", projectId] });
-      qc.invalidateQueries({ queryKey: ["budget", projectId] });
-      qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
-      bustServerCache(projectId, ["dashboards", "time-entries"]);
+      bustServerCache(projectId, ["dashboards", "time-entries"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["time", projectId] });
+        qc.invalidateQueries({ queryKey: ["budget", projectId] });
+        qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
+      });
     },
     mutationFn: async ({ id, data }: { id: string; data: Partial<TimeEntry> & { hours?: number } }) => {
       const res = await fetch(`/api/time-entries/${id}`, {
@@ -861,10 +881,11 @@ export function useDeleteTimeEntry(projectId: string) {
       return res.json();
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["time", projectId] });
-      qc.invalidateQueries({ queryKey: ["budget", projectId] });
-      qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
-      bustServerCache(projectId, ["dashboards", "time-entries"]);
+      bustServerCache(projectId, ["dashboards", "time-entries"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["time", projectId] });
+        qc.invalidateQueries({ queryKey: ["budget", projectId] });
+        qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
+      });
     },
   });
 }
@@ -899,10 +920,11 @@ export function useCreateContact(projectId: string) {
       return res.json();
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["contacts", projectId] });
-      qc.invalidateQueries({ queryKey: ["contactStats", projectId] });
-      qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
-      bustServerCache(projectId, ["dashboards", "contacts", "contact-stats"]);
+      bustServerCache(projectId, ["dashboards", "contacts", "contact-stats"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["contacts", projectId] });
+        qc.invalidateQueries({ queryKey: ["contactStats", projectId] });
+        qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
+      });
     },
   });
 }
@@ -923,10 +945,11 @@ export function useUpdateContact(projectId: string) {
       return res.json();
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["contacts", projectId] });
-      qc.invalidateQueries({ queryKey: ["contactStats", projectId] });
-      qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
-      bustServerCache(projectId, ["dashboards", "contacts", "contact-stats"]);
+      bustServerCache(projectId, ["dashboards", "contacts", "contact-stats"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["contacts", projectId] });
+        qc.invalidateQueries({ queryKey: ["contactStats", projectId] });
+        qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
+      });
     },
   });
 }
@@ -943,10 +966,11 @@ export function useDeleteContact(projectId: string) {
       return res.json();
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["contacts", projectId] });
-      qc.invalidateQueries({ queryKey: ["contactStats", projectId] });
-      qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
-      bustServerCache(projectId, ["dashboards", "contacts", "contact-stats"]);
+      bustServerCache(projectId, ["dashboards", "contacts", "contact-stats"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["contacts", projectId] });
+        qc.invalidateQueries({ queryKey: ["contactStats", projectId] });
+        qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
+      });
     },
   });
 }
@@ -971,8 +995,9 @@ export function useCreateContactPerson(projectId: string, contactId: string) {
       return res.json();
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["contacts", projectId] });
-      bustServerCache(projectId, ["dashboards", "contacts"]);
+      bustServerCache(projectId, ["dashboards", "contacts"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["contacts", projectId] });
+      });
     },
   });
 }
@@ -989,8 +1014,9 @@ export function useDeleteContactPerson(projectId: string, contactId: string) {
       return res.json();
     },
     onSuccess: () => {
-      qc.invalidateQueries({ queryKey: ["contacts", projectId] });
-      bustServerCache(projectId, ["dashboards", "contacts"]);
+      bustServerCache(projectId, ["dashboards", "contacts"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["contacts", projectId] });
+      });
     },
   });
 }
@@ -1241,8 +1267,9 @@ export function useCreateNote(projectId: string) {
       }
     },
     onSettled: () => {
-      qc.invalidateQueries({ queryKey: ["notes", projectId] });
-      bustServerCache(projectId, ["dashboards", "notes"]);
+      bustServerCache(projectId, ["dashboards", "notes"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["notes", projectId] });
+      });
     },
   });
 }
@@ -1292,8 +1319,9 @@ export function useUpdateNote(projectId: string) {
       }
     },
     onSettled: () => {
-      qc.invalidateQueries({ queryKey: ["notes", projectId] });
-      bustServerCache(projectId, ["dashboards", "notes"]);
+      bustServerCache(projectId, ["dashboards", "notes"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["notes", projectId] });
+      });
     },
   });
 }
@@ -1315,8 +1343,9 @@ export function useDeleteNote(projectId: string) {
       }
     },
     onSettled: () => {
-      qc.invalidateQueries({ queryKey: ["notes", projectId] });
-      bustServerCache(projectId, ["dashboards", "notes"]);
+      bustServerCache(projectId, ["dashboards", "notes"]).then(() => {
+        qc.invalidateQueries({ queryKey: ["notes", projectId] });
+      });
     },
     mutationFn: async (id: string) => {
       const res = await fetch(`/api/notes/${id}`, { method: "DELETE" });
