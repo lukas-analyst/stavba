@@ -126,6 +126,8 @@ export function TimelineTab({ projectId }: { projectId: string }) {
     dateTo: string | null;
     subcategory: string | null;
     category: string;
+    parentId: string | null;
+    parentSubcategory: string | null;
   } | null>(null);
 
   // Compute the date range that covers all timeline items
@@ -594,6 +596,9 @@ export function TimelineTab({ projectId }: { projectId: string }) {
                                   {it.subcategory || it.category}
                                 </div>
                                 <div className="truncate type-label-sm text-on-surface-variant">
+                                  {it.parentId && it.parentSubcategory && (
+                                    <span className="text-on-surface-variant/60">↳ {it.parentSubcategory} · </span>
+                                  )}
                                   {it.category}
                                   {it.planCost ? ` · ${formatCzk(it.planCost)}` : ""}
                                 </div>
@@ -623,6 +628,8 @@ export function TimelineTab({ projectId }: { projectId: string }) {
                                   dateTo: it.dateTo,
                                   subcategory: it.subcategory,
                                   category: it.category,
+                                  parentId: it.parentId,
+                                  parentSubcategory: it.parentSubcategory,
                                 });
                               }}
                               onDragEnd={(newFrom, newTo) => {
@@ -694,7 +701,12 @@ export function TimelineTab({ projectId }: { projectId: string }) {
           <CardContent className="space-y-1 type-body">
             {data?.alerts?.upcoming?.slice(0, 3).map((it) => (
               <div key={it.id} className="flex items-center justify-between">
-                <span className="truncate">{it.subcategory || it.category}</span>
+                <span className="truncate">
+                  {it.parentId && it.parentSubcategory && (
+                    <span className="text-on-surface-variant/60">↳ {it.parentSubcategory} · </span>
+                  )}
+                  {it.subcategory || it.category}
+                </span>
                 <span className="ml-2 font-medium text-info">{formatDate(it.dateFrom)}</span>
               </div>
             )) ?? <p className="text-on-surface-variant">{t("empty.upcoming")}</p>}
@@ -710,7 +722,12 @@ export function TimelineTab({ projectId }: { projectId: string }) {
           <CardContent className="space-y-1 type-body">
             {data?.alerts?.overdue?.slice(0, 3).map((it) => (
               <div key={it.id} className="flex items-center justify-between">
-                <span className="truncate">{it.subcategory || it.category}</span>
+                <span className="truncate">
+                  {it.parentId && it.parentSubcategory && (
+                    <span className="text-on-surface-variant/60">↳ {it.parentSubcategory} · </span>
+                  )}
+                  {it.subcategory || it.category}
+                </span>
                 <span className="ml-2 font-medium text-danger">{formatDate(it.dateTo)}</span>
               </div>
             )) ?? <p className="text-on-surface-variant">{t("empty.overdue")}</p>}
@@ -726,7 +743,12 @@ export function TimelineTab({ projectId }: { projectId: string }) {
           <CardContent className="space-y-1 type-body">
             {data?.alerts?.unscheduled?.slice(0, 3).map((it) => (
               <div key={it.id} className="flex items-center justify-between">
-                <span className="truncate">{it.subcategory || it.category}</span>
+                <span className="truncate">
+                  {it.parentId && it.parentSubcategory && (
+                    <span className="text-on-surface-variant/60">↳ {it.parentSubcategory} · </span>
+                  )}
+                  {it.subcategory || it.category}
+                </span>
                 <span className="ml-2 font-medium text-warning">{formatCzk(it.planCost)}</span>
               </div>
             )) ?? <p className="text-on-surface-variant">{t("empty.unscheduled")}</p>}
@@ -769,6 +791,8 @@ function GanttBar({
     dateTo: string | null;
     planCost: number | null;
     completed: boolean;
+    parentId: string | null;
+    parentSubcategory: string | null;
   };
   startOffset: number;
   widthUnits: number;
@@ -877,7 +901,11 @@ function GanttBar({
       : widthUnits;
   const visualWidth = visualWidthUnits * unitW;
 
-  const titleText = `${item.subcategory || item.category}\n${formatDate(item.dateFrom)} — ${formatDate(item.dateTo)}\n${formatCzk(item.planCost)}${item.completed ? t("suffix.completed") : ""}${milestone ? ` · ${t("legend.milestone")}` : ""}${isCritical ? ` · ${t("legend.criticalPath")}` : ""}`;
+  // Build the tooltip text — include parent item name for tasks (parentId set)
+  const itemName = item.subcategory || item.category;
+  const parentName = item.parentId ? item.parentSubcategory : null;
+  const fullItemName = parentName ? `${parentName} → ${itemName}` : itemName;
+  const titleText = `${fullItemName}\n${formatDate(item.dateFrom)} — ${formatDate(item.dateTo)}\n${formatCzk(item.planCost)}${item.completed ? t("suffix.completed") : ""}${milestone ? ` · ${t("legend.milestone")}` : ""}${isCritical ? ` · ${t("legend.criticalPath")}` : ""}`;
 
   // ===== Milestone: render as a diamond (no drag — zero duration) =====
   if (milestone) {
@@ -903,7 +931,7 @@ function GanttBar({
           )}
         />
         <div className="absolute left-1/2 top-full mt-0.5 -translate-x-1/2 whitespace-nowrap type-label-sm font-medium text-on-surface-variant">
-          {item.subcategory || item.category}
+          {fullItemName}
         </div>
       </div>
     );
@@ -939,7 +967,7 @@ function GanttBar({
         onMouseDown={(e) => handleMouseDown(e, "resize-left")}
       />
       <span className="flex-1 truncate px-2 type-label-sm font-medium pointer-events-none">
-        {item.subcategory || item.category}
+        {fullItemName}
         {item.completed && " ✓"}
       </span>
       {/* Right resize handle */}
@@ -963,6 +991,8 @@ function DateEditDialog({
     dateTo: string | null;
     subcategory: string | null;
     category: string;
+    parentId: string | null;
+    parentSubcategory: string | null;
   };
   projectId: string;
   onClose: () => void;
@@ -1011,6 +1041,9 @@ function DateEditDialog({
         <DialogHeader>
           <DialogTitle>{t("dialog.title")}</DialogTitle>
           <DialogDescription>
+            {item.parentId && item.parentSubcategory && (
+              <span className="text-on-surface-variant/60">↳ {item.parentSubcategory} · </span>
+            )}
             {item.subcategory || item.category}
           </DialogDescription>
         </DialogHeader>

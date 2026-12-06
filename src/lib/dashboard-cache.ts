@@ -70,6 +70,8 @@ type RawAlertRow = {
   rejected: boolean;
   required: boolean;
   latestActivity: Date | null;
+  parentId: string | null;
+  parentSubcategory: string | null;
 };
 
 type RawTimelineRow = {
@@ -237,7 +239,9 @@ export const getDashboardData = unstable_cache(
           "rolledActualHours"::float AS "actualHours",
           "dateFrom", "dateTo",
           completed, rejected, required,
-          "latestActivity"
+          "latestActivity",
+          NULL::text AS "parentId",
+          NULL::text AS "parentSubcategory"
         FROM "mv_rolled_up_items"
         WHERE "projectId" = ${projectId}
           AND NOT completed AND NOT rejected
@@ -251,7 +255,9 @@ export const getDashboardData = unstable_cache(
         SELECT
           bi.id, bi.category, bi.subcategory, bi.phase, bi."planCost",
           bi."actualCost", bi."actualHours", bi."dateFrom", bi."dateTo",
-          bi.completed, bi.rejected, bi.required, NULL::timestamp AS "latestActivity"
+          bi.completed, bi.rejected, bi.required, NULL::timestamp AS "latestActivity",
+          NULL::text AS "parentId",
+          NULL::text AS "parentSubcategory"
         FROM "budget_items" bi
         WHERE bi."projectId" = ${projectId}
           AND bi."parentId" IS NULL
@@ -272,7 +278,9 @@ export const getDashboardData = unstable_cache(
           "rolledActualHours"::float AS "actualHours",
           "dateFrom", "dateTo",
           completed, rejected, required,
-          NULL::timestamp AS "latestActivity"
+          NULL::timestamp AS "latestActivity",
+          NULL::text AS "parentId",
+          NULL::text AS "parentSubcategory"
         FROM "mv_rolled_up_items"
         WHERE "projectId" = ${projectId}
           AND NOT completed AND NOT rejected
@@ -290,7 +298,9 @@ export const getDashboardData = unstable_cache(
           "rolledActualHours"::float AS "actualHours",
           "dateFrom", "dateTo",
           completed, rejected, required,
-          NULL::timestamp AS "latestActivity"
+          NULL::timestamp AS "latestActivity",
+          NULL::text AS "parentId",
+          NULL::text AS "parentSubcategory"
         FROM "mv_rolled_up_items"
         WHERE "projectId" = ${projectId}
           AND NOT completed AND NOT rejected
@@ -304,7 +314,9 @@ export const getDashboardData = unstable_cache(
         SELECT
           bi.id, bi.category, bi.subcategory, bi.phase, bi."planCost",
           bi."actualCost", bi."actualHours", bi."dateFrom", bi."dateTo",
-          bi.completed, bi.rejected, bi.required, NULL::timestamp AS "latestActivity"
+          bi.completed, bi.rejected, bi.required, NULL::timestamp AS "latestActivity",
+          NULL::text AS "parentId",
+          NULL::text AS "parentSubcategory"
         FROM "budget_items" bi
         WHERE bi."projectId" = ${projectId}
           AND bi."parentId" IS NULL
@@ -479,6 +491,8 @@ export const getDashboardData = unstable_cache(
       completed: row.completed,
       rejected: row.rejected,
       required: row.required,
+      parentId: row.parentId,
+      parentSubcategory: row.parentSubcategory,
     });
 
     // ===== Assemble alerts =====

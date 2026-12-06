@@ -15,6 +15,8 @@ export type AlertItem = {
   completed: boolean;
   rejected: boolean;
   required: boolean;
+  parentId: string | null;
+  parentSubcategory: string | null;
 };
 
 // Project shape returned in the dashboard response (subset of full Project).
