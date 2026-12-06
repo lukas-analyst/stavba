@@ -375,11 +375,12 @@ export function TimeTab({ projectId }: { projectId: string }) {
       ) : (
         <div className="space-y-3">
           <div className="overflow-x-auto scrollbar-thin rounded-lg border border-outline-variant bg-card">
-            <Table className="min-w-[800px]">
+            <Table className="min-w-[960px]">
               <TableHeader>
                 <TableRow className="sticky top-0 z-30 bg-surface-container-high">
                   <TableHead className="w-16"></TableHead>
                   <TableHead className="w-28">{t("column.date")}</TableHead>
+                  <TableHead className="min-w-[160px]">{t("column.name")}</TableHead>
                   <TableHead className="min-w-[200px]">{t("column.budgetItem")}</TableHead>
                   <TableHead className="min-w-[180px]">{t("column.description")}</TableHead>
                   <TableHead className="w-32">{t("column.type")}</TableHead>
@@ -985,6 +986,13 @@ function TimeRow({
           )}
         </div>
       </TableCell>
+      {/* Název (workerName) — free-text title for the time entry.
+          Not auto-filled from contact; the user types a descriptive name. */}
+      <TableCell>
+        <span className="type-body font-medium">
+          {entry.workerName || "—"}
+        </span>
+      </TableCell>
       <TableCell>
         <div className="flex flex-col">
           <span className="type-body font-medium">
@@ -1020,8 +1028,8 @@ function TimeRow({
       </TableCell>
       <TableCell>
         <div className="flex items-center gap-1.5">
-          <span className="type-body font-medium">
-            {entry.contact?.name || entry.workerName}
+          <span className="type-body">
+            {entry.contact?.name || "—"}
           </span>
         </div>
       </TableCell>
@@ -1438,7 +1446,9 @@ function TimeDialogInner({
             value={contactId}
             onChange={(v) => {
               setContactId(v);
-              // Auto-derive workerType + workerName from contact when assigned
+              // Auto-derive workerType from contact when assigned.
+              // workerName (Název) is NOT auto-filled — it's now a free-text
+              // title for the time entry, not the worker's name.
               const selected = contacts.find((c) => c.id === v);
               if (selected) {
                 // Map contact.type to workerType (company→company, craftsman→craftsman,
@@ -1451,7 +1461,6 @@ function TimeDialogInner({
                 };
                 const derivedType = typeMap[selected.type] ?? "company";
                 setWorkerType(derivedType);
-                setWorkerName(selected.name);
               }
             }}
             placeholder={t("form.placeholder.contact")}

@@ -1448,7 +1448,8 @@
         "description": "Popis",
         "type": "Typ",
         "contact": "Kontakt",
-        "hours": "Hodiny"
+        "hours": "Hodiny",
+        "name": "Název"
       },
       "toasts": {
         "deleteSuccess": "Záznam smazán",
@@ -1474,7 +1475,7 @@
         }
       },
       "form": {
-        "titlePlaceholder": "Pracovník…",
+        "titlePlaceholder": "Název záznamu…",
         "descriptionPlaceholder": "Popis práce…",
         "submitLabel": {
           "edit": "Upravit záznam",
@@ -1506,7 +1507,7 @@
         },
         "error": {
           "budgetItem": "Vyberte položku rozpočtu",
-          "workerName": "Zadejte jméno pracovníka",
+          "workerName": "Zadejte název záznamu",
           "hours": "Zadejte platný počet hodin"
         },
         "hint": {

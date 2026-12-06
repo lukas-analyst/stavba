@@ -1448,7 +1448,8 @@
         "description": "Description",
         "type": "Type",
         "contact": "Contact",
-        "hours": "Hours"
+        "hours": "Hours",
+        "name": "Name"
       },
       "toasts": {
         "deleteSuccess": "Entry deleted",
@@ -1474,7 +1475,7 @@
         }
       },
       "form": {
-        "titlePlaceholder": "Worker…",
+        "titlePlaceholder": "Entry name…",
         "descriptionPlaceholder": "Work description…",
         "submitLabel": {
           "edit": "Update entry",
@@ -1506,7 +1507,7 @@
         },
         "error": {
           "budgetItem": "Select a budget item",
-          "workerName": "Enter worker name",
+          "workerName": "Enter a name for this entry",
           "hours": "Enter a valid number of hours"
         },
         "hint": {
