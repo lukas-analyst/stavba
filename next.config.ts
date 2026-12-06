@@ -31,8 +31,9 @@ const withNextIntl = createNextIntlPlugin("./src/i18n/request.ts");
 //   - style-src 'self' 'unsafe-inline' — React inline `style={{}}`
 //     attributes (used widely in our UI) + recharts `dangerouslySetInnerHTML`
 //     for chart styles. Without 'unsafe-inline' these would be blocked.
-//   - img-src 'self' data: blob: — supports user avatar from data URL,
-//     blob: URLs for PDF/CSV export downloads, and same-origin images.
+//   - img-src 'self' data: blob: https://lh3.googleusercontent.com — supports
+//     user avatar from data URL, blob: URLs for PDF/CSV export downloads,
+//     same-origin images, and Google OAuth profile images.
 //   - font-src 'self' — next/font/google fonts are self-hosted after
 //     build (downloaded at build time, served from /_next/static/media).
 //     No external font CDN.
@@ -55,7 +56,7 @@ const securityHeaders = [
       "default-src 'self'",
       "script-src 'self' 'unsafe-inline'",
       "style-src 'self' 'unsafe-inline'",
-      "img-src 'self' data: blob:",
+      "img-src 'self' data: blob: https://lh3.googleusercontent.com",
       "font-src 'self'",
       "connect-src 'self'",
       "frame-ancestors 'none'",

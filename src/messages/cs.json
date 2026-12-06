@@ -500,7 +500,11 @@
       "auth_password_reset": "Reset hesla",
       "auth_email_verify": "Ověření e-mailu",
       "auth_session_revoke": "Odhlášení relace",
-      "auth_oauth_login": "Přihlášení přes Google"
+      "auth_oauth_login": "Přihlášení přes Google",
+      "move_budget_item": "Přesun položky",
+      "bulk_delete_budget_items": "Hromadné smazání položek",
+      "bulk_update_budget_items": "Hromadná úprava položek",
+      "weekly_edit_entry": "Úprava záznamu v týdenním přehledu"
     }
   },
   "relativeTime": {
@@ -1824,7 +1828,8 @@
         "retry": "Zkusit znovu"
       },
       "error": {
-        "loadFailed": "Nepodařilo se načíst telemetrická data."
+        "loadFailed": "Nepodařilo se načíst telemetrická data.",
+        "adblockHint": "Pravděpodobně váš ad blokátor blokuje požadavek. Zkuste vypnout ad blokátor pro tuto stránku."
       },
       "kpi": {
         "totalEvents": "Celkem událostí",

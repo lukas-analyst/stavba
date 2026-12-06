@@ -500,7 +500,11 @@
       "auth_password_reset": "Reimpostazione password",
       "auth_email_verify": "Verifica email",
       "auth_session_revoke": "Revoca sessione",
-      "auth_oauth_login": "Accesso con Google"
+      "auth_oauth_login": "Accesso con Google",
+      "move_budget_item": "Sposta elemento",
+      "bulk_delete_budget_items": "Eliminazione massiva elementi",
+      "bulk_update_budget_items": "Aggiornamento massivo elementi",
+      "weekly_edit_entry": "Modifica registrazione in vista settimanale"
     }
   },
   "relativeTime": {
@@ -1823,7 +1827,8 @@
         "retry": "Riprova"
       },
       "error": {
-        "loadFailed": "Caricamento dei dati di telemetria non riuscito."
+        "loadFailed": "Caricamento dei dati di telemetria non riuscito.",
+        "adblockHint": "Probabilmente il tuo blocco annunci sta bloccando la richiesta. Prova a disabilitare il blocco annunci per questo sito."
       },
       "kpi": {
         "totalEvents": "Eventi totali",

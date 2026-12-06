@@ -500,7 +500,11 @@
       "auth_password_reset": "Restablecer contraseña",
       "auth_email_verify": "Verificación de email",
       "auth_session_revoke": "Revocación de sesión",
-      "auth_oauth_login": "Inicio de sesión con Google"
+      "auth_oauth_login": "Inicio de sesión con Google",
+      "move_budget_item": "Mover elemento",
+      "bulk_delete_budget_items": "Eliminación masiva de elementos",
+      "bulk_update_budget_items": "Actualización masiva de elementos",
+      "weekly_edit_entry": "Editar entrada en vista semanal"
     }
   },
   "relativeTime": {
@@ -1823,7 +1827,8 @@
         "retry": "Reintentar"
       },
       "error": {
-        "loadFailed": "No se pudieron cargar los datos de telemetría."
+        "loadFailed": "No se pudieron cargar los datos de telemetría.",
+        "adblockHint": "Es probable que tu bloqueador de anuncios esté bloqueando la solicitud. Intenta desactivar el bloqueador de anuncios para este sitio."
       },
       "kpi": {
         "totalEvents": "Eventos totales",

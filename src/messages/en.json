@@ -500,7 +500,11 @@
       "auth_password_reset": "Password reset",
       "auth_email_verify": "Email verification",
       "auth_session_revoke": "Session revoke",
-      "auth_oauth_login": "Google sign-in"
+      "auth_oauth_login": "Google sign-in",
+      "move_budget_item": "Move item",
+      "bulk_delete_budget_items": "Bulk delete items",
+      "bulk_update_budget_items": "Bulk update items",
+      "weekly_edit_entry": "Edit entry in weekly overview"
     }
   },
   "relativeTime": {
@@ -1824,7 +1828,8 @@
         "retry": "Try again"
       },
       "error": {
-        "loadFailed": "Failed to load telemetry data."
+        "loadFailed": "Failed to load telemetry data.",
+        "adblockHint": "Your ad blocker is likely blocking the request. Try disabling your ad blocker for this site."
       },
       "kpi": {
         "totalEvents": "Total events",

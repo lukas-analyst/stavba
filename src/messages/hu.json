@@ -500,7 +500,11 @@
       "auth_password_reset": "Jelszó visszaállítása",
       "auth_email_verify": "E-mail hitelesítés",
       "auth_session_revoke": "Munkamenet visszavonása",
-      "auth_oauth_login": "Google bejelentkezés"
+      "auth_oauth_login": "Google bejelentkezés",
+      "move_budget_item": "Tétel áthelyezése",
+      "bulk_delete_budget_items": "Tételek tömeges törlése",
+      "bulk_update_budget_items": "Tételek tömeges módosítása",
+      "weekly_edit_entry": "Bejegyzés szerkesztése heti áttekintésben"
     }
   },
   "relativeTime": {
@@ -1823,7 +1827,8 @@
         "retry": "Újrapróbálás"
       },
       "error": {
-        "loadFailed": "Nem sikerült betölteni a telemetria adatokat."
+        "loadFailed": "Nem sikerült betölteni a telemetria adatokat.",
+        "adblockHint": "Valószínűleg a hirdetésblokkoló blokkolja a kérést. Próbálja kikapcsolni a hirdetésblokkolót ehhez az oldalhoz."
       },
       "kpi": {
         "totalEvents": "Összes esemény",

@@ -321,6 +321,12 @@ export function RecentEventsTable({
       <Card id="telemetry-recent" className="border-danger/30 bg-danger-soft/10">
         <CardContent className="flex flex-col items-center gap-3 py-10 text-center">
           <p className="type-body text-danger">{error}</p>
+          {/* Ad blocker hint — ERR_BLOCKED_BY_ADBLOCKER is the most common
+              cause of this error. The URL contains "analytics" which triggers
+              most ad blockers (uBlock Origin, AdBlock Plus, Brave Shields, etc.). */}
+          <p className="type-label text-on-surface-variant max-w-md">
+            {t("error.adblockHint")}
+          </p>
           <Button
             variant="outline"
             size="sm"

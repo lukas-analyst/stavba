@@ -500,7 +500,11 @@
       "auth_password_reset": "Đặt lại mật khẩu",
       "auth_email_verify": "Xác thực email",
       "auth_session_revoke": "Thu hồi phiên",
-      "auth_oauth_login": "Đăng nhập Google"
+      "auth_oauth_login": "Đăng nhập Google",
+      "move_budget_item": "Di chuyển mục",
+      "bulk_delete_budget_items": "Xóa hàng loạt mục",
+      "bulk_update_budget_items": "Cập nhật hàng loạt mục",
+      "weekly_edit_entry": "Sửa mục trong tổng quan tuần"
     }
   },
   "relativeTime": {
@@ -1823,7 +1827,8 @@
         "retry": "Thử lại"
       },
       "error": {
-        "loadFailed": "Không thể tải dữ liệu telemetry."
+        "loadFailed": "Không thể tải dữ liệu telemetry.",
+        "adblockHint": "Có thể trình chặn quảng cáo đang chặn yêu cầu. Hãy thử tắt trình chặn quảng cáo cho trang web này."
       },
       "kpi": {
         "totalEvents": "Tổng sự kiện",

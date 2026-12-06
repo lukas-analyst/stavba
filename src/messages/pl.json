@@ -500,7 +500,11 @@
       "auth_password_reset": "Reset hasła",
       "auth_email_verify": "Weryfikacja e-maila",
       "auth_session_revoke": "Cofnięcie sesji",
-      "auth_oauth_login": "Logowanie przez Google"
+      "auth_oauth_login": "Logowanie przez Google",
+      "move_budget_item": "Przeniesienie pozycji",
+      "bulk_delete_budget_items": "Masowe usunięcie pozycji",
+      "bulk_update_budget_items": "Masowa aktualizacja pozycji",
+      "weekly_edit_entry": "Edycja wpisu w przeglądzie tygodniowym"
     }
   },
   "relativeTime": {
@@ -1823,7 +1827,8 @@
         "retry": "Spróbuj ponownie"
       },
       "error": {
-        "loadFailed": "Nie udało się załadować danych telemetrycznych."
+        "loadFailed": "Nie udało się załadować danych telemetrycznych.",
+        "adblockHint": "Prawdopodobnie Twój bloker reklam blokuje żądanie. Spróbuj wyłączyć bloker reklam dla tej strony."
       },
       "kpi": {
         "totalEvents": "Łącznie zdarzeń",
