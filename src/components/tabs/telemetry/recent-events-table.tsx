@@ -238,10 +238,16 @@ export function RecentEventsTable({
         const res = await fetch(`/api/analytics/events?${params.toString()}`, {
           cache: "no-store",
         });
-        if (!res.ok) throw new Error("Failed to fetch events");
+        if (!res.ok) {
+          // Log the status code for debugging — helps identify whether
+          // this is a 401 (auth), 500 (server error), or 502 (timeout).
+          console.error("[RecentEventsTable] fetch failed:", res.status, res.statusText);
+          throw new Error(`Failed to fetch events (${res.status})`);
+        }
         const json: EventsResponse = await res.json();
         setData(json);
-      } catch {
+      } catch (err) {
+        console.error("[RecentEventsTable] error:", err);
         setError(t("error.loadFailed"));
       } finally {
         setLoading(false);

@@ -116,23 +116,50 @@ export async function GET(request: Request) {
 
     // Run paginated fetch + total count in parallel using the SAME
     // where clause. This is the critical correctness invariant.
+    //
+    // PERFORMANCE: We do NOT use `include: { user: ... }` here because it
+    // generates a LEFT JOIN. With many guest events (userId: null), the
+    // JOIN can be slow on large tables and may cause timeouts on Vercel.
+    // Instead, we fetch entries without the user relation, then batch-fetch
+    // user data separately for only the non-null userIds (typically 0-5
+    // unique users per page of 20 entries).
     const [entries, total] = await Promise.all([
       dbRead.analyticsEvent.findMany({
         where,
         orderBy: { createdAt: "desc" },
         skip: (page - 1) * pageSize,
         take: pageSize,
-        include: {
-          user: {
-            select: { id: true, name: true, email: true, image: true },
-          },
-        },
+        // No include — we fetch user data separately below
       }),
       dbRead.analyticsEvent.count({ where }),
     ]);
 
+    // Batch-fetch user data for entries that have a non-null userId.
+    // This is much faster than a JOIN because:
+    //   1. We only fetch users for the current page (max 20 entries)
+    //   2. We deduplicate userIds (typically 1-5 unique users per page)
+    //   3. No JOIN overhead on the large analytics_events table
+    const userIds = [...new Set(
+      entries
+        .map((e) => e.userId)
+        .filter((id): id is string => id !== null),
+    )];
+    const users = userIds.length > 0
+      ? await dbRead.user.findMany({
+          where: { id: { in: userIds } },
+          select: { id: true, name: true, email: true, image: true },
+        })
+      : [];
+    const userMap = new Map(users.map((u) => [u.id, u]));
+
+    // Merge user data into entries
+    const entriesWithUser = entries.map((e) => ({
+      ...e,
+      user: e.userId ? (userMap.get(e.userId) ?? null) : null,
+    }));
+
     const response = NextResponse.json({
-      entries,
+      entries: entriesWithUser,
       total,
       page,
       pageSize,
