@@ -554,14 +554,14 @@ function GuestError({ error }: { error: string }) {
         <div className="flex flex-col gap-2 pt-2 sm:flex-row sm:justify-center">
           <button
             onClick={() => router.push("/auth/login")}
-            className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 type-label font-medium text-primary-foreground transition-colors hover:bg-primary/90 sm:h-9"
+            className="inline-flex h-11 items-center justify-center gap-2 rounded-full bg-primary px-6 type-body font-medium text-primary-foreground transition-colors hover:bg-primary/90 sm:h-9"
           >
             <LogIn className="h-4 w-4" />
             {t("error.signIn")}
           </button>
           <button
             onClick={() => router.push("/")}
-            className="inline-flex h-11 items-center justify-center rounded-full border border-outline-variant px-6 type-label font-medium text-on-surface-variant transition-colors hover:bg-surface-container-high sm:h-9"
+            className="inline-flex h-11 items-center justify-center rounded-full border border-outline-variant px-6 type-body font-medium text-on-surface-variant transition-colors hover:bg-surface-container-high sm:h-9"
           >
             {t("error.home")}
           </button>

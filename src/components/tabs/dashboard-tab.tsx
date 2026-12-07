@@ -450,7 +450,7 @@ export function DashboardTab({ projectId }: { projectId: string }) {
                     <span className={cn("h-2 w-2 shrink-0 rounded-full", PHASE_DOT_COLORS[item.phase] ?? "bg-muted-foreground")} />
                     <div className="flex-1 min-w-0">
                       <p className="type-body font-medium truncate">
-                        {isTask && <span className="text-muted-foreground/60">↳ </span>}
+                        {isTask && <span className="text-on-surface-variant/60">↳ </span>}
                         {name}
                       </p>
                       <p className="type-label text-muted-foreground">
@@ -1149,7 +1149,7 @@ function PlanBucket({
             >
               <span className={cn("h-1.5 w-1.5 shrink-0 rounded-full", PHASE_DOT_COLORS[item.phase] ?? "bg-muted-foreground")} />
               <span className="flex-1 truncate">
-                {isTask && <span className="text-muted-foreground/60">↳ </span>}
+                {isTask && <span className="text-on-surface-variant/60">↳ </span>}
                 <span className="font-medium">{name}</span>
                 {isTask && item.parentSubcategory && (
                   <span className="ml-1.5 type-label-sm text-muted-foreground/70">
