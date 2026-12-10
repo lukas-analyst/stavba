@@ -174,7 +174,7 @@
       "emailPlaceholder": "te@email.com",
       "or": "vagy",
       "password": "Jelszó",
-      "copyright": "© {year} Stavba — Rozpočet Stavby",
+      "copyright": "@ {year}",
       "backToLogin": "Vissza a bejelentkezéshez",
       "signInLink": "Bejelentkezés",
       "backToHome": "Vissza a kezdőlapra"
@@ -217,7 +217,10 @@
       "accountDeleted": {
         "title": "Fiók törölve",
         "body": "A fiókja törölve lett, és 7 nap múlva véglegesen eltávolításra kerül. Visszaállításához jelentkezzen be újra ugyanazzal az e-maillel."
-      }
+      },
+      "legalTerms": "Felhasználási feltételek",
+      "legalPrivacy": "Adatvédelmi irányelvek",
+      "cookieInfo": "Ez az alkalmazás nem használ követő cookie-kat."
     },
     "register": {
       "title": "Regisztráció",
@@ -3304,5 +3307,206 @@
     "paymentCount": "Fizetések",
     "timeEntryCount": "Bejegyzések",
     "totalContacts": "Összes kapcsolat"
+  },
+  "legal": {
+    "common": {
+      "backToApp": "Vissza az alkalmazáshoz",
+      "signIn": "Bejelentkezés",
+      "czechBinding": "A dokumentum cseh nyelvű verziója jogilag kötelező. A többi nyelvi verzió csak tájékoztató fordítás."
+    },
+    "terms": {
+      "title": "Szolgáltatási feltételek",
+      "lastUpdated": "2023. január 1-jétől hatályos",
+      "intro": "Ezek a feltételek szabályozzák a felhasználó és a Stavba szolgáltatás üzemeltetője közötti kapcsolatot. A regisztrációval vagy a szolgáltatás használatával a felhasználó elfogadja ezeket a feltételeket.",
+      "sections": [
+        {
+          "id": "definition",
+          "title": "1. A szolgáltatás meghatározása",
+          "paragraphs": [
+            "A Stavba (a továbbiakban „szolgáltatás”) egy webalkalmazás építkezések és felújítások költségvetésének kezelésére. A szolgáltatás lehetővé teszi a felhasználók számára projektek létrehozását és kezelését, fizetések, időbejegyzések, névjegyek, jegyzetek és az építkezéssel kapcsolatos egyéb adatok rögzítését.",
+            "A szolgáltatás kizárólag adatok rögzítésére és nyilvántartására szolgáló eszközként kerül biztosításra. Nem minősül pénzügyi, jogi vagy építészeti tanácsadásnak."
+          ]
+        },
+        {
+          "id": "registration",
+          "title": "2. Regisztráció és felhasználói fiók",
+          "paragraphs": [
+            "A szolgáltatás használatához regisztráció szükséges. A felhasználó e-mail cím és jelszó segítségével, illetve Google (OAuth) bejelentkezéssel hozhat létre fiókot.",
+            "A felhasználó a regisztráció során valós és aktuális adatokat köteles megadni. A jelszava biztonságáért a felhasználó felel.",
+            "A regisztráció minimális életkora 16 év. A regisztrációval a felhasználó megerősíti, hogy elérte ezt az életkort.",
+            "Egy felhasználó tetszőleges számú projektet hozhat létre. A projektek meghívásokon keresztül megosthatók más felhasználókkal."
+          ]
+        },
+        {
+          "id": "obligations",
+          "title": "3. A felhasználó kötelezettségei",
+          "paragraphs": [
+            "A felhasználó vállalja, hogy a szolgáltatást a hatályos jogszabályokkal és ezekkel a feltételekkel összhangban használja. A felhasználó nem:",
+            "— használhatja a szolgáltatást illegális vagy etikátlan célokra,",
+            "— avatkozhat a szolgáltatás működésébe, próbálkozhat más felhasználók adataihoz való jogosulatlan hozzáféréssel,",
+            "— terjeszthet kártékony kódot, vírusokat vagy más kártevő szoftvert,",
+            "— használhatja a szolgáltatást olyan adatok tárolására, amelyek harmadik felek jogait sértik.",
+            "A felhasználó kizárólagosan felel az általa a szolgáltatásba beírt adatok tartalmáért és pontosságáért."
+          ]
+        },
+        {
+          "id": "ip",
+          "title": "4. Szellemi tulajdon",
+          "paragraphs": [
+            "Minden adat, amelyet a felhasználó a szolgáltatásba beír (projektek, költségvetések, fizetések, névjegyek, jegyzetek stb.), a felhasználó tulajdonában marad.",
+            "A szoftver kódja, dizájnja és funkcionalitása a szolgáltatás üzemeltetőjének szellemi tulajdona. A felhasználó nem kizárólagos licencet kap a szolgáltatás használatára a fiókja fennállása alatt.",
+            "A felhasználó nem másolhatja, módosíthatja vagy terjesztheti a szolgáltatás kódját az üzemeltető előzetes hozzájárulása nélkül."
+          ]
+        },
+        {
+          "id": "liability",
+          "title": "5. Felelősség korlátozása",
+          "paragraphs": [
+            "A szolgáltatás „olyan állapotban” kerül biztosításra, mindenféle garancia nélkül, akár kifejezett, akár vélelmezett. A szolgáltatás esetleges kimaradásai, adatvesztés vagy egyéb károkért az üzemeltető nem térít.",
+            "A felhasználó felel az adatai rendszeres biztonsági mentéséért. A szolgáltatás nem garantálja az adatok helyreállítását technikai meghibásodás esetén.",
+            "Az alkalmazás költségvetéssel, fizetésekkel vagy építkezéssel kapcsolatos esetleges javaslatai nem minősülnek szakmai tanácsadásnak, és a felhasználónak mindig a saját ítélőképességére kell hagyatkoznia vagy szakemberhez kell fordulnia."
+          ]
+        },
+        {
+          "id": "termination",
+          "title": "6. Fiók megszüntetése",
+          "paragraphs": [
+            "A felhasználó bármikor törölheti a fiókját az alkalmazás profilbeállításain keresztül. A fiók törlése után a felhasználó személyes adatai eltávolításra kerülnek.",
+            "A projektadatok statisztikai célokból megőrzésre kerülnek. A fiók törlésétől számított 2 év elteltével ezek az adatok anonimizálásra kerülnek — az eredeti felhasználóhoz való kapcsolódás véglegesen törlődik.",
+            "Az üzemeltető fenntartja a jogot a fiók blokkolására ezeknek a feltételeknek a megsértése vagy a szolgáltatás visszaélésszerű használata esetén."
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "7. A feltételek változásai",
+          "paragraphs": [
+            "E feltételek esetleges változásairól a felhasználókat e-mailben vagy az alkalmazásba történő következő bejelentkezéskor értesítjük.",
+            "A szolgáltatás változások hatálybalépését követő további használatával a felhasználó elfogadja a frissített feltételeket.",
+            "A feltételek aktuális szövege mindig elérhető a /terms címen."
+          ]
+        },
+        {
+          "id": "law",
+          "title": "8. Alkalmazandó jog",
+          "paragraphs": [
+            "Ezeket a feltételeket a Cseh Köztársaság joga irányítja. Az esetleges vitákat a Cseh Köztársaság illetékes bíróságai rendezik.",
+            "Ezeknek a feltételeknek a cseh nyelvű verziója jogilag kötelező. Más nyelvű verziók csak tájékoztató fordítások."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Adatvédelmi irányelvek",
+      "lastUpdated": "2023. január 1-jétől hatályos",
+      "intro": "Ez a dokumentum leírja, milyen személyes adatokat dolgozunk fel, milyen célból, mennyi ideig őrizzük meg, és milyen jogai vannak az adatok feldolgozásával kapcsolatban. Kizárólag a szolgáltatás működéséhez szükséges adatokat dolgozzuk fel — nem használunk harmadik fél szolgáltatásokat a felhasználók nyomon követésére.",
+      "sections": [
+        {
+          "id": "controller",
+          "title": "1. Adatkezelő",
+          "paragraphs": [
+            "A személyes adatok kezelésére a GDPR (4. cikk 7. bekezdés) alapján a Stavba szolgáltatás üzemeltetője jogosult.",
+            "Kapcsolattartási e-mail adatvédelmi ügyekben: hanzliklukas2@gmail.com"
+          ]
+        },
+        {
+          "id": "data-collected",
+          "title": "2. Milyen adatokat dolgozunk fel",
+          "paragraphs": [
+            "Fiókadatok: név, e-mail cím, jelszó (bcrypt használatával kriptográfiai hashként tárolva — a jelszó még a szerverről sem állítható helyre).",
+            "Google OAuth: a Google bejelentkezéskor megkapjuk a nevet, e-mailt és profilképet a Google fiókból.",
+            "Projektadatok: költségvetések, fizetések, időbejegyzések, névjegyek, jegyzetek, mellékletek — minden adat, amelyet a felhasználó az alkalmazásba beír.",
+            "Telemetria: oldalnézetek, az oldalon töltött idő, műveletek (fizetés hozzáadása, költségvetés szerkesztése stb.). A telemetria szigorúan belső — nem osztunk meg adatokat harmadik felekkel (nem használunk Google Analyticset vagy hasonló szolgáltatásokat).",
+            "Audit napló: feljegyzések arról, hogy melyik felhasználó milyen műveletet hajtott végre és mikor, biztonsági célokra.",
+            "Vendégadatok: nyilvános projekt vendég módban történő megtekintésekor rögzítjük a véletlenszerű vendég azonosítót (UUID), a megtekintett oldalakat és a projekten töltött időt. Ezek az adatok nem tartalmaznak személyes adatokat — a véletlenszerű vendég azonosító nem kapcsolható konkrét személyhez, amíg a vendég nem regisztrál."
+          ]
+        },
+        {
+          "id": "legal-basis",
+          "title": "3. A feldolgozás jogalapja",
+          "paragraphs": [
+            "Szerződés teljesítése (GDPR 6. cikk 1. bekezdés b) pont): a fiókadatok és projektadatok feldolgozása szükséges a szolgáltatás nyújtásához, amelyet a felhasználó a regisztrációval kért.",
+            "Jogos érdek (GDPR 6. cikk 1. bekezdés f) pont): a telemetria és az audit napló a szolgáltatás javítását, a biztonság biztosítását és a visszaélések felderítését szolgálja."
+          ]
+        },
+        {
+          "id": "retention",
+          "title": "4. Az adatok megőrzési ideje",
+          "paragraphs": [
+            "Fiókadatok és személyes adatok: a fiók fennállása alatt. A fiók törlése után a személyes adatok (név, e-mail, jelszó) azonnal eltávolításra kerülnek.",
+            "Projektadatok: a fiók törlése után statisztikai célokból megőrzésre kerülnek. A fiók törlésétől számított 2 év elteltével ezek az adatok anonimizálásra kerülnek — az eredeti felhasználóhoz való kapcsolódás véglegesen törlődik.",
+            "Audit napló: biztonsági célokra 1 évig megőrizve, utána automatikusan törölve.",
+            "Telemetria: 12 hónapig megőrizve, utána automatikusan törölve."
+          ]
+        },
+        {
+          "id": "sharing",
+          "title": "5. Adatok megosztása harmadik felekkel",
+          "paragraphs": [
+            "Nem adjuk el és nem továbbítjuk az adatait egyetlen harmadik félnek sem marketing célokra. Az alkalmazásból származó adatokat nem küldjük sehova — minden feldolgozás a saját infrastruktúránkon belül történik.",
+            "A következő szolgáltatások dolgozzák fel az alkalmazás működéséhez szükséges technikai adatokat:",
+            "— Google (OAuth bejelentkezés): név, e-mail, profilkép. A Google adatvédelmi irányelvei alapján.",
+            "— Vercel (hosting): szerverek az USA-ban, IP-címeket és technikai kérési adatokat dolgoz fel. Standard Contractual Clauses (SCC) az EU-n kívüli adattovábbításhoz.",
+            "— Neon (adatbázis): szerverek az EU-ban, az összes alkalmazásadatot tárolja. Az adatbázis titkosított.",
+            "— Brevo (e-mailek): meghívók küldése és jelszó-visszaállítás. Csak a címzett e-mail címét dolgozza fel."
+          ]
+        },
+        {
+          "id": "cookies",
+          "title": "6. Sütik és local storage",
+          "paragraphs": [
+            "Az alkalmazás nem használ követő sütiket. Nem használunk Google Analyticset vagy más szolgáltatásokat a felhasználói viselkedés nyomon követésére.",
+            "Csak elengedhetetlen sütiket használunk:",
+            "— next-auth.session-token: a felhasználó bejelentkezését tartja fenn (elengedhetetlen, e süti nélkül az alkalmazás nem használható).",
+            "— NEXT_LOCALE: megjegyzi a kiválasztott nyelvet (elengedhetetlen, e süti nélkül a nyelv a böngészőből kerül felismerésre).",
+            "Local storage (felhasználói beállítások):",
+            "— sidebar állapota (nyitva/zárva),",
+            "— legutóbb kiválasztott projekt és lap,",
+            "— vendég azonosító (nyilvános projekt megtekintésekor).",
+            "Ezen adatok mindegyike kizárólag a felhasználó böngészőjében tárolódik, és nem kerül a szerverre küldésre (a munkamenet sütijét kivéve)."
+          ]
+        },
+        {
+          "id": "rights",
+          "title": "7. A felhasználó jogai (GDPR)",
+          "paragraphs": [
+            "A GDPR-nak megfelelően a felhasználó a következő jogokkal rendelkezik:",
+            "— Hozzáférési jog: a felhasználó bármikor kérheti személyes adatainak másolatát. Az alkalmazás PDF és CSV adatexportot kínál.",
+            "— Helyesbítéshez való jog: a felhasználó javíthatja a pontatlan adatokat közvetlenül az alkalmazásban (profil, projektek).",
+            "— Törléshez való jog („eltávolíthatóság joga”): a felhasználó törölheti a fiókját a profilbeállításokban. A személyes adatok azonnal törlődnek, a projektadatok 2 év múlva anonimizálódnak.",
+            "— Adathordozhatósági jog: a felhasználó exportálhatja adatait géppel olvasható formátumban (CSV).",
+            "— Tiltakozáshoz való jog: a felhasználó tiltakozhat a jogos érdek alapján történő adatkezelés ellen (telemetria, audit napló).",
+            "Ezen jogok érvényesítéséhez lépjen kapcsolatba: hanzliklukas2@gmail.com"
+          ]
+        },
+        {
+          "id": "transfers",
+          "title": "8. Nemzetközi adattovábbítások",
+          "paragraphs": [
+            "Az Ön adatai az Európai Gazdasági Térségen (EGT) kívül is feldolgozásra kerülhetnek az alábbi esetekben:",
+            "— Vercel (USA): az Európai Bizottság által jóváhagyott Standard Contractual Clauses (SCC) biztosítja.",
+            "— Google (USA): OAuth bejelentkezés, az SCC és a Google adatvédelmi irányelveinek megfelelő GDPR-megfelelőség biztosítja.",
+            "A Neon (adatbázis) szerverei az EU-ban üzemelnek — nincs adattovábbítás az EGT-n kívülre."
+          ]
+        },
+        {
+          "id": "security",
+          "title": "9. Biztonság",
+          "paragraphs": [
+            "A böngésző és a szerver közötti minden kommunikáció HTTPS (TLS 1.3) segítségével titkosított.",
+            "A jelszavak bcrypt használatával kriptográfiai hashként kerülnek tárolásra — még mi sem férünk hozzá a jelszavához olvasható formában.",
+            "Az alkalmazás védett a CSRF támadások ellen (SameSite cookies + Fetch Metadata headers), a bejelentkezés és regisztráció rate limitingje, valamint a Content Security Policy (CSP).",
+            "Az adatbázis titkosított nyugalmi állapotban (at-rest encryption)."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "10. Kapcsolat",
+          "paragraphs": [
+            "Bármilyen adatvédelemmel vagy a GDPR alapján járó jogok érvényesítésével kapcsolatos kérdés esetén lépjen kapcsolatba:",
+            "E-mail: hanzliklukas2@gmail.com"
+          ]
+        }
+      ]
+    }
   }
 }

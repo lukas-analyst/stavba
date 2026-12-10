@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { signIn } from "next-auth/react";
 import { useRouter, useSearchParams } from "next/navigation";
 import Link from "next/link";
@@ -8,7 +8,8 @@ import { useTranslations } from "next-intl";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Loader2, Mail, Lock, AlertCircle } from "lucide-react";
+import { Loader2, Mail, Lock, AlertCircle, Cookie } from "lucide-react";
+import { toast } from "sonner";
 import { BRAND } from "@/i18n/brand";
 
 // =====================================================================
@@ -96,6 +97,18 @@ export default function LoginPage() {
   });
 
   const [googleLoading, setGoogleLoading] = useState(false);
+
+  // Cookie info toast — shown once on page load for 10 seconds.
+  // Informs the user that the app doesn't use tracking cookies.
+  useEffect(() => {
+    const timer = setTimeout(() => {
+      toast.info(t("cookieInfo"), {
+        duration: 10000,
+        icon: <Cookie className="h-4 w-4" />,
+      });
+    }, 1500); // small delay so it doesn't appear before the page is ready
+    return () => clearTimeout(timer);
+  }, [t]);
 
   const handleGoogleSignIn = () => {
     setGoogleLoading(true);
@@ -301,7 +314,23 @@ export default function LoginPage() {
           </p>
         </div>
 
-        <p className="mt-6 text-center type-label text-muted-foreground">
+        {/* Legal links — text buttons without borders */}
+        <div className="mt-6 flex items-center justify-center gap-4">
+          <Link
+            href="/terms"
+            className="type-label text-muted-foreground transition-colors hover:text-foreground hover:underline"
+          >
+            {t("legalTerms")}
+          </Link>
+          <Link
+            href="/privacy"
+            className="type-label text-muted-foreground transition-colors hover:text-foreground hover:underline"
+          >
+            {t("legalPrivacy")}
+          </Link>
+        </div>
+
+        <p className="mt-4 text-center type-label text-muted-foreground">
           {tc("copyright", { year: new Date().getFullYear() })}
         </p>
       </div>

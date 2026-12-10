@@ -174,7 +174,7 @@
       "emailPlaceholder": "ban@email.com",
       "or": "hoặc",
       "password": "Mật khẩu",
-      "copyright": "© {year} Stavba — Build Budget",
+      "copyright": "@ {year}",
       "backToLogin": "Quay lại đăng nhập",
       "signInLink": "Đăng nhập",
       "backToHome": "Về trang chủ"
@@ -217,7 +217,10 @@
       "accountDeleted": {
         "title": "Tài khoản đã bị xóa",
         "body": "Tài khoản của bạn đã bị xóa và sẽ bị gỡ vĩnh viễn sau 7 ngày. Để khôi phục, vui lòng đăng nhập lại bằng cùng email đó."
-      }
+      },
+      "legalTerms": "Điều khoản dịch vụ",
+      "legalPrivacy": "Chính sách bảo mật",
+      "cookieInfo": "Ứng dụng này không sử dụng cookie theo dõi."
     },
     "register": {
       "title": "Đăng ký",
@@ -3304,5 +3307,206 @@
     "paymentCount": "Thanh toán",
     "timeEntryCount": "Bản ghi",
     "totalContacts": "Tổng liên hệ"
+  },
+  "legal": {
+    "common": {
+      "backToApp": "Về ứng dụng",
+      "signIn": "Đăng nhập",
+      "czechBinding": "Phiên bản tiếng Séc của tài liệu này có hiệu lực pháp lý. Các phiên bản ngôn ngữ khác chỉ là bản dịch thông tin."
+    },
+    "terms": {
+      "title": "Điều khoản dịch vụ",
+      "lastUpdated": "Có hiệu lực từ ngày 1 tháng 1 năm 2023",
+      "intro": "Các điều khoản này điều chỉnh mối quan hệ giữa người dùng và nhà điều hành dịch vụ Stavba. Bằng việc đăng ký hoặc sử dụng dịch vụ, người dùng đồng ý với các điều khoản này.",
+      "sections": [
+        {
+          "id": "definition",
+          "title": "1. Định nghĩa dịch vụ",
+          "paragraphs": [
+            "Stavba (sau đây gọi là “dịch vụ”) là ứng dụng web để quản lý ngân sách xây dựng và cải tạo. Dịch vụ cho phép người dùng tạo và quản lý dự án, ghi lại thanh toán, mục thời gian, liên hệ, ghi chú và các dữ liệu khác liên quan đến xây dựng.",
+            "Dịch vụ được cung cấp chỉ dưới dạng công cụ ghi nhận và theo dõi dữ liệu. Dịch vụ không cấu thành tư vấn tài chính, pháp lý hoặc xây dựng."
+          ]
+        },
+        {
+          "id": "registration",
+          "title": "2. Đăng ký và tài khoản người dùng",
+          "paragraphs": [
+            "Cần đăng ký để sử dụng dịch vụ. Người dùng có thể tạo tài khoản bằng địa chỉ email và mật khẩu, hoặc đăng nhập bằng Google (OAuth).",
+            "Người dùng phải cung cấp thông tin chính xác và cập nhật khi đăng ký. Người dùng chịu trách nhiệm về bảo mật mật khẩu của mình.",
+            "Tuổi tối thiểu để đăng ký là 16 tuổi. Bằng việc đăng ký, người dùng xác nhận rằng họ đã đủ tuổi này.",
+            "Một người dùng có thể tạo bất kỳ số lượng dự án nào. Dự án có thể được chia sẻ với người dùng khác thông qua lời mời."
+          ]
+        },
+        {
+          "id": "obligations",
+          "title": "3. Nghĩa vụ của người dùng",
+          "paragraphs": [
+            "Người dùng đồng ý sử dụng dịch vụ theo các quy định pháp luật hiện hành và các điều khoản này. Người dùng không được:",
+            "— lạm dụng dịch vụ cho các mục đích bất hợp pháp hoặc phi đạo đức,",
+            "— can thiệp vào chức năng của dịch vụ, cố gắng truy cập trái phép vào dữ liệu của người dùng khác,",
+            "— phân phối mã độc, virus hoặc phần mềm độc hại khác,",
+            "— sử dụng dịch vụ để lưu trữ dữ liệu vi phạm quyền của bên thứ ba.",
+            "Người dùng chịu hoàn toàn trách nhiệm về nội dung và tính chính xác của dữ liệu mà họ nhập vào dịch vụ."
+          ]
+        },
+        {
+          "id": "ip",
+          "title": "4. Sở hữu trí tuệ",
+          "paragraphs": [
+            "Tất cả dữ liệu mà người dùng nhập vào dịch vụ (dự án, ngân sách, thanh toán, liên hệ, ghi chú, v.v.) vẫn thuộc quyền sở hữu của người dùng.",
+            "Mã phần mềm, thiết kế và chức năng của dịch vụ là tài sản sở hữu trí tuệ của nhà điều hành dịch vụ. Người dùng được cấp giấy phép không độc quyền để sử dụng dịch vụ trong thời gian tài khoản của họ tồn tại.",
+            "Người dùng không được sao chép, sửa đổi hoặc phân phối mã của dịch vụ mà không có sự đồng ý trước của nhà điều hành."
+          ]
+        },
+        {
+          "id": "liability",
+          "title": "5. Giới hạn trách nhiệm",
+          "paragraphs": [
+            "Dịch vụ được cung cấp “như hiện trạng” mà không có bất kỳ bảo đảm nào, dù rõ ràng hay ngụ ý. Bất kỳ sự cố dịch vụ, mất dữ liệu hoặc thiệt hại nào khác đều không được nhà điều hành bồi thường.",
+            "Người dùng có trách nhiệm sao lưu dữ liệu của mình thường xuyên. Dịch vụ không đảm bảo khôi phục dữ liệu trong trường hợp sự cố kỹ thuật.",
+            "Bất kỳ khuyến nghị nào từ ứng dụng liên quan đến ngân sách, thanh toán hoặc xây dựng đều không cấu thành tư vấn chuyên môn, và người dùng nên luôn dựa trên đánh giá của riêng mình hoặc tham khảo ý kiến chuyên gia."
+          ]
+        },
+        {
+          "id": "termination",
+          "title": "6. Chấm dứt tài khoản",
+          "paragraphs": [
+            "Người dùng có thể xóa tài khoản của mình bất kỳ lúc nào thông qua cài đặt hồ sơ trong ứng dụng. Sau khi tài khoản bị xóa, dữ liệu cá nhân của người dùng sẽ bị xóa.",
+            "Dữ liệu dự án được lưu giữ cho mục đích thống kê. Sau 2 năm kể từ khi xóa tài khoản, dữ liệu này được ẩn danh — liên kết với người dùng ban đầu sẽ bị xóa vĩnh viễn.",
+            "Nhà điều hành có quyền khóa tài khoản trong trường hợp vi phạm các điều khoản này hoặc lạm dụng dịch vụ."
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "7. Thay đổi điều khoản",
+          "paragraphs": [
+            "Mọi thay đổi đối với các điều khoản này sẽ được thông báo cho người dùng qua email hoặc trong lần đăng nhập tiếp theo vào ứng dụng.",
+            "Bằng việc tiếp tục sử dụng dịch vụ sau khi các thay đổi có hiệu lực, người dùng đồng ý với các điều khoản đã cập nhật.",
+            "Phiên bản hiện hành của các điều khoản luôn có sẵn tại /terms."
+          ]
+        },
+        {
+          "id": "law",
+          "title": "8. Luật áp dụng",
+          "paragraphs": [
+            "Các điều khoản này được điều chỉnh bởi pháp luật Cộng hòa Séc. Mọi tranh chấp sẽ được giải quyết bởi các tòa án có thẩm quyền của Cộng hòa Séc.",
+            "Phiên bản tiếng Séc của các điều khoản này có hiệu lực pháp lý. Các phiên bản bằng ngôn ngữ khác chỉ là bản dịch mang tính thông tin."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Chính sách bảo mật",
+      "lastUpdated": "Có hiệu lực từ ngày 1 tháng 1 năm 2023",
+      "intro": "Tài liệu này mô tả những dữ liệu cá nhân mà chúng tôi xử lý, cho mục đích gì, chúng tôi lưu giữ trong bao lâu và bạn có những quyền gì liên quan đến việc xử lý dữ liệu. Chúng tôi chỉ xử lý những dữ liệu cần thiết để dịch vụ hoạt động — chúng tôi không sử dụng bất kỳ dịch vụ của bên thứ ba nào để theo dõi người dùng.",
+      "sections": [
+        {
+          "id": "controller",
+          "title": "1. Người kiểm soát dữ liệu",
+          "paragraphs": [
+            "Người kiểm soát dữ liệu cá nhân theo quy định GDPR (Điều 4 khoản 7) là nhà điều hành dịch vụ Stavba.",
+            "Email liên hệ cho các vấn đề bảo mật: hanzliklukas2@gmail.com"
+          ]
+        },
+        {
+          "id": "data-collected",
+          "title": "2. Dữ liệu chúng tôi xử lý",
+          "paragraphs": [
+            "Dữ liệu tài khoản: tên, địa chỉ email, mật khẩu (được lưu trữ dưới dạng hash mã hóa bằng bcrypt — mật khẩu không thể được khôi phục, kể cả từ máy chủ).",
+            "Google OAuth: khi đăng nhập bằng Google, chúng tôi nhận được tên, email và ảnh hồ sơ từ tài khoản Google.",
+            "Dữ liệu dự án: ngân sách, thanh toán, mục thời gian, liên hệ, ghi chú, tệp đính kèm — tất cả dữ liệu mà người dùng nhập vào ứng dụng.",
+            "Viễn trắc: lượt xem trang, thời gian trên trang, hành động (thêm thanh toán, chỉnh sửa ngân sách, v.v.). Viễn trắc hoàn toàn nội bộ — chúng tôi không chia sẻ dữ liệu với bất kỳ bên thứ ba nào (chúng tôi không sử dụng Google Analytics hoặc các dịch vụ tương tự).",
+            "Nhật ký kiểm toán: bản ghi về người dùng nào đã thực hiện hành động nào và khi nào, cho mục đích bảo mật.",
+            "Dữ liệu khách: khi xem dự án công khai ở chế độ khách, chúng tôi ghi lại ID khách ngẫu nhiên (UUID), các trang đã xem và thời gian dành cho dự án. Dữ liệu này không chứa dữ liệu cá nhân — ID khách ngẫu nhiên không thể liên kết với một người cụ thể cho đến khi khách đăng ký."
+          ]
+        },
+        {
+          "id": "legal-basis",
+          "title": "3. Cơ sở pháp lý xử lý",
+          "paragraphs": [
+            "Thực hiện hợp đồng (Điều 6 khoản 1 chữ b GDPR): việc xử lý dữ liệu tài khoản và dữ liệu dự án là cần thiết để cung cấp dịch vụ mà người dùng đã yêu cầu khi đăng ký.",
+            "Lợi ích hợp pháp (Điều 6 khoản 1 chữ f GDPR): viễn trắc và nhật ký kiểm toán phục vụ việc cải thiện dịch vụ, đảm bảo an ninh và phát hiện lạm dụng."
+          ]
+        },
+        {
+          "id": "retention",
+          "title": "4. Thời gian lưu giữ dữ liệu",
+          "paragraphs": [
+            "Dữ liệu tài khoản và dữ liệu cá nhân: trong thời gian tài khoản tồn tại. Sau khi xóa tài khoản, dữ liệu cá nhân (tên, email, mật khẩu) sẽ bị xóa ngay lập tức.",
+            "Dữ liệu dự án: sau khi xóa tài khoản, được lưu giữ cho mục đích thống kê. Sau 2 năm kể từ khi xóa tài khoản, dữ liệu này được ẩn danh — liên kết với người dùng ban đầu sẽ bị xóa vĩnh viễn.",
+            "Nhật ký kiểm toán: được lưu giữ trong 1 năm cho mục đích bảo mật, sau đó tự động xóa.",
+            "Viễn trắc: được lưu giữ trong 12 tháng, sau đó tự động xóa."
+          ]
+        },
+        {
+          "id": "sharing",
+          "title": "5. Chia sẻ dữ liệu với bên thứ ba",
+          "paragraphs": [
+            "Chúng tôi không bán hoặc chuyển giao dữ liệu của bạn cho bất kỳ bên thứ ba nào cho mục đích tiếp thị. Chúng tôi không gửi dữ liệu từ ứng dụng đi đâu — toàn bộ việc xử lý diễn ra trong hạ tầng của chúng tôi.",
+            "Các dịch vụ sau xử lý dữ liệu kỹ thuật cần thiết để ứng dụng hoạt động:",
+            "— Google (đăng nhập OAuth): tên, email, ảnh hồ sơ. Điều chỉnh theo Chính sách quyền riêng tư của Google.",
+            "— Vercel (hosting): máy chủ ở Mỹ, xử lý địa chỉ IP và dữ liệu kỹ thuật của yêu cầu. Standard Contractual Clauses (SCC) cho việc chuyển dữ liệu ngoài EU.",
+            "— Neon (cơ sở dữ liệu): máy chủ ở EU, lưu trữ toàn bộ dữ liệu ứng dụng. Cơ sở dữ liệu được mã hóa.",
+            "— Brevo (email): gửi lời mời và đặt lại mật khẩu. Chỉ xử lý địa chỉ email của người nhận."
+          ]
+        },
+        {
+          "id": "cookies",
+          "title": "6. Cookies và local storage",
+          "paragraphs": [
+            "Ứng dụng không sử dụng cookies theo dõi. Chúng tôi không sử dụng Google Analytics hoặc các dịch vụ khác để theo dõi hành vi người dùng.",
+            "Chúng tôi chỉ sử dụng cookies thiết yếu:",
+            "— next-auth.session-token: duy trì đăng nhập của người dùng (thiết yếu, không có cookie này ứng dụng không thể sử dụng được).",
+            "— NEXT_LOCALE: ghi nhớ ngôn ngữ đã chọn (thiết yếu, không có cookie này ngôn ngữ được phát hiện từ trình duyệt).",
+            "Local storage (tùy chọn người dùng):",
+            "— trạng thái sidebar (mở/đóng),",
+            "— dự án và tab đã chọn gần nhất,",
+            "— ID khách (khi xem dự án công khai).",
+            "Tất cả dữ liệu này được lưu trữ độc quyền trong trình duyệt của người dùng và không được gửi đến máy chủ (ngoại trừ cookie phiên)."
+          ]
+        },
+        {
+          "id": "rights",
+          "title": "7. Quyền của người dùng (GDPR)",
+          "paragraphs": [
+            "Theo GDPR, người dùng có các quyền sau:",
+            "— Quyền truy cập: người dùng có thể yêu cầu bản sao dữ liệu cá nhân của mình bất cứ lúc nào. Ứng dụng cung cấp xuất dữ liệu trong PDF và CSV.",
+            "— Quyền chỉnh sửa: người dùng có thể sửa dữ liệu không chính xác trực tiếp trong ứng dụng (hồ sơ, dự án).",
+            "— Quyền xóa (“quyền được quên lãng”): người dùng có thể xóa tài khoản của mình trong cài đặt hồ sơ. Dữ liệu cá nhân sẽ bị xóa ngay lập tức, dữ liệu dự án được ẩn danh sau 2 năm.",
+            "— Quyền chuyển dữ liệu: người dùng có thể xuất dữ liệu của mình ở định dạng có thể đọc máy (CSV).",
+            "— Quyền phản đối: người dùng có thể phản đối việc xử lý dữ liệu dựa trên lợi ích hợp pháp (viễn trắc, nhật ký kiểm toán).",
+            "Để thực hiện các quyền này, liên hệ: hanzliklukas2@gmail.com"
+          ]
+        },
+        {
+          "id": "transfers",
+          "title": "8. Chuyển dữ liệu quốc tế",
+          "paragraphs": [
+            "Dữ liệu của bạn có thể được xử lý ngoài Khu vực Kinh tế Châu Âu (EEA) trong các trường hợp sau:",
+            "— Vercel (Mỹ): được bảo đảm bởi Standard Contractual Clauses (SCC) được Ủy ban Châu Âu phê duyệt.",
+            "— Google (Mỹ): đăng nhập OAuth, được bảo đảm bởi SCC và tuân thủ GDPR theo Chính sách quyền riêng tư của Google.",
+            "Neon (cơ sở dữ liệu) vận hành máy chủ ở EU — không có chuyển dữ liệu ngoài EEA."
+          ]
+        },
+        {
+          "id": "security",
+          "title": "9. Bảo mật",
+          "paragraphs": [
+            "Toàn bộ giao tiếp giữa trình duyệt và máy chủ được mã hóa bằng HTTPS (TLS 1.3).",
+            "Mật khẩu được lưu trữ dưới dạng hash mã hóa bằng bcrypt — ngay cả chúng tôi cũng không có quyền truy cập vào mật khẩu của bạn ở dạng có thể đọc được.",
+            "Ứng dụng được bảo vệ chống lại các cuộc tấn công CSRF (SameSite cookies + Fetch Metadata headers), rate limiting cho đăng nhập và đăng ký, và Content Security Policy (CSP).",
+            "Cơ sở dữ liệu được mã hóa khi nghỉ (at-rest encryption)."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "10. Liên hệ",
+          "paragraphs": [
+            "Đối với bất kỳ câu hỏi nào liên quan đến quyền riêng tư hoặc thực hiện quyền theo GDPR, vui lòng liên hệ:",
+            "Email: hanzliklukas2@gmail.com"
+          ]
+        }
+      ]
+    }
   }
 }

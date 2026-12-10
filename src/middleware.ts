@@ -86,6 +86,8 @@ function isLocaleExemptPath(pathname: string): boolean {
   return (
     pathname.startsWith("/p/") ||
     pathname.startsWith("/invite/") ||
+    pathname === "/terms" ||
+    pathname === "/privacy" ||
     isPublicProjectApi(pathname)
   );
 }
@@ -231,7 +233,8 @@ export async function middleware(req: NextRequest) {
   // `NEXT_LOCALE` cookie + `Accept-Language` header).
   // We let these through to the auth check below; the auth middleware
   // already allows unauthenticated access to /p/* and /invite/*.
-  if (pathname.startsWith("/p/") || pathname.startsWith("/invite/")) {
+  // Also /terms and /privacy — public legal pages (locale-exempt).
+  if (pathname.startsWith("/p/") || pathname.startsWith("/invite/") || pathname === "/terms" || pathname === "/privacy") {
     return NextResponse.next();
   }
 

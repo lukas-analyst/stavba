@@ -174,7 +174,7 @@
       "emailPlaceholder": "vase@email.cz",
       "or": "nebo",
       "password": "Heslo",
-      "copyright": "© {year} Stavba — Rozpočet Stavby",
+      "copyright": "@ {year}",
       "backToLogin": "Zpět na přihlášení",
       "signInLink": "Přihlásit se",
       "backToHome": "Zpět na hlavní stránku"
@@ -217,7 +217,10 @@
       "accountDeleted": {
         "title": "Účet byl smazán",
         "body": "Váš účet byl smazán a bude trvale odstraněn za 7 dní. Pokud se chcete obnovit, přihlaste se znovu se stejným e-mailem."
-      }
+      },
+      "legalTerms": "Podmínky používání",
+      "legalPrivacy": "Ochrana osobních údajů",
+      "cookieInfo": "Tato aplikace nepoužívá sledovací cookies."
     },
     "register": {
       "title": "Registrace",
@@ -3305,5 +3308,206 @@
     "paymentCount": "Plateb",
     "timeEntryCount": "Záznamů",
     "totalContacts": "Celkem kontaktů"
+  },
+  "legal": {
+    "common": {
+      "backToApp": "Zpět do aplikace",
+      "signIn": "Přihlásit se",
+      "czechBinding": ""
+    },
+    "terms": {
+      "title": "Podmínky používání",
+      "lastUpdated": "Účinnost od 1. ledna 2023",
+      "intro": "Tyto podmínky upravují vztah mezi uživatelem a provozovatelem služby Stavba. Registrací nebo používáním služby uživatel vyjadřuje souhlas s těmito podmínkami.",
+      "sections": [
+        {
+          "id": "definition",
+          "title": "1. Definice služby",
+          "paragraphs": [
+            "Stavba (dále jen „služba“) je webová aplikace pro správu rozpočtu staveb a rekonstrukcí. Služba umožňuje uživatelům vytvářet a spravovat projekty, zaznamenávat platby, časové záznamy, kontakty, poznámky a další data související se stavbou.",
+            "Služba je poskytována výhradně jako nástroj pro evidenci a přehled dat. Nepředstavuje finanční, právní ani stavební poradenství."
+          ]
+        },
+        {
+          "id": "registration",
+          "title": "2. Registrace a uživatelský účet",
+          "paragraphs": [
+            "Pro používání služby je vyžadována registrace. Uživatel může vytvořit účet pomocí e-mailové adresy a hesla nebo prostřednictvím přihlášení přes Google (OAuth).",
+            "Uživatel musí při registraci uvádět pravdivé a aktuální údaje. Za bezpečnost svého hesla nese odpovědnost uživatel.",
+            "Minimální věk pro registraci je 16 let. Registrací uživatel potvrzuje, že dosáhl tohoto věku.",
+            "Jeden uživatel může vytvořit libovolný počet projektů. Projekty mohou být sdíleny s dalšími uživateli prostřednictvím pozvánek."
+          ]
+        },
+        {
+          "id": "obligations",
+          "title": "3. Povinnosti uživatele",
+          "paragraphs": [
+            "Uživatel se zavazuje službu používat v souladu s platnými právními předpisy a těmito podmínkami. Uživatel nesmí:",
+            "— zneužívat službu k nelegálním nebo neetickým účelům,",
+            "— zasahovat do funkčnosti služby, pokoušet se o neoprávněnný přístup k datům jiných uživatelů,",
+            "— šířit škodlivý kód, viry nebo jiný malware,",
+            "— používat službu k ukládání dat, která porušují práva třetích osob.",
+            "Uživatel je výhradně odpovědný za obsah a správnost dat, které do služby zadává."
+          ]
+        },
+        {
+          "id": "ip",
+          "title": "4. Duševní vlastnictví",
+          "paragraphs": [
+            "Všechna data, která uživatel do služby zadává (projekty, rozpočty, platby, kontakty, poznámky atd.), zůstávají ve vlastnictví uživatele.",
+            "Softwarový kód, design a funkčnost služby jsou duševním vlastnictvím provozovatele služby. Uživatel získává nevýhradní licenci k používání služby po dobu trvání svého účtu.",
+            "Uživatel nesmí kopírovat, upravovat ani distribuovat kód služby bez předchozího souhlasu provozovatele."
+          ]
+        },
+        {
+          "id": "liability",
+          "title": "5. Omezení odpovědnosti",
+          "paragraphs": [
+            "Služba je poskytována „tak jak je“ bez jakýchkoliv záruk, ať výslovných nebo předpokládaných. Případné výpadky služby, ztráta dat nebo jiné škody nejsou provozovatelem nahrazovány.",
+            "Uživatel je odpovědný za pravidelné zálohování svých dat. Služba nenabízí záruku obnovy dat v případě technické závady.",
+            "Případné doporučení aplikace týkající se rozpočtu, plateb nebo staveb nepředstavuje odborné poradenství a uživatel by se měl vždy řídit vlastním úsudkem nebo konzultovat odborníka."
+          ]
+        },
+        {
+          "id": "termination",
+          "title": "6. Ukončení účtu",
+          "paragraphs": [
+            "Uživatel může svůj účet kdykoliv smazat prostřednictvím nastavení profilu v aplikaci. Po smazání účtu jsou osobní údaje uživatele odstraněny.",
+            "Projektová data zůstávají zachována pro statistické účely. Po uplynutí 2 let od smazání účtu jsou tato data anonymizována — spojení s původním uživatelem je trvale odstraněno.",
+            "Provozovatel si vyhrazuje právo zablokovat účet v případě porušení těhto podmínek nebo zneužití služby."
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "7. Změny podmínek",
+          "paragraphs": [
+            "Případné změny těchto podmínek budou uživatelům oznámeny e-mailem nebo při nejbližším přihlášení do aplikace.",
+            "Pokračováním v používání služby po účinnosti změn uživatel vyjadřuje souhlas s aktualizovanými podmínkami.",
+            "Aktuální znění podmínek je vždy k dispozici na adrese /terms."
+          ]
+        },
+        {
+          "id": "law",
+          "title": "8. Příslušné právo",
+          "paragraphs": [
+            "Tyto podmínky se řídí právem České republiky. Případné spory budou řešeny příslušnými soudy České republiky.",
+            "Česká verze těchto podmínek je právně závazná. Verze v jiných jazycích jsou pouze informativní překlady."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Zásady ochrany osobních údajů",
+      "lastUpdated": "Účinnost od 1. ledna 2023",
+      "intro": "Tento dokument popisuje, jaké osobní údaje zpracováváme, za jakým účelem, jak dlouho je uchováváme a jaká máte práva v souvislosti s jejich zpracováním. Zpracováváme výhradně data nezbytná pro fungování služby — nepoužíváme žádné služby třetích stran pro sledování uživatelů.",
+      "sections": [
+        {
+          "id": "controller",
+          "title": "1. Správce údajů",
+          "paragraphs": [
+            "Správcem osobních údajů v souladu s nařízením GDPR (čl. 4 odst. 7) je provozovatel služby Stavba.",
+            "Kontaktní e-mail pro záležitosti ochrany osobních údajů: hanzliklukas2@gmail.com"
+          ]
+        },
+        {
+          "id": "data-collected",
+          "title": "2. Jaké údaje zpracováváme",
+          "paragraphs": [
+            "Údaje o účtu: jméno, e-mailová adresa, heslo (ukládáno jako kryptografický hash pomocí bcrypt — heslo nelze obnovit ani ze serveru).",
+            "Google OAuth: při přihlášení přes Google získáváme jméno, e-mail a profilový obrázek z Google účtu.",
+            "Projektová data: rozpočty, platby, časové záznamy, kontakty, poznámky, přílohy — veškerá data, která uživatel zadává do aplikace.",
+            "Telemetrie: zobrazení stránek, doba strávená na stránce, akce (přidání platby, úprava rozpočtu atd.). Telemetrie je výhradně interní — nepředáváme data žádným třetím stranám (nepoužíváme Google Analytics ani podobné služby).",
+            "Audit log: záznamy o tom, který uživatel jakou akci provedl a kdy, pro bezpečnostní účely.",
+            "Êdaje o hostech: při prohlížení veřejného projektu v hostovském režimu zaznamenáváme náhodné ID hosta (UUID), zobrazené stránky a dobu strávenou na projektu. Tyto údaje neobsahují osobní data — náhodné ID hosta nelze spojit s konkrétní osobou, dokud se host nezaregistruje."
+          ]
+        },
+        {
+          "id": "legal-basis",
+          "title": "3. Právní základ zpracování",
+          "paragraphs": [
+            "Plnění smlouvy (čl. 6 odst. 1 písm. b GDPR): zpracování údajů o účtu a projektových dat je nezbytné pro poskytování služby, kterou uživatel požádal o registraci.",
+            "Oprávněný zájem (čl. 6 odst. 1 písm. f GDPR): telemetrie a audit log slouží k zlepšování služby, zabezpečení a odhalování zneužití."
+          ]
+        },
+        {
+          "id": "retention",
+          "title": "4. Doba uchovávání údajů",
+          "paragraphs": [
+            "Êdaje o účtu a osobní údaje: po dobu trvání účtu. Po smazání účtu jsou osobní údaje (jméno, e-mail, heslo) okamžitě odstraněny.",
+            "Projektová data: po smazání účtu zůstávají zachována pro statistické účely. Po uplynutí 2 let od smazání účtu jsou tato data anonymizována — spojení s původním uživatelem je trvale odstraněno.",
+            "Audit log: uchováván po dobu 1 roku pro bezpečnostní účely, poté automaticky smazán.",
+            "Telemetrie: uchovávána po dobu 12 měsíců, poté automaticky smazána."
+          ]
+        },
+        {
+          "id": "sharing",
+          "title": "5. Sdílení údajů s třetími stranami",
+          "paragraphs": [
+            "Vaše data neprodáváme ani nepředáváme žádným třetím stranám pro marketingové účely. Data z aplikace nikam neposíláme — veškeré zpracování probíhá v rámci naší infrastruktury.",
+            "Následující služby zpracovávají nezbytné technické údaje pro fungování aplikace:",
+            "— Google (přihlášení přes OAuth): jméno, e-mail, profilový obrázek. Řídí se Zásadami ochrany soukromí Google.",
+            "— Vercel (hosting): servery v USA, zpracovává IP adresy a technická data požadavků. Standardní smluvní doložky (SCC) pro přenos dat mimo EU.",
+            "— Neon (databáze): servery v EU, uchovává veškerá data aplikace. Databáze je šifrovaná.",
+            "— Brevo (e-maily): odesílání pozvánek a reset hesla. Zpracovává pouze e-mailovou adresu příjemce."
+          ]
+        },
+        {
+          "id": "cookies",
+          "title": "6. Cookies a local storage",
+          "paragraphs": [
+            "Aplikace nepoužívá sledovací cookies. Nepoužíváme Google Analytics ani jiné služby pro sledování chování uživatelů.",
+            "Používáme pouze nezbytné cookies:",
+            "— next-auth.session-token: udržuje přihlášení uživatele (essential, bez této cookie nelze aplikaci používat).",
+            "— NEXT_LOCALE: pamatuje si zvolený jazyk (essential, bez této cookie se jazyk detekuje z prohlížeče).",
+            "Local storage (předvolby uživatele):",
+            "— stav sidebar (otevřen/zavřen),",
+            "— poslední vybraný projekt a záložka,",
+            "— ID hosta (při prohlížení veřejného projektu).",
+            "Všechny tyto údaje jsou uloženy výhradně v prohlížeči uživatele a neodesílají se na server (kromě session cookie)."
+          ]
+        },
+        {
+          "id": "rights",
+          "title": "7. Práva uživatele (GDPR)",
+          "paragraphs": [
+            "V souladu s GDPR má uživatel následující práva:",
+            "— Právo na přístup: uživatel může kdykoliv požádat o kopii svých osobních údajů. Aplikace nabízí export dat v PDF a CSV.",
+            "— Právo na opravu: uživatel může opravit nesprávné údaje přímo v aplikaci (profil, projekty).",
+            "— Právo na smazání („právo být zapomenut“): uživatel může smazat svůj účet v nastavení profilu. Osobní údaje jsou odstraněny okamžitě, projektová data jsou anonymizována po 2 letech.",
+            "— Právo na přenosnost: uživatel může exportovat svá data ve strojově čitelném formátu (CSV).",
+            "— Právo na námitku: uživatel může vznést námitku proti zpracování údajů založenému na oprávněnném zájmu (telemetrie, audit log).",
+            "Pro uplatnění těchto práv kontaktujte: hanzliklukas2@gmail.com"
+          ]
+        },
+        {
+          "id": "transfers",
+          "title": "8. Mezinárodní přenosy údajů",
+          "paragraphs": [
+            "Vaše data mohou být zpracovávána mimo Evropský hospodářský prostor (EHP) v následujících případech:",
+            "— Vercel (USA): zajištěno Standardními smluvními doložkami (SCC) schválenými Evropskou komisí.",
+            "— Google (USA): přihlášení přes OAuth, zajištěno SCC a dodržováním GDPR dle Zásad ochrany soukromí Google.",
+            "Neon (databáze) provozuje servery v EU — žádný přenos dat mimo EHP."
+          ]
+        },
+        {
+          "id": "security",
+          "title": "9. Zabezpečení",
+          "paragraphs": [
+            "Veškerá komunikace mezi prohlížečem a serverem je šifrována pomocí HTTPS (TLS 1.3).",
+            "Hesla jsou ukládána jako kryptografický hash pomocí bcrypt — ani my nemáme přístup k vašemu heslu v čitelné podobě.",
+            "Aplikace je chráněna proti CSRF útokům (SameSite cookies + Fetch Metadata headers), rate limiting pro přihlášení a registraci, a Content Security Policy (CSP).",
+            "Databáze je šifrovaná v klidovém stavu (at-rest encryption)."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "10. Kontakt",
+          "paragraphs": [
+            "Pro jakékoliv dotazy týkající se ochrany osobních údajů nebo uplatnění práv dle GDPR kontaktujte:",
+            "E-mail: hanzliklukas2@gmail.com"
+          ]
+        }
+      ]
+    }
   }
 }

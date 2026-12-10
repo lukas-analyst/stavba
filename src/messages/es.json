@@ -174,7 +174,7 @@
       "emailPlaceholder": "tu@email.com",
       "or": "o",
       "password": "Contraseña",
-      "copyright": "© {year} Stavba — Build Budget",
+      "copyright": "@ {year}",
       "backToLogin": "Volver a iniciar sesión",
       "signInLink": "Iniciar sesión",
       "backToHome": "Volver al inicio"
@@ -217,7 +217,10 @@
       "accountDeleted": {
         "title": "Cuenta eliminada",
         "body": "Tu cuenta ha sido eliminada y se borrará definitivamente en 7 días. Para recuperarla, inicia sesión de nuevo con el mismo email."
-      }
+      },
+      "legalTerms": "Términos de servicio",
+      "legalPrivacy": "Política de privacidad",
+      "cookieInfo": "Esta aplicación no utiliza cookies de seguimiento."
     },
     "register": {
       "title": "Registro",
@@ -3304,5 +3307,206 @@
     "paymentCount": "Pagos",
     "timeEntryCount": "Registros",
     "totalContacts": "Total de contactos"
+  },
+  "legal": {
+    "common": {
+      "backToApp": "Volver a la aplicación",
+      "signIn": "Iniciar sesión",
+      "czechBinding": "La versión checa de este documento es legalmente vinculante. Las versiones en otros idiomas son traducciones informativas únicamente."
+    },
+    "terms": {
+      "title": "Términos de servicio",
+      "lastUpdated": "Vigencia a partir del 1 de enero de 2023",
+      "intro": "Estos términos regulan la relación entre el usuario y el operador del servicio Stavba. Al registrarse o utilizar el servicio, el usuario acepta estos términos.",
+      "sections": [
+        {
+          "id": "definition",
+          "title": "1. Definición del servicio",
+          "paragraphs": [
+            "Stavba (en adelante, el «servicio») es una aplicación web para la gestión de presupuestos de construcción y reforma. El servicio permite a los usuarios crear y gestionar proyectos, registrar pagos, registros de tiempo, contactos, notas y otros datos relacionados con la construcción.",
+            "El servicio se proporciona únicamente como una herramienta para el registro y seguimiento de datos. No constituye asesoramiento financiero, legal ni de construcción."
+          ]
+        },
+        {
+          "id": "registration",
+          "title": "2. Registro y cuenta de usuario",
+          "paragraphs": [
+            "Se requiere registro para usar el servicio. El usuario puede crear una cuenta mediante una dirección de correo electrónico y contraseña, o iniciando sesión con Google (OAuth).",
+            "El usuario debe proporcionar información precisa y actualizada durante el registro. El usuario es responsable de la seguridad de su contraseña.",
+            "La edad mínima para registrarse es de 16 años. Al registrarse, el usuario confirma que ha alcanzado esta edad.",
+            "Un usuario puede crear cualquier número de proyectos. Los proyectos pueden compartirse con otros usuarios mediante invitaciones."
+          ]
+        },
+        {
+          "id": "obligations",
+          "title": "3. Obligaciones del usuario",
+          "paragraphs": [
+            "El usuario se compromete a usar el servicio de acuerdo con las leyes vigentes y estos términos. El usuario no debe:",
+            "— usar el servicio con fines ilegales o no éticos,",
+            "— interferir en la funcionalidad del servicio, intentar obtener acceso no autorizado a los datos de otros usuarios,",
+            "— distribuir código malicioso, virus u otro malware,",
+            "— usar el servicio para almacenar datos que infrinjan los derechos de terceros.",
+            "El usuario es el único responsable del contenido y la exactitud de los datos que introduce en el servicio."
+          ]
+        },
+        {
+          "id": "ip",
+          "title": "4. Propiedad intelectual",
+          "paragraphs": [
+            "Todos los datos que el usuario introduce en el servicio (proyectos, presupuestos, pagos, contactos, notas, etc.) siguen siendo propiedad del usuario.",
+            "El código del software, el diseño y la funcionalidad del servicio son propiedad intelectual del operador del servicio. El usuario obtiene una licencia no exclusiva para usar el servicio durante la vigencia de su cuenta.",
+            "El usuario no puede copiar, modificar ni distribuir el código del servicio sin el consentimiento previo del operador."
+          ]
+        },
+        {
+          "id": "liability",
+          "title": "5. Limitación de responsabilidad",
+          "paragraphs": [
+            "El servicio se proporciona «tal cual» sin ninguna garantía, ya sea expresa o implícita. Las posibles interrupciones del servicio, pérdida de datos u otros daños no son compensados por el operador.",
+            "El usuario es responsable de hacer copias de seguridad periódicas de sus datos. El servicio no garantiza la recuperación de datos en caso de fallo técnico.",
+            "Cualquier recomendación de la aplicación sobre presupuesto, pagos o construcción no constituye asesoramiento profesional, y el usuario debe siempre basarse en su propio juicio o consultar a un profesional."
+          ]
+        },
+        {
+          "id": "termination",
+          "title": "6. Cancelación de la cuenta",
+          "paragraphs": [
+            "El usuario puede eliminar su cuenta en cualquier momento a través de la configuración del perfil en la aplicación. Tras la eliminación de la cuenta, los datos personales del usuario se eliminan.",
+            "Los datos del proyecto se conservan con fines estadísticos. Transcurridos 2 años desde la eliminación de la cuenta, estos datos se anonimizan — el vínculo con el usuario original se elimina de forma permanente.",
+            "El operador se reserva el derecho de bloquear la cuenta en caso de incumplimiento de estos términos o de uso indebido del servicio."
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "7. Cambios en los términos",
+          "paragraphs": [
+            "Cualquier cambio en estos términos se comunicará a los usuarios por correo electrónico o en su próximo inicio de sesión en la aplicación.",
+            "Al continuar usando el servicio después de la entrada en vigor de los cambios, el usuario acepta los términos actualizados.",
+            "La versión actual de los términos está siempre disponible en /terms."
+          ]
+        },
+        {
+          "id": "law",
+          "title": "8. Ley aplicable",
+          "paragraphs": [
+            "Estos términos se rigen por las leyes de la República Checa. Cualquier disputa será resuelta por los tribunales competentes de la República Checa.",
+            "La versión checa de estos términos es legalmente vinculante. Las versiones en otros idiomas son únicamente traducciones informativas."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Política de privacidad",
+      "lastUpdated": "Vigencia a partir del 1 de enero de 2023",
+      "intro": "Este documento describe qué datos personales procesamos, con qué finalidad, durante cuánto tiempo los conservamos y qué derechos tiene respecto a su tratamiento. Procesamos únicamente los datos necesarios para el funcionamiento del servicio — no utilizamos ningún servicio de terceros para el seguimiento de usuarios.",
+      "sections": [
+        {
+          "id": "controller",
+          "title": "1. Responsable del tratamiento",
+          "paragraphs": [
+            "El responsable del tratamiento de datos personales de conformidad con el reglamento GDPR (art. 4 apdo. 7) es el operador del servicio Stavba.",
+            "Correo electrónico de contacto para asuntos de privacidad: hanzliklukas2@gmail.com"
+          ]
+        },
+        {
+          "id": "data-collected",
+          "title": "2. Qué datos procesamos",
+          "paragraphs": [
+            "Datos de la cuenta: nombre, dirección de correo electrónico, contraseña (almacenada como hash criptográfico mediante bcrypt — la contraseña no puede recuperarse, ni siquiera desde el servidor).",
+            "Google OAuth: al iniciar sesión con Google, obtenemos el nombre, el correo electrónico y la foto de perfil de la cuenta de Google.",
+            "Datos del proyecto: presupuestos, pagos, registros de tiempo, contactos, notas, adjuntos — todos los datos que el usuario introduce en la aplicación.",
+            "Telemetría: páginas vistas, tiempo pasado en la página, acciones (añadir un pago, editar un presupuesto, etc.). La telemetría es estrictamente interna — no compartimos datos con terceros (no usamos Google Analytics ni servicios similares).",
+            "Registro de auditoría: registros de qué usuario realizó qué acción y cuándo, con fines de seguridad.",
+            "Datos de invitados: al ver un proyecto público en modo invitado, registramos un ID de invitado aleatorio (UUID), las páginas vistas y el tiempo pasado en el proyecto. Estos datos no contienen datos personales — el ID de invitado aleatorio no puede vincularse a una persona específica hasta que el invitado se registra."
+          ]
+        },
+        {
+          "id": "legal-basis",
+          "title": "3. Base legal del tratamiento",
+          "paragraphs": [
+            "Ejecución de un contrato (art. 6 apdo. 1 lit. b GDPR): el tratamiento de los datos de la cuenta y de los datos del proyecto es necesario para prestar el servicio que el usuario solicitó al registrarse.",
+            "Interés legítimo (art. 6 apdo. 1 lit. f GDPR): la telemetría y el registro de auditoría sirven para mejorar el servicio, garantizar la seguridad y detectar abusos."
+          ]
+        },
+        {
+          "id": "retention",
+          "title": "4. Período de conservación de datos",
+          "paragraphs": [
+            "Datos de la cuenta y datos personales: durante la vigencia de la cuenta. Tras la eliminación de la cuenta, los datos personales (nombre, correo electrónico, contraseña) se eliminan inmediatamente.",
+            "Datos del proyecto: tras la eliminación de la cuenta, se conservan con fines estadísticos. Transcurridos 2 años desde la eliminación de la cuenta, estos datos se anonimizan — el vínculo con el usuario original se elimina de forma permanente.",
+            "Registro de auditoría: se conserva durante 1 año con fines de seguridad, y luego se elimina automáticamente.",
+            "Telemetría: se conserva durante 12 meses, y luego se elimina automáticamente."
+          ]
+        },
+        {
+          "id": "sharing",
+          "title": "5. Compartir datos con terceros",
+          "paragraphs": [
+            "No vendemos ni transferimos sus datos a terceros con fines de marketing. No enviamos datos de la aplicación a ningún lugar — todo el procesamiento se realiza dentro de nuestra infraestructura.",
+            "Los siguientes servicios procesan los datos técnicos necesarios para el funcionamiento de la aplicación:",
+            "— Google (inicio de sesión OAuth): nombre, correo electrónico, foto de perfil. Se rige por la Política de Privacidad de Google.",
+            "— Vercel (hosting): servidores en EE. UU., procesa direcciones IP y datos técnicos de las solicitudes. Cláusulas Contractuales Tipo (SCC) para transferencias de datos fuera de la UE.",
+            "— Neon (base de datos): servidores en la UE, almacena todos los datos de la aplicación. La base de datos está cifrada.",
+            "— Brevo (correos electrónicos): envío de invitaciones y restablecimiento de contraseña. Procesa únicamente la dirección de correo electrónico del destinatario."
+          ]
+        },
+        {
+          "id": "cookies",
+          "title": "6. Cookies y local storage",
+          "paragraphs": [
+            "La aplicación no utiliza cookies de seguimiento. No usamos Google Analytics ni otros servicios para rastrear el comportamiento de los usuarios.",
+            "Solo utilizamos cookies esenciales:",
+            "— next-auth.session-token: mantiene la sesión del usuario (esencial, sin esta cookie la aplicación no puede usarse).",
+            "— NEXT_LOCALE: recuerda el idioma seleccionado (esencial, sin esta cookie el idioma se detecta desde el navegador).",
+            "Local storage (preferencias del usuario):",
+            "— estado de la barra lateral (abierta/cerrada),",
+            "— último proyecto y pestaña seleccionados,",
+            "— ID de invitado (al ver un proyecto público).",
+            "Todos estos datos se almacenan exclusivamente en el navegador del usuario y no se envían al servidor (excepto la cookie de sesión)."
+          ]
+        },
+        {
+          "id": "rights",
+          "title": "7. Derechos del usuario (GDPR)",
+          "paragraphs": [
+            "De conformidad con el GDPR, el usuario tiene los siguientes derechos:",
+            "— Derecho de acceso: el usuario puede solicitar en cualquier momento una copia de sus datos personales. La aplicación ofrece exportación de datos en PDF y CSV.",
+            "— Derecho de rectificación: el usuario puede corregir datos inexactos directamente en la aplicación (perfil, proyectos).",
+            "— Derecho de supresión («derecho al olvido»): el usuario puede eliminar su cuenta en la configuración del perfil. Los datos personales se eliminan inmediatamente, los datos del proyecto se anonimizan después de 2 años.",
+            "— Derecho a la portabilidad de los datos: el usuario puede exportar sus datos en un formato legible por máquina (CSV).",
+            "— Derecho de oposición: el usuario puede oponerse al tratamiento de datos basado en el interés legítimo (telemetría, registro de auditoría).",
+            "Para ejercer estos derechos, contacte con: hanzliklukas2@gmail.com"
+          ]
+        },
+        {
+          "id": "transfers",
+          "title": "8. Transferencias internacionales de datos",
+          "paragraphs": [
+            "Sus datos pueden ser procesados fuera del Espacio Económico Europeo (EEE) en los siguientes casos:",
+            "— Vercel (EE. UU.): cubierto por Cláusulas Contractuales Tipo (SCC) aprobadas por la Comisión Europea.",
+            "— Google (EE. UU.): inicio de sesión OAuth, cubierto por SCC y cumplimiento del GDPR conforme a la Política de Privacidad de Google.",
+            "Neon (base de datos) opera servidores en la UE — sin transferencia de datos fuera del EEE."
+          ]
+        },
+        {
+          "id": "security",
+          "title": "9. Seguridad",
+          "paragraphs": [
+            "Toda la comunicación entre el navegador y el servidor está cifrada mediante HTTPS (TLS 1.3).",
+            "Las contraseñas se almacenan como hash criptográfico mediante bcrypt — ni siquiera nosotros tenemos acceso a su contraseña en forma legible.",
+            "La aplicación está protegida contra ataques CSRF (SameSite cookies + Fetch Metadata headers), limitación de tasa para inicio de sesión y registro, y Content Security Policy (CSP).",
+            "La base de datos está cifrada en reposo (at-rest encryption)."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "10. Contacto",
+          "paragraphs": [
+            "Para cualquier consulta sobre privacidad o el ejercicio de derechos conforme al GDPR, contacte con:",
+            "Correo electrónico: hanzliklukas2@gmail.com"
+          ]
+        }
+      ]
+    }
   }
 }

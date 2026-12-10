@@ -174,7 +174,7 @@
       "emailPlaceholder": "you@email.com",
       "or": "or",
       "password": "Password",
-      "copyright": "© {year} Stavba — Build Budget",
+      "copyright": "@ {year}",
       "backToLogin": "Back to sign in",
       "signInLink": "Sign in",
       "backToHome": "Back to home"
@@ -217,7 +217,10 @@
       "accountDeleted": {
         "title": "Account deleted",
         "body": "Your account has been deleted and will be permanently removed in 7 days. To recover it, sign in again with the same email."
-      }
+      },
+      "legalTerms": "Terms of Service",
+      "legalPrivacy": "Privacy Policy",
+      "cookieInfo": "This application does not use tracking cookies."
     },
     "register": {
       "title": "Sign up",
@@ -3305,5 +3308,206 @@
     "paymentCount": "Payments",
     "timeEntryCount": "Entries",
     "totalContacts": "Total contacts"
+  },
+  "legal": {
+    "common": {
+      "backToApp": "Back to app",
+      "signIn": "Sign in",
+      "czechBinding": "The Czech version of this document is legally binding. Other language versions are informational translations only."
+    },
+    "terms": {
+      "title": "Terms of Service",
+      "lastUpdated": "Effective from January 1, 2023",
+      "intro": "These terms govern the relationship between the user and the operator of the Stavba service. By registering or using the service, the user agrees to these terms.",
+      "sections": [
+        {
+          "id": "definition",
+          "title": "1. Definition of the service",
+          "paragraphs": [
+            "Stavba (hereinafter the “service”) is a web application for managing construction and renovation budgets. The service allows users to create and manage projects, record payments, time entries, contacts, notes, and other data related to construction.",
+            "The service is provided solely as a tool for recording and tracking data. It does not constitute financial, legal, or construction advice."
+          ]
+        },
+        {
+          "id": "registration",
+          "title": "2. Registration and user account",
+          "paragraphs": [
+            "Registration is required to use the service. The user can create an account using an email address and password, or by signing in with Google (OAuth).",
+            "The user must provide accurate and up-to-date information during registration. The user is responsible for the security of their password.",
+            "The minimum age for registration is 16 years. By registering, the user confirms that they have reached this age.",
+            "A single user may create any number of projects. Projects may be shared with other users through invitations."
+          ]
+        },
+        {
+          "id": "obligations",
+          "title": "3. User obligations",
+          "paragraphs": [
+            "The user agrees to use the service in accordance with applicable laws and these terms. The user must not:",
+            "— misuse the service for illegal or unethical purposes,",
+            "— interfere with the functionality of the service, attempt to gain unauthorized access to other users’ data,",
+            "— distribute malicious code, viruses, or other malware,",
+            "— use the service to store data that infringes the rights of third parties.",
+            "The user is solely responsible for the content and accuracy of the data they enter into the service."
+          ]
+        },
+        {
+          "id": "ip",
+          "title": "4. Intellectual property",
+          "paragraphs": [
+            "All data that the user enters into the service (projects, budgets, payments, contacts, notes, etc.) remains the property of the user.",
+            "The software code, design, and functionality of the service are the intellectual property of the service operator. The user is granted a non-exclusive license to use the service for the duration of their account.",
+            "The user may not copy, modify, or distribute the service code without the prior consent of the operator."
+          ]
+        },
+        {
+          "id": "liability",
+          "title": "5. Limitation of liability",
+          "paragraphs": [
+            "The service is provided “as is” without any warranties, whether express or implied. Any service outages, data loss, or other damages are not compensated by the operator.",
+            "The user is responsible for regularly backing up their data. The service does not guarantee data recovery in the event of a technical failure.",
+            "Any recommendations from the application regarding budget, payments, or construction do not constitute professional advice, and the user should always rely on their own judgment or consult a professional."
+          ]
+        },
+        {
+          "id": "termination",
+          "title": "6. Account termination",
+          "paragraphs": [
+            "The user may delete their account at any time via the profile settings in the application. After the account is deleted, the user’s personal data is removed.",
+            "Project data is retained for statistical purposes. After 2 years from account deletion, this data is anonymized — the link to the original user is permanently removed.",
+            "The operator reserves the right to block the account in the event of a breach of these terms or misuse of the service."
+          ]
+        },
+        {
+          "id": "changes",
+          "title": "7. Changes to the terms",
+          "paragraphs": [
+            "Any changes to these terms will be communicated to users by email or upon their next login to the application.",
+            "By continuing to use the service after the changes take effect, the user agrees to the updated terms.",
+            "The current version of the terms is always available at /terms."
+          ]
+        },
+        {
+          "id": "law",
+          "title": "8. Applicable law",
+          "paragraphs": [
+            "These terms are governed by the laws of the Czech Republic. Any disputes will be resolved by the competent courts of the Czech Republic.",
+            "The Czech version of these terms is legally binding. Versions in other languages are informational translations only."
+          ]
+        }
+      ]
+    },
+    "privacy": {
+      "title": "Privacy Policy",
+      "lastUpdated": "Effective from January 1, 2023",
+      "intro": "This document describes what personal data we process, for what purpose, how long we retain it, and what rights you have regarding its processing. We process only data necessary for the service to function — we do not use any third-party services for user tracking.",
+      "sections": [
+        {
+          "id": "controller",
+          "title": "1. Data controller",
+          "paragraphs": [
+            "The controller of personal data in accordance with the GDPR (Art. 4(7)) is the operator of the Stavba service.",
+            "Contact email for privacy matters: hanzliklukas2@gmail.com"
+          ]
+        },
+        {
+          "id": "data-collected",
+          "title": "2. What data we process",
+          "paragraphs": [
+            "Account data: name, email address, password (stored as a cryptographic hash using bcrypt — the password cannot be recovered, even from the server).",
+            "Google OAuth: when signing in with Google, we obtain the name, email, and profile picture from the Google account.",
+            "Project data: budgets, payments, time entries, contacts, notes, attachments — all data that the user enters into the application.",
+            "Telemetry: page views, time spent on the page, actions (adding a payment, editing a budget, etc.). Telemetry is strictly internal — we do not share data with any third parties (we do not use Google Analytics or similar services).",
+            "Audit log: records of which user performed which action and when, for security purposes.",
+            "Guest data: when viewing a public project in guest mode, we record a random guest ID (UUID), viewed pages, and time spent on the project. This data does not contain personal data — the random guest ID cannot be linked to a specific person until the guest registers."
+          ]
+        },
+        {
+          "id": "legal-basis",
+          "title": "3. Legal basis for processing",
+          "paragraphs": [
+            "Performance of a contract (Art. 6(1)(b) GDPR): processing of account data and project data is necessary to provide the service that the user requested upon registration.",
+            "Legitimate interest (Art. 6(1)(f) GDPR): telemetry and audit log serve to improve the service, ensure security, and detect abuse."
+          ]
+        },
+        {
+          "id": "retention",
+          "title": "4. Data retention period",
+          "paragraphs": [
+            "Account data and personal data: for the duration of the account. After account deletion, personal data (name, email, password) is immediately removed.",
+            "Project data: after account deletion, it is retained for statistical purposes. After 2 years from account deletion, this data is anonymized — the link to the original user is permanently removed.",
+            "Audit log: retained for 1 year for security purposes, then automatically deleted.",
+            "Telemetry: retained for 12 months, then automatically deleted."
+          ]
+        },
+        {
+          "id": "sharing",
+          "title": "5. Sharing data with third parties",
+          "paragraphs": [
+            "We do not sell or transfer your data to any third parties for marketing purposes. We do not send data from the application anywhere — all processing takes place within our infrastructure.",
+            "The following services process the technical data necessary for the application to function:",
+            "— Google (OAuth sign-in): name, email, profile picture. Governed by Google’s Privacy Policy.",
+            "— Vercel (hosting): servers in the USA, processes IP addresses and technical request data. Standard Contractual Clauses (SCC) for data transfers outside the EU.",
+            "— Neon (database): servers in the EU, stores all application data. The database is encrypted.",
+            "— Brevo (emails): sending invitations and password resets. Processes only the recipient’s email address."
+          ]
+        },
+        {
+          "id": "cookies",
+          "title": "6. Cookies and local storage",
+          "paragraphs": [
+            "The application does not use tracking cookies. We do not use Google Analytics or other services to track user behavior.",
+            "We only use essential cookies:",
+            "— next-auth.session-token: maintains the user’s login (essential, without this cookie the application cannot be used).",
+            "— NEXT_LOCALE: remembers the selected language (essential, without this cookie the language is detected from the browser).",
+            "Local storage (user preferences):",
+            "— sidebar state (open/closed),",
+            "— last selected project and tab,",
+            "— guest ID (when viewing a public project).",
+            "All of this data is stored exclusively in the user’s browser and is not sent to the server (except for the session cookie)."
+          ]
+        },
+        {
+          "id": "rights",
+          "title": "7. User rights (GDPR)",
+          "paragraphs": [
+            "In accordance with the GDPR, the user has the following rights:",
+            "— Right of access: the user may request a copy of their personal data at any time. The application offers data export in PDF and CSV.",
+            "— Right to rectification: the user may correct inaccurate data directly in the application (profile, projects).",
+            "— Right to erasure (“right to be forgotten”): the user may delete their account in the profile settings. Personal data is removed immediately, project data is anonymized after 2 years.",
+            "— Right to data portability: the user may export their data in a machine-readable format (CSV).",
+            "— Right to object: the user may object to the processing of data based on legitimate interest (telemetry, audit log).",
+            "To exercise these rights, contact: hanzliklukas2@gmail.com"
+          ]
+        },
+        {
+          "id": "transfers",
+          "title": "8. International data transfers",
+          "paragraphs": [
+            "Your data may be processed outside the European Economic Area (EEA) in the following cases:",
+            "— Vercel (USA): covered by Standard Contractual Clauses (SCC) approved by the European Commission.",
+            "— Google (USA): OAuth sign-in, covered by SCC and GDPR compliance under Google’s Privacy Policy.",
+            "Neon (database) operates servers in the EU — no data transfer outside the EEA."
+          ]
+        },
+        {
+          "id": "security",
+          "title": "9. Security",
+          "paragraphs": [
+            "All communication between the browser and the server is encrypted using HTTPS (TLS 1.3).",
+            "Passwords are stored as a cryptographic hash using bcrypt — even we do not have access to your password in readable form.",
+            "The application is protected against CSRF attacks (SameSite cookies + Fetch Metadata headers), rate limiting for login and registration, and Content Security Policy (CSP).",
+            "The database is encrypted at rest (at-rest encryption)."
+          ]
+        },
+        {
+          "id": "contact",
+          "title": "10. Contact",
+          "paragraphs": [
+            "For any questions regarding privacy or the exercise of rights under the GDPR, contact:",
+            "Email: hanzliklukas2@gmail.com"
+          ]
+        }
+      ]
+    }
   }
 }
