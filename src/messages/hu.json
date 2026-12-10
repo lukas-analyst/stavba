@@ -220,7 +220,7 @@
       },
       "legalTerms": "Felhasználási feltételek",
       "legalPrivacy": "Adatvédelmi irányelvek",
-      "cookieInfo": "Ez az alkalmazás nem használ követő cookie-kat."
+      "cookieInfo": "Ez az alkalmazás nem használ semmilyen követő cookie-kat."
     },
     "register": {
       "title": "Regisztráció",
@@ -3414,18 +3414,15 @@
           "paragraphs": [
             "Fiókadatok: név, e-mail cím, jelszó (bcrypt használatával kriptográfiai hashként tárolva — a jelszó még a szerverről sem állítható helyre).",
             "Google OAuth: a Google bejelentkezéskor megkapjuk a nevet, e-mailt és profilképet a Google fiókból.",
-            "Projektadatok: költségvetések, fizetések, időbejegyzések, névjegyek, jegyzetek, mellékletek — minden adat, amelyet a felhasználó az alkalmazásba beír.",
-            "Telemetria: oldalnézetek, az oldalon töltött idő, műveletek (fizetés hozzáadása, költségvetés szerkesztése stb.). A telemetria szigorúan belső — nem osztunk meg adatokat harmadik felekkel (nem használunk Google Analyticset vagy hasonló szolgáltatásokat).",
-            "Audit napló: feljegyzések arról, hogy melyik felhasználó milyen műveletet hajtott végre és mikor, biztonsági célokra.",
-            "Vendégadatok: nyilvános projekt vendég módban történő megtekintésekor rögzítjük a véletlenszerű vendég azonosítót (UUID), a megtekintett oldalakat és a projekten töltött időt. Ezek az adatok nem tartalmaznak személyes adatokat — a véletlenszerű vendég azonosító nem kapcsolható konkrét személyhez, amíg a vendég nem regisztrál."
+            "Projektadatok: költségvetések, fizetések, időbejegyzések, névjegyek, jegyzetek, mellékletek — minden adat, amelyet a felhasználó az alkalmazásba beír. Ezek az adatok kizárólag a felhasználó tulajdonában vannak, és belsőleg nem dolgozzuk fel őket más célra, mint a szolgáltatás nyújtása.",
+            "Névtelen felhasználó adatai: nyilvános projekt névtelen módban történő megtekintésekor rögzítjük a véletlenszerű névtelen felhasználó azonosítót (UUID), a megtekintett oldalakat és a projekten töltött időt. Ezek az adatok nem tartalmaznak személyes adatokat — a véletlenszerű névtelen felhasználó azonosító nem kapcsolható konkrét személyhez, amíg a névtelen felhasználó nem regisztrál."
           ]
         },
         {
           "id": "legal-basis",
           "title": "3. A feldolgozás jogalapja",
           "paragraphs": [
-            "Szerződés teljesítése (GDPR 6. cikk 1. bekezdés b) pont): a fiókadatok és projektadatok feldolgozása szükséges a szolgáltatás nyújtásához, amelyet a felhasználó a regisztrációval kért.",
-            "Jogos érdek (GDPR 6. cikk 1. bekezdés f) pont): a telemetria és az audit napló a szolgáltatás javítását, a biztonság biztosítását és a visszaélések felderítését szolgálja."
+            "Szerződés teljesítése (GDPR 6. cikk 1. bekezdés b) pont): a fiókadatok és projektadatok feldolgozása szükséges a szolgáltatás nyújtásához, amelyet a felhasználó a regisztrációval kért."
           ]
         },
         {
@@ -3433,9 +3430,7 @@
           "title": "4. Az adatok megőrzési ideje",
           "paragraphs": [
             "Fiókadatok és személyes adatok: a fiók fennállása alatt. A fiók törlése után a személyes adatok (név, e-mail, jelszó) azonnal eltávolításra kerülnek.",
-            "Projektadatok: a fiók törlése után statisztikai célokból megőrzésre kerülnek. A fiók törlésétől számított 2 év elteltével ezek az adatok anonimizálásra kerülnek — az eredeti felhasználóhoz való kapcsolódás véglegesen törlődik.",
-            "Audit napló: biztonsági célokra 1 évig megőrizve, utána automatikusan törölve.",
-            "Telemetria: 12 hónapig megőrizve, utána automatikusan törölve."
+            "Projektadatok: a fiók törlése után statisztikai célokból megőrzésre kerülnek. A fiók törlésétől számított 2 év elteltével ezek az adatok anonimizálásra kerülnek — az eredeti felhasználóhoz való kapcsolódás véglegesen törlődik."
           ]
         },
         {
@@ -3446,8 +3441,7 @@
             "A következő szolgáltatások dolgozzák fel az alkalmazás működéséhez szükséges technikai adatokat:",
             "— Google (OAuth bejelentkezés): név, e-mail, profilkép. A Google adatvédelmi irányelvei alapján.",
             "— Vercel (hosting): szerverek az USA-ban, IP-címeket és technikai kérési adatokat dolgoz fel. Standard Contractual Clauses (SCC) az EU-n kívüli adattovábbításhoz.",
-            "— Neon (adatbázis): szerverek az EU-ban, az összes alkalmazásadatot tárolja. Az adatbázis titkosított.",
-            "— Brevo (e-mailek): meghívók küldése és jelszó-visszaállítás. Csak a címzett e-mail címét dolgozza fel."
+            "— Neon (adatbázis): szerverek az EU-ban, az összes alkalmazásadatot tárolja. Az adatbázis titkosított."
           ]
         },
         {
@@ -3458,11 +3452,7 @@
             "Csak elengedhetetlen sütiket használunk:",
             "— next-auth.session-token: a felhasználó bejelentkezését tartja fenn (elengedhetetlen, e süti nélkül az alkalmazás nem használható).",
             "— NEXT_LOCALE: megjegyzi a kiválasztott nyelvet (elengedhetetlen, e süti nélkül a nyelv a böngészőből kerül felismerésre).",
-            "Local storage (felhasználói beállítások):",
-            "— sidebar állapota (nyitva/zárva),",
-            "— legutóbb kiválasztott projekt és lap,",
-            "— vendég azonosító (nyilvános projekt megtekintésekor).",
-            "Ezen adatok mindegyike kizárólag a felhasználó böngészőjében tárolódik, és nem kerül a szerverre küldésre (a munkamenet sütijét kivéve)."
+            "Ezen adatok mindegyike kizárólag a felhasználó böngészőjében tárolódik, és nem kerül a szerverre küldésre."
           ]
         },
         {
@@ -3474,7 +3464,6 @@
             "— Helyesbítéshez való jog: a felhasználó javíthatja a pontatlan adatokat közvetlenül az alkalmazásban (profil, projektek).",
             "— Törléshez való jog („eltávolíthatóság joga”): a felhasználó törölheti a fiókját a profilbeállításokban. A személyes adatok azonnal törlődnek, a projektadatok 2 év múlva anonimizálódnak.",
             "— Adathordozhatósági jog: a felhasználó exportálhatja adatait géppel olvasható formátumban (CSV).",
-            "— Tiltakozáshoz való jog: a felhasználó tiltakozhat a jogos érdek alapján történő adatkezelés ellen (telemetria, audit napló).",
             "Ezen jogok érvényesítéséhez lépjen kapcsolatba: hanzliklukas2@gmail.com"
           ]
         },

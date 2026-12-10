@@ -220,7 +220,7 @@
       },
       "legalTerms": "Warunki korzystania",
       "legalPrivacy": "Polityka prywatności",
-      "cookieInfo": "Ta aplikacja nie używa plików cookie śledzących."
+      "cookieInfo": "Ta aplikacja nie używa żadnych plików cookie śledzących."
     },
     "register": {
       "title": "Zarejestruj się",
@@ -3414,18 +3414,15 @@
           "paragraphs": [
             "Dane konta: imię i nazwisko, adres e-mail, hasło (przechowywane jako kryptograficzny hash za pomocą bcrypt — hasło nie może zostać odzyskane, nawet z serwera).",
             "Google OAuth: przy logowaniu przez Google otrzymujemy imię i nazwisko, e-mail oraz zdjęcie profilowe z konta Google.",
-            "Dane projektowe: budżety, płatności, wpisy czasowe, kontakty, notatki, załączniki — wszystkie dane wprowadzane przez użytkownika do aplikacji.",
-            "Telemetria: wyświetlenia stron, czas spędzony na stronie, akcje (dodanie płatności, edycja budżetu itd.). Telemetria jest wyłącznie wewnętrzna — nie przekazujemy danych żadnym stronom trzecim (nie używamy Google Analytics ani podobnych usług).",
-            "Dziennik audytu: zapisy o tym, który użytkownik jaką akcję wykonał i kiedy, w celach bezpieczeństwa.",
-            "Dane gości: podczas przeglądania publicznego projektu w trybie gościa rejestrujemy losowy identyfikator gościa (UUID), wyświetlane strony oraz czas spędzony na projekcie. Dane te nie zawierają danych osobowych — losowy identyfikator gościa nie może być powiązany z konkretną osobą, dopóki gość się nie zarejestruje."
+            "Dane projektowe: budżety, płatności, wpisy czasowe, kontakty, notatki, załączniki — wszystkie dane wprowadzane przez użytkownika do aplikacji. Te dane są wyłączną własnością użytkownika i nie są przetwarzane wewnętrznie w żadnym innym celu niż świadczenie usługi.",
+            "Dane użytkownika anonimowego: podczas przeglądania publicznego projektu w trybie anonimowym rejestrujemy losowy identyfikator użytkownika anonimowego (UUID), wyświetlane strony oraz czas spędzony na projekcie. Dane te nie zawierają danych osobowych — losowy identyfikator użytkownika anonimowego nie może być powiązany z konkretną osobą, dopóki użytkownik anonimowy się nie zarejestruje."
           ]
         },
         {
           "id": "legal-basis",
           "title": "3. Podstawa prawna przetwarzania",
           "paragraphs": [
-            "Wykonanie umowy (art. 6 ust. 1 lit. b GDPR): przetwarzanie danych konta i danych projektowych jest niezbędne do świadczenia usługi, o którą użytkownik poprosił przy rejestracji.",
-            "Uzasadniony interes (art. 6 ust. 1 lit. f GDPR): telemetria i dziennik audytu służą ulepszaniu usługi, zapewnieniu bezpieczeństwa i wykrywaniu nadużyć."
+            "Wykonanie umowy (art. 6 ust. 1 lit. b GDPR): przetwarzanie danych konta i danych projektowych jest niezbędne do świadczenia usługi, o którą użytkownik poprosił przy rejestracji."
           ]
         },
         {
@@ -3433,9 +3430,7 @@
           "title": "4. Okres przechowywania danych",
           "paragraphs": [
             "Dane konta i dane osobowe: przez okres trwania konta. Po usunięciu konta dane osobowe (imię i nazwisko, e-mail, hasło) są natychmiast usuwane.",
-            "Dane projektowe: po usunięciu konta są zachowywane w celach statystycznych. Po upływie 2 lat od usunięcia konta dane te są anonimizowane — powiązanie z pierwotnym użytkownikiem jest trwale usuwane.",
-            "Dziennik audytu: przechowywany przez 1 rok w celach bezpieczeństwa, następnie automatycznie usuwany.",
-            "Telemetria: przechowywana przez 12 miesięcy, następnie automatycznie usuwana."
+            "Dane projektowe: po usunięciu konta są zachowywane w celach statystycznych. Po upływie 2 lat od usunięcia konta dane te są anonimizowane — powiązanie z pierwotnym użytkownikiem jest trwale usuwane."
           ]
         },
         {
@@ -3446,8 +3441,7 @@
             "Następujące usługi przetwarzają dane techniczne niezbędne do funkcjonowania aplikacji:",
             "— Google (logowanie OAuth): imię i nazwisko, e-mail, zdjęcie profilowe. Podlegają Polityce prywatności Google.",
             "— Vercel (hosting): serwery w USA, przetwarza adresy IP i techniczne dane żądań. Standardowe klauzule umowne (SCC) dla transferów danych poza UE.",
-            "— Neon (baza danych): serwery w UE, przechowuje wszystkie dane aplikacji. Baza danych jest szyfrowana.",
-            "— Brevo (e-maile): wysyłanie zaproszeń i reset hasła. Przetwarza wyłącznie adres e-mail odbiorcy."
+            "— Neon (baza danych): serwery w UE, przechowuje wszystkie dane aplikacji. Baza danych jest szyfrowana."
           ]
         },
         {
@@ -3458,11 +3452,7 @@
             "Używamy wyłącznie niezbędnych plików cookie:",
             "— next-auth.session-token: utrzymuje logowanie użytkownika (niezbędny, bez tego pliku cookie aplikacja nie może być używana).",
             "— NEXT_LOCALE: zapamiętuje wybrany język (niezbędny, bez tego pliku cookie język jest wykrywany z przeglądarki).",
-            "Local storage (preferencje użytkownika):",
-            "— stan paska bocznego (otwarty/zamknięty),",
-            "— ostatnio wybrany projekt i zakładka,",
-            "— identyfikator gościa (podczas przeglądania publicznego projektu).",
-            "Wszystkie te dane są przechowywane wyłącznie w przeglądarce użytkownika i nie są wysyłane na serwer (z wyjątkiem pliku cookie sesji)."
+            "Wszystkie te dane są przechowywane wyłącznie w przeglądarce użytkownika i nie są wysyłane na serwer."
           ]
         },
         {
@@ -3474,7 +3464,6 @@
             "— Prawo do sprostowania: użytkownik może poprawić nieprawidłowe dane bezpośrednio w aplikacji (profil, projekty).",
             "— Prawo do usunięcia („prawo do bycia zapomnianym”): użytkownik może usunąć swoje konto w ustawieniach profilu. Dane osobowe są usuwane natychmiast, dane projektowe są anonimizowane po 2 latach.",
             "— Prawo do przenoszenia danych: użytkownik może wyeksportować swoje dane w formacie czytelnym maszynowo (CSV).",
-            "— Prawo sprzeciwu: użytkownik może wnieść sprzeciw wobec przetwarzania danych opartego na uzasadnionym interesie (telemetria, dziennik audytu).",
             "Aby skorzystać z tych praw, skontaktuj się: hanzliklukas2@gmail.com"
           ]
         },

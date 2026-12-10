@@ -220,7 +220,7 @@
       },
       "legalTerms": "Terms of Service",
       "legalPrivacy": "Privacy Policy",
-      "cookieInfo": "This application does not use tracking cookies."
+      "cookieInfo": "This application does not use any tracking cookies."
     },
     "register": {
       "title": "Sign up",
@@ -3415,18 +3415,15 @@
           "paragraphs": [
             "Account data: name, email address, password (stored as a cryptographic hash using bcrypt — the password cannot be recovered, even from the server).",
             "Google OAuth: when signing in with Google, we obtain the name, email, and profile picture from the Google account.",
-            "Project data: budgets, payments, time entries, contacts, notes, attachments — all data that the user enters into the application.",
-            "Telemetry: page views, time spent on the page, actions (adding a payment, editing a budget, etc.). Telemetry is strictly internal — we do not share data with any third parties (we do not use Google Analytics or similar services).",
-            "Audit log: records of which user performed which action and when, for security purposes.",
-            "Guest data: when viewing a public project in guest mode, we record a random guest ID (UUID), viewed pages, and time spent on the project. This data does not contain personal data — the random guest ID cannot be linked to a specific person until the guest registers."
+            "Project data: budgets, payments, time entries, contacts, notes, attachments — all data that the user enters into the application. This data is exclusively owned by the user and is not processed internally for any purposes other than providing the service.",
+            "Anonymous user data: when viewing a public project in anonymous mode, we record a random anonymous user ID (UUID), viewed pages, and time spent on the project. This data does not contain personal data — the random anonymous user ID cannot be linked to a specific person until the anonymous user registers."
           ]
         },
         {
           "id": "legal-basis",
           "title": "3. Legal basis for processing",
           "paragraphs": [
-            "Performance of a contract (Art. 6(1)(b) GDPR): processing of account data and project data is necessary to provide the service that the user requested upon registration.",
-            "Legitimate interest (Art. 6(1)(f) GDPR): telemetry and audit log serve to improve the service, ensure security, and detect abuse."
+            "Performance of a contract (Art. 6(1)(b) GDPR): processing of account data and project data is necessary to provide the service that the user requested upon registration."
           ]
         },
         {
@@ -3434,9 +3431,7 @@
           "title": "4. Data retention period",
           "paragraphs": [
             "Account data and personal data: for the duration of the account. After account deletion, personal data (name, email, password) is immediately removed.",
-            "Project data: after account deletion, it is retained for statistical purposes. After 2 years from account deletion, this data is anonymized — the link to the original user is permanently removed.",
-            "Audit log: retained for 1 year for security purposes, then automatically deleted.",
-            "Telemetry: retained for 12 months, then automatically deleted."
+            "Project data: after account deletion, it is retained for statistical purposes. After 2 years from account deletion, this data is anonymized — the link to the original user is permanently removed."
           ]
         },
         {
@@ -3447,8 +3442,7 @@
             "The following services process the technical data necessary for the application to function:",
             "— Google (OAuth sign-in): name, email, profile picture. Governed by Google’s Privacy Policy.",
             "— Vercel (hosting): servers in the USA, processes IP addresses and technical request data. Standard Contractual Clauses (SCC) for data transfers outside the EU.",
-            "— Neon (database): servers in the EU, stores all application data. The database is encrypted.",
-            "— Brevo (emails): sending invitations and password resets. Processes only the recipient’s email address."
+            "— Neon (database): servers in the EU, stores all application data. The database is encrypted."
           ]
         },
         {
@@ -3459,11 +3453,7 @@
             "We only use essential cookies:",
             "— next-auth.session-token: maintains the user’s login (essential, without this cookie the application cannot be used).",
             "— NEXT_LOCALE: remembers the selected language (essential, without this cookie the language is detected from the browser).",
-            "Local storage (user preferences):",
-            "— sidebar state (open/closed),",
-            "— last selected project and tab,",
-            "— guest ID (when viewing a public project).",
-            "All of this data is stored exclusively in the user’s browser and is not sent to the server (except for the session cookie)."
+            "All these data are stored exclusively in the user’s browser and are not sent to the server."
           ]
         },
         {
@@ -3475,7 +3465,6 @@
             "— Right to rectification: the user may correct inaccurate data directly in the application (profile, projects).",
             "— Right to erasure (“right to be forgotten”): the user may delete their account in the profile settings. Personal data is removed immediately, project data is anonymized after 2 years.",
             "— Right to data portability: the user may export their data in a machine-readable format (CSV).",
-            "— Right to object: the user may object to the processing of data based on legitimate interest (telemetry, audit log).",
             "To exercise these rights, contact: hanzliklukas2@gmail.com"
           ]
         },

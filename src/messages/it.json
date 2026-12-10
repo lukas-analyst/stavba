@@ -220,7 +220,7 @@
       },
       "legalTerms": "Termini di servizio",
       "legalPrivacy": "Informativa sulla privacy",
-      "cookieInfo": "Questa applicazione non utilizza cookie di tracciamento."
+      "cookieInfo": "Questa applicazione non utilizza alcun cookie di tracciamento."
     },
     "register": {
       "title": "Registrati",
@@ -3414,18 +3414,15 @@
           "paragraphs": [
             "Dati dell'account: nome, indirizzo email, password (memorizzata come hash crittografico utilizzando bcrypt — la password non può essere recuperata, nemmeno dal server).",
             "Google OAuth: all'accesso con Google, otteniamo nome, email e foto del profilo dall'account Google.",
-            "Dati del progetto: budget, pagamenti, registrazioni di tempo, contatti, note, allegati — tutti i dati che l'utente inserisce nell'applicazione.",
-            "Telemetria: visualizzazioni di pagina, tempo trascorso sulla pagina, azioni (aggiunta di un pagamento, modifica di un budget, ecc.). La telemetria è esclusivamente interna — non condividiamo dati con terze parti (non utilizziamo Google Analytics o servizi simili).",
-            "Log di audit: registrazioni di quale utente ha eseguito quale azione e quando, per scopi di sicurezza.",
-            "Dati degli ospiti: durante la visualizzazione di un progetto pubblico in modalità ospite, registriamo un ID ospite casuale (UUID), le pagine visualizzate e il tempo trascorso sul progetto. Questi dati non contengono dati personali — l'ID ospite casuale non può essere collegato a una persona specifica finché l'ospite non si registra."
+            "Dati del progetto: budget, pagamenti, registrazioni di tempo, contatti, note, allegati — tutti i dati che l'utente inserisce nell'applicazione. Questi dati sono di proprietà esclusiva dell'utente e non vengono elaborati internamente per altri scopi se non per fornire il servizio.",
+            "Dati dell'utente anonimo: durante la visualizzazione di un progetto pubblico in modalità anonima, registriamo un ID utente anonimo casuale (UUID), le pagine visualizzate e il tempo trascorso sul progetto. Questi dati non contengono dati personali — l'ID utente anonimo casuale non può essere collegato a una persona specifica finché l'utente anonimo non si registra."
           ]
         },
         {
           "id": "legal-basis",
           "title": "3. Base giuridica del trattamento",
           "paragraphs": [
-            "Esecuzione di un contratto (art. 6 par. 1 let. b GDPR): l'elaborazione dei dati dell'account e dei dati del progetto è necessaria per fornire il servizio che l'utente ha richiesto al momento della registrazione.",
-            "Interesse legittimo (art. 6 par. 1 let. f GDPR): la telemetria e il log di audit servono a migliorare il servizio, garantire la sicurezza e rilevare abusi."
+            "Esecuzione di un contratto (art. 6 par. 1 let. b GDPR): l'elaborazione dei dati dell'account e dei dati del progetto è necessaria per fornire il servizio che l'utente ha richiesto al momento della registrazione."
           ]
         },
         {
@@ -3433,9 +3430,7 @@
           "title": "4. Periodo di conservazione dei dati",
           "paragraphs": [
             "Dati dell'account e dati personali: per la durata dell'account. Dopo l'eliminazione dell'account, i dati personali (nome, email, password) vengono rimossi immediatamente.",
-            "Dati del progetto: dopo l'eliminazione dell'account, vengono conservati per scopi statistici. Trascorsi 2 anni dall'eliminazione dell'account, questi dati vengono anonimizzati — il collegamento all'utente originale viene rimosso definitivamente.",
-            "Log di audit: conservato per 1 anno per scopi di sicurezza, quindi eliminato automaticamente.",
-            "Telemetria: conservata per 12 mesi, quindi eliminata automaticamente."
+            "Dati del progetto: dopo l'eliminazione dell'account, vengono conservati per scopi statistici. Trascorsi 2 anni dall'eliminazione dell'account, questi dati vengono anonimizzati — il collegamento all'utente originale viene rimosso definitivamente."
           ]
         },
         {
@@ -3446,8 +3441,7 @@
             "I seguenti servizi elaborano i dati tecnici necessari al funzionamento dell'applicazione:",
             "— Google (accesso OAuth): nome, email, foto del profilo. Regolati dall'Informativa sulla privacy di Google.",
             "— Vercel (hosting): server negli USA, elabora indirizzi IP e dati tecnici delle richieste. Clausole Contrattuali Standard (SCC) per i trasferimenti di dati al di fuori dell'UE.",
-            "— Neon (database): server nell'UE, memorizza tutti i dati dell'applicazione. Il database è cifrato.",
-            "— Brevo (email): invio di inviti e reimpostazione della password. Elabora solo l'indirizzo email del destinatario."
+            "— Neon (database): server nell'UE, memorizza tutti i dati dell'applicazione. Il database è cifrato."
           ]
         },
         {
@@ -3458,11 +3452,7 @@
             "Utilizziamo solo cookie essenziali:",
             "— next-auth.session-token: mantiene l'accesso dell'utente (essenziale, senza questo cookie l'applicazione non può essere utilizzata).",
             "— NEXT_LOCALE: ricorda la lingua selezionata (essenziale, senza questo cookie la lingua viene rilevata dal browser).",
-            "Local storage (preferenze dell'utente):",
-            "— stato della barra laterale (aperta/chiusa),",
-            "— ultimo progetto e scheda selezionati,",
-            "— ID ospite (durante la visualizzazione di un progetto pubblico).",
-            "Tutti questi dati sono memorizzati esclusivamente nel browser dell'utente e non vengono inviati al server (ad eccezione del cookie di sessione)."
+            "Tutti questi dati sono memorizzati esclusivamente nel browser dell'utente e non vengono inviati al server."
           ]
         },
         {
@@ -3474,7 +3464,6 @@
             "— Diritto di rettifica: l'utente può correggere dati inesatti direttamente nell'applicazione (profilo, progetti).",
             "— Diritto alla cancellazione («diritto all'oblio»): l'utente può eliminare il proprio account nelle impostazioni del profilo. I dati personali vengono rimossi immediatamente, i dati del progetto vengono anonimizzati dopo 2 anni.",
             "— Diritto alla portabilità dei dati: l'utente può esportare i propri dati in un formato leggibile da macchina (CSV).",
-            "— Diritto di opposizione: l'utente può opporsi all'elaborazione dei dati basata sull'interesse legittimo (telemetria, log di audit).",
             "Per esercitare questi diritti, contattare: hanzliklukas2@gmail.com"
           ]
         },

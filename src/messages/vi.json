@@ -220,7 +220,7 @@
       },
       "legalTerms": "Điều khoản dịch vụ",
       "legalPrivacy": "Chính sách bảo mật",
-      "cookieInfo": "Ứng dụng này không sử dụng cookie theo dõi."
+      "cookieInfo": "Ứng dụng này không sử dụng bất kỳ cookie theo dõi nào."
     },
     "register": {
       "title": "Đăng ký",
@@ -3414,18 +3414,15 @@
           "paragraphs": [
             "Dữ liệu tài khoản: tên, địa chỉ email, mật khẩu (được lưu trữ dưới dạng hash mã hóa bằng bcrypt — mật khẩu không thể được khôi phục, kể cả từ máy chủ).",
             "Google OAuth: khi đăng nhập bằng Google, chúng tôi nhận được tên, email và ảnh hồ sơ từ tài khoản Google.",
-            "Dữ liệu dự án: ngân sách, thanh toán, mục thời gian, liên hệ, ghi chú, tệp đính kèm — tất cả dữ liệu mà người dùng nhập vào ứng dụng.",
-            "Viễn trắc: lượt xem trang, thời gian trên trang, hành động (thêm thanh toán, chỉnh sửa ngân sách, v.v.). Viễn trắc hoàn toàn nội bộ — chúng tôi không chia sẻ dữ liệu với bất kỳ bên thứ ba nào (chúng tôi không sử dụng Google Analytics hoặc các dịch vụ tương tự).",
-            "Nhật ký kiểm toán: bản ghi về người dùng nào đã thực hiện hành động nào và khi nào, cho mục đích bảo mật.",
-            "Dữ liệu khách: khi xem dự án công khai ở chế độ khách, chúng tôi ghi lại ID khách ngẫu nhiên (UUID), các trang đã xem và thời gian dành cho dự án. Dữ liệu này không chứa dữ liệu cá nhân — ID khách ngẫu nhiên không thể liên kết với một người cụ thể cho đến khi khách đăng ký."
+            "Dữ liệu dự án: ngân sách, thanh toán, mục thời gian, liên hệ, ghi chú, tệp đính kèm — tất cả dữ liệu mà người dùng nhập vào ứng dụng. Dữ liệu này là tài sản độc quyền của người dùng và không được xử lý nội bộ cho bất kỳ mục đích nào khác ngoài việc cung cấp dịch vụ.",
+            "Dữ liệu người dùng ẩn danh: khi xem dự án công khai ở chế độ ẩn danh, chúng tôi ghi lại ID người dùng ẩn danh ngẫu nhiên (UUID), các trang đã xem và thời gian dành cho dự án. Dữ liệu này không chứa dữ liệu cá nhân — ID người dùng ẩn danh ngẫu nhiên không thể liên kết với một người cụ thể cho đến khi người dùng ẩn danh đăng ký."
           ]
         },
         {
           "id": "legal-basis",
           "title": "3. Cơ sở pháp lý xử lý",
           "paragraphs": [
-            "Thực hiện hợp đồng (Điều 6 khoản 1 chữ b GDPR): việc xử lý dữ liệu tài khoản và dữ liệu dự án là cần thiết để cung cấp dịch vụ mà người dùng đã yêu cầu khi đăng ký.",
-            "Lợi ích hợp pháp (Điều 6 khoản 1 chữ f GDPR): viễn trắc và nhật ký kiểm toán phục vụ việc cải thiện dịch vụ, đảm bảo an ninh và phát hiện lạm dụng."
+            "Thực hiện hợp đồng (Điều 6 khoản 1 chữ b GDPR): việc xử lý dữ liệu tài khoản và dữ liệu dự án là cần thiết để cung cấp dịch vụ mà người dùng đã yêu cầu khi đăng ký."
           ]
         },
         {
@@ -3433,9 +3430,7 @@
           "title": "4. Thời gian lưu giữ dữ liệu",
           "paragraphs": [
             "Dữ liệu tài khoản và dữ liệu cá nhân: trong thời gian tài khoản tồn tại. Sau khi xóa tài khoản, dữ liệu cá nhân (tên, email, mật khẩu) sẽ bị xóa ngay lập tức.",
-            "Dữ liệu dự án: sau khi xóa tài khoản, được lưu giữ cho mục đích thống kê. Sau 2 năm kể từ khi xóa tài khoản, dữ liệu này được ẩn danh — liên kết với người dùng ban đầu sẽ bị xóa vĩnh viễn.",
-            "Nhật ký kiểm toán: được lưu giữ trong 1 năm cho mục đích bảo mật, sau đó tự động xóa.",
-            "Viễn trắc: được lưu giữ trong 12 tháng, sau đó tự động xóa."
+            "Dữ liệu dự án: sau khi xóa tài khoản, được lưu giữ cho mục đích thống kê. Sau 2 năm kể từ khi xóa tài khoản, dữ liệu này được ẩn danh — liên kết với người dùng ban đầu sẽ bị xóa vĩnh viễn."
           ]
         },
         {
@@ -3446,8 +3441,7 @@
             "Các dịch vụ sau xử lý dữ liệu kỹ thuật cần thiết để ứng dụng hoạt động:",
             "— Google (đăng nhập OAuth): tên, email, ảnh hồ sơ. Điều chỉnh theo Chính sách quyền riêng tư của Google.",
             "— Vercel (hosting): máy chủ ở Mỹ, xử lý địa chỉ IP và dữ liệu kỹ thuật của yêu cầu. Standard Contractual Clauses (SCC) cho việc chuyển dữ liệu ngoài EU.",
-            "— Neon (cơ sở dữ liệu): máy chủ ở EU, lưu trữ toàn bộ dữ liệu ứng dụng. Cơ sở dữ liệu được mã hóa.",
-            "— Brevo (email): gửi lời mời và đặt lại mật khẩu. Chỉ xử lý địa chỉ email của người nhận."
+            "— Neon (cơ sở dữ liệu): máy chủ ở EU, lưu trữ toàn bộ dữ liệu ứng dụng. Cơ sở dữ liệu được mã hóa."
           ]
         },
         {
@@ -3458,11 +3452,7 @@
             "Chúng tôi chỉ sử dụng cookies thiết yếu:",
             "— next-auth.session-token: duy trì đăng nhập của người dùng (thiết yếu, không có cookie này ứng dụng không thể sử dụng được).",
             "— NEXT_LOCALE: ghi nhớ ngôn ngữ đã chọn (thiết yếu, không có cookie này ngôn ngữ được phát hiện từ trình duyệt).",
-            "Local storage (tùy chọn người dùng):",
-            "— trạng thái sidebar (mở/đóng),",
-            "— dự án và tab đã chọn gần nhất,",
-            "— ID khách (khi xem dự án công khai).",
-            "Tất cả dữ liệu này được lưu trữ độc quyền trong trình duyệt của người dùng và không được gửi đến máy chủ (ngoại trừ cookie phiên)."
+            "Tất cả các dữ liệu này được lưu trữ độc quyền trong trình duyệt của người dùng và không được gửi đến máy chủ."
           ]
         },
         {
@@ -3474,7 +3464,6 @@
             "— Quyền chỉnh sửa: người dùng có thể sửa dữ liệu không chính xác trực tiếp trong ứng dụng (hồ sơ, dự án).",
             "— Quyền xóa (“quyền được quên lãng”): người dùng có thể xóa tài khoản của mình trong cài đặt hồ sơ. Dữ liệu cá nhân sẽ bị xóa ngay lập tức, dữ liệu dự án được ẩn danh sau 2 năm.",
             "— Quyền chuyển dữ liệu: người dùng có thể xuất dữ liệu của mình ở định dạng có thể đọc máy (CSV).",
-            "— Quyền phản đối: người dùng có thể phản đối việc xử lý dữ liệu dựa trên lợi ích hợp pháp (viễn trắc, nhật ký kiểm toán).",
             "Để thực hiện các quyền này, liên hệ: hanzliklukas2@gmail.com"
           ]
         },

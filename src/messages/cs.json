@@ -220,7 +220,7 @@
       },
       "legalTerms": "Podmínky používání",
       "legalPrivacy": "Ochrana osobních údajů",
-      "cookieInfo": "Tato aplikace nepoužívá sledovací cookies."
+      "cookieInfo": "Tato aplikace nepoužívá žádná sledovací cookies."
     },
     "register": {
       "title": "Registrace",
@@ -3415,28 +3415,23 @@
           "paragraphs": [
             "Údaje o účtu: jméno, e-mailová adresa, heslo (ukládáno jako kryptografický hash pomocí bcrypt — heslo nelze obnovit ani ze serveru).",
             "Google OAuth: při přihlášení přes Google získáváme jméno, e-mail a profilový obrázek z Google účtu.",
-            "Projektová data: rozpočty, platby, časové záznamy, kontakty, poznámky, přílohy — veškerá data, která uživatel zadává do aplikace.",
-            "Telemetrie: zobrazení stránek, doba strávená na stránce, akce (přidání platby, úprava rozpočtu atd.). Telemetrie je výhradně interní — nepředáváme data žádným třetím stranám (nepoužíváme Google Analytics ani podobné služby).",
-            "Audit log: záznamy o tom, který uživatel jakou akci provedl a kdy, pro bezpečnostní účely.",
-            "Êdaje o hostech: při prohlížení veřejného projektu v hostovském režimu zaznamenáváme náhodné ID hosta (UUID), zobrazené stránky a dobu strávenou na projektu. Tyto údaje neobsahují osobní data — náhodné ID hosta nelze spojit s konkrétní osobou, dokud se host nezaregistruje."
+            "Projektová data: rozpočty, platby, časové záznamy, kontakty, poznámky, přílohy — veškerá data, která uživatel zadává do aplikace. Tato data jsou výhradně vlastnictvím uživatele a nejsou interně zpracovávána k žádným jiným účelům než k poskytování služby.",
+            "Údaje o anonymním uživateli: při prohlížení veřejného projektu v anonymním režimu zaznamenáváme náhodné ID anonymního uživatele (UUID), zobrazené stránky a dobu strávenou na projektu. Tyto údaje neobsahují osobní data — náhodné ID anonymního uživatele nelze spojit s konkrétní osobou, dokud se anonymní uživatel nezaregistruje."
           ]
         },
         {
           "id": "legal-basis",
           "title": "3. Právní základ zpracování",
           "paragraphs": [
-            "Plnění smlouvy (čl. 6 odst. 1 písm. b GDPR): zpracování údajů o účtu a projektových dat je nezbytné pro poskytování služby, kterou uživatel požádal o registraci.",
-            "Oprávněný zájem (čl. 6 odst. 1 písm. f GDPR): telemetrie a audit log slouží k zlepšování služby, zabezpečení a odhalování zneužití."
+            "Plnění smlouvy (čl. 6 odst. 1 písm. b GDPR): zpracování údajů o účtu a projektových dat je nezbytné pro poskytování služby, kterou uživatel požádal o registraci."
           ]
         },
         {
           "id": "retention",
           "title": "4. Doba uchovávání údajů",
           "paragraphs": [
-            "Êdaje o účtu a osobní údaje: po dobu trvání účtu. Po smazání účtu jsou osobní údaje (jméno, e-mail, heslo) okamžitě odstraněny.",
-            "Projektová data: po smazání účtu zůstávají zachována pro statistické účely. Po uplynutí 2 let od smazání účtu jsou tato data anonymizována — spojení s původním uživatelem je trvale odstraněno.",
-            "Audit log: uchováván po dobu 1 roku pro bezpečnostní účely, poté automaticky smazán.",
-            "Telemetrie: uchovávána po dobu 12 měsíců, poté automaticky smazána."
+            "Údaje o účtu a osobní údaje: po dobu trvání účtu. Po smazání účtu jsou osobní údaje (jméno, e-mail, heslo) okamžitě odstraněny.",
+            "Projektová data: po smazání účtu zůstávají zachována pro statistické účely. Po uplynutí 2 let od smazání účtu jsou tato data anonymizována — spojení s původním uživatelem je trvale odstraněno."
           ]
         },
         {
@@ -3447,8 +3442,7 @@
             "Následující služby zpracovávají nezbytné technické údaje pro fungování aplikace:",
             "— Google (přihlášení přes OAuth): jméno, e-mail, profilový obrázek. Řídí se Zásadami ochrany soukromí Google.",
             "— Vercel (hosting): servery v USA, zpracovává IP adresy a technická data požadavků. Standardní smluvní doložky (SCC) pro přenos dat mimo EU.",
-            "— Neon (databáze): servery v EU, uchovává veškerá data aplikace. Databáze je šifrovaná.",
-            "— Brevo (e-maily): odesílání pozvánek a reset hesla. Zpracovává pouze e-mailovou adresu příjemce."
+            "— Neon (databáze): servery v EU, uchovává veškerá data aplikace. Databáze je šifrovaná."
           ]
         },
         {
@@ -3459,11 +3453,7 @@
             "Používáme pouze nezbytné cookies:",
             "— next-auth.session-token: udržuje přihlášení uživatele (essential, bez této cookie nelze aplikaci používat).",
             "— NEXT_LOCALE: pamatuje si zvolený jazyk (essential, bez této cookie se jazyk detekuje z prohlížeče).",
-            "Local storage (předvolby uživatele):",
-            "— stav sidebar (otevřen/zavřen),",
-            "— poslední vybraný projekt a záložka,",
-            "— ID hosta (při prohlížení veřejného projektu).",
-            "Všechny tyto údaje jsou uloženy výhradně v prohlížeči uživatele a neodesílají se na server (kromě session cookie)."
+            "Všechny tyto údaje jsou uloženy výhradně v prohlížeči uživatele a neodesílají se na server."
           ]
         },
         {
@@ -3475,7 +3465,6 @@
             "— Právo na opravu: uživatel může opravit nesprávné údaje přímo v aplikaci (profil, projekty).",
             "— Právo na smazání („právo být zapomenut“): uživatel může smazat svůj účet v nastavení profilu. Osobní údaje jsou odstraněny okamžitě, projektová data jsou anonymizována po 2 letech.",
             "— Právo na přenosnost: uživatel může exportovat svá data ve strojově čitelném formátu (CSV).",
-            "— Právo na námitku: uživatel může vznést námitku proti zpracování údajů založenému na oprávněnném zájmu (telemetrie, audit log).",
             "Pro uplatnění těchto práv kontaktujte: hanzliklukas2@gmail.com"
           ]
         },
