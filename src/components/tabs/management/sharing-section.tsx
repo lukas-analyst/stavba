@@ -907,14 +907,14 @@ export function SharingSection({
               <Eye className="h-3.5 w-3.5" /> {t("guestLink.title")}
               <InfoIcon text={t("guestLink.info")} />
             </div>
-            <p className="mb-3 type-label-sm text-on-surface-variant leading-snug">
+            <p className="mb-3 type-label text-on-surface-variant leading-snug">
               {t("guestLink.description")}
             </p>
             {/* Private warning — shown when project is NOT public.
                 The guest link still works as a URL, but the public API
                 returns 404 so the guest gets redirected to login. */}
             {!isPublic && (
-              <div className="mb-3 flex items-center gap-1.5 type-label-sm text-warning">
+              <div className="mb-3 flex items-center gap-1.5 type-label text-warning">
                 <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                 <span>{t("guestLink.privateWarning")}</span>
               </div>
