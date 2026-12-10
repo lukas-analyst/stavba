@@ -1196,7 +1196,7 @@
         },
         "guestLink": {
           "title": "Enlace de invitado",
-          "description": "Comparte este enlace con cualquier persona — abre la misma aplicación que tú, pero en modo solo lectura. El invitado puede ver el panel, presupuesto, pagos, tiempo, contactos y cronograma. No puede editar nada ni ver la gestión del proyecto, telemetría o notas.",
+          "description": "Enlace al proyecto para usuario anónimo",
           "privateWarning": "El proyecto no es público — establécelo como público primero para usar este enlace.",
           "copyButton": "Copiar enlace de invitado",
           "copied": "Enlace de invitado copiado al portapapeles",

@@ -1196,7 +1196,7 @@
         },
         "guestLink": {
           "title": "Odkaz pro hosty",
-          "description": "Sdílejte tento odkaz s kýmkoliv — otevře stejnou aplikaci jako vy, ale v režimu pouze pro čtení. Host vidí přehled, rozpočet, platby, čas, kontakty a časovou osu. Nemůže nic upravovat ani vidět správu projektu, telemetrii nebo poznámky.",
+          "description": "Odkaz na projekt pro anonymního uživatele",
           "privateWarning": "Projekt není veřejný — pro použití tohoto odkazu ho nejprve nastavte jako veřejný.",
           "copyButton": "Kopírovat odkaz pro hosty",
           "copied": "Odkaz pro hosty zkopírován do schránky",

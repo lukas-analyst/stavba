@@ -1196,7 +1196,7 @@
         },
         "guestLink": {
           "title": "Link dla gości",
-          "description": "Udostępnij ten link każdemu — otwiera tę samą aplikację co Ty, ale w trybie tylko do odczytu. Gość widzi pulpit, budżet, płatności, czas, kontakty i oś czasu. Nie może niczego edytować ani widzieć zarządzania projektem, telemetrii ani notatek.",
+          "description": "Link do projektu dla anonimowego użytkownika",
           "privateWarning": "Projekt nie jest publiczny — aby użyć tego linku, najpierw ustaw go jako publiczny.",
           "copyButton": "Kopiuj link dla gości",
           "copied": "Link dla gości skopiowany do schowka",

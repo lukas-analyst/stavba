@@ -1196,7 +1196,7 @@
         },
         "guestLink": {
           "title": "Vendég hivatkozás",
-          "description": "Ossza meg ezt a hivatkozást bárkivel — ugyanazt az alkalmazást nyitja meg, mint Ön, de csak olvasható módban. A vendég láthatja az irányítópultot, költségvetést, fizetéseket, időt, névjegyeket és idővonalat. Nem tud semmit szerkeszteni, és nem látja a projektkezelést, telemetriát vagy jegyzeteket.",
+          "description": "Link a projekthez anonim felhasználó számára",
           "privateWarning": "A projekt nem nyilvános — a hivatkozás használatához először állítsa nyilvánosra.",
           "copyButton": "Vendég hivatkozás másolása",
           "copied": "Vendég hivatkozás a vágólapra másolva",

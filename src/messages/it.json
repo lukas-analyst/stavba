@@ -1196,7 +1196,7 @@
         },
         "guestLink": {
           "title": "Link ospite",
-          "description": "Condividi questo link con chiunque — apre la stessa app di te, ma in modalità solo lettura. L'ospite può vedere dashboard, budget, pagamenti, tempo, contatti e timeline. Non può modificare nulla né vedere la gestione del progetto, telemetria o note.",
+          "description": "Link al progetto per utente anonimo",
           "privateWarning": "Il progetto non è pubblico — impostalo come pubblico prima per usare questo link.",
           "copyButton": "Copia link ospite",
           "copied": "Link ospite copiato negli appunti",

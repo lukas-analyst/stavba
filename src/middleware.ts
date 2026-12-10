@@ -84,7 +84,6 @@ function isGuestAnalyticsApi(pathname: string): boolean {
 // auth. next-intl middleware is skipped for these so the URL stays clean.
 function isLocaleExemptPath(pathname: string): boolean {
   return (
-    pathname.startsWith("/p/") ||
     pathname.startsWith("/invite/") ||
     pathname === "/terms" ||
     pathname === "/privacy" ||
@@ -232,9 +231,9 @@ export async function middleware(req: NextRequest) {
   // The page components handle locale detection themselves (via the
   // `NEXT_LOCALE` cookie + `Accept-Language` header).
   // We let these through to the auth check below; the auth middleware
-  // already allows unauthenticated access to /p/* and /invite/*.
+  // already allows unauthenticated access to /invite/*.
   // Also /terms and /privacy — public legal pages (locale-exempt).
-  if (pathname.startsWith("/p/") || pathname.startsWith("/invite/") || pathname === "/terms" || pathname === "/privacy") {
+  if (pathname.startsWith("/invite/") || pathname === "/terms" || pathname === "/privacy") {
     return NextResponse.next();
   }
 

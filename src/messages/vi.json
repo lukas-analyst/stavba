@@ -1196,7 +1196,7 @@
         },
         "guestLink": {
           "title": "Liên kết khách",
-          "description": "Chia sẻ liên kết này với bất kỳ ai — nó mở cùng ứng dụng như bạn, nhưng ở chế độ chỉ xem. Khách có thể xem bảng điều khiển, ngân sách, thanh toán, thời gian, liên hệ và dòng thời gian. Họ không thể chỉnh sửa bất cứ thứ nào hoặc xem quản lý dự án, dữ liệu từ xa hoặc ghi chú.",
+          "description": "Liên kết đến dự án cho người dùng ẩn danh",
           "privateWarning": "Dự án không công khai — hãy đặt thành công khai trước để sử dụng liên kết này.",
           "copyButton": "Sao chép liên kết khách",
           "copied": "Liên kết khách đã được sao chép vào khay nhớ tạm",

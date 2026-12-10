@@ -66,7 +66,6 @@ import {
   TooltipTrigger,
   TooltipContent,
 } from "@/components/ui/tooltip";
-import { CollapsibleSection } from "@/components/ui/collapsible-section";
 import {
   Crown,
   Eye,
@@ -83,7 +82,6 @@ import {
   AlertTriangle,
   Globe,
   Copy,
-  Link2,
 } from "lucide-react";
 import { useUpdateProject } from "@/lib/api";
 import type { ProjectRole } from "@/lib/roles";
@@ -97,7 +95,6 @@ import type {
   InvitationStatus,
   MembersResponse,
 } from "./types";
-import { QrCode } from "./qr-code";
 
 // Status → badge color (MD3 sémantic tokens). Labels are now looked up via
 // `t("invitationStatus." + status)` at render time (locales: cs / en).
@@ -211,25 +208,6 @@ export function SharingSection({
   // project list, etc.) the same way the inline-edit ProjectInfoCard does.
   const updateProject = useUpdateProject(projectId);
 
-  // Copy the public shareable link (`/p/<slug>`) to the clipboard.
-  // Anyone with this link can view a public project read-only. If the
-  // project is private, the link still resolves but the page redirects
-  // to /auth/login — warn the user about that case.
-  const handleShare = async () => {
-    try {
-      const url = `${window.location.origin}/p/${projectSlug}`;
-      await navigator.clipboard.writeText(url);
-      if (isPublic) {
-        toast.success(t("toasts.shareLinkCopied"));
-      } else {
-        toast.warning(t("toasts.shareLinkPrivate"));
-      }
-      trackEvent("project_share", { action: "copy_link", role: "viewer", isPublic });
-    } catch (err) {
-      toast.error(err instanceof Error ? err.message : t("toasts.shareLinkError"));
-    }
-  };
-
   // Copy the guest link (`/?project=<slug>&guest=true`) to the clipboard.
   // This link opens the FULL APP in read-only guest mode — the guest sees
   // the same UI as an authenticated viewer (Dashboard, Budget, Payments,
@@ -311,10 +289,10 @@ export function SharingSection({
       .catch(() => setAllUsers([]));
   }, [fetchMembers, fetchInvitations]);
 
-  // Compute the share URL client-side (avoids SSR hydration mismatch).
+  // Compute the guest link URL client-side (avoids SSR hydration mismatch).
   useEffect(() => {
     if (typeof window === "undefined") return;
-    setShareUrl(`${window.location.origin}/p/${projectSlug}`);
+    setShareUrl(`${window.location.origin}/?project=${encodeURIComponent(projectSlug)}&guest=true`);
   }, [projectSlug]);
 
   // Detect typed email matches (existing member or owner).
@@ -912,37 +890,11 @@ export function SharingSection({
             </div>
           )}
 
-          {/* ===== Link section — URL display + Copy button (side by side) ===== */}
-          <div className="rounded-lg border border-outline-variant bg-surface-container-lowest p-3">
-            <div className="mb-2 flex items-center gap-1.5 type-label text-on-surface-variant">
-              <Link2 className="h-3.5 w-3.5" /> {t("link.title")}
-            </div>
-            <div className="grid grid-cols-[1fr_auto] items-center gap-2">
-              <div
-                className="min-w-0 truncate rounded-md border border-outline-variant bg-surface-container-low px-3 py-1.5 type-label-sm"
-                title={shareUrl || `/p/${projectSlug}`}
-              >
-                {shareUrl || `/p/${projectSlug}`}
-              </div>
-              <Button
-                variant="outline"
-                size="sm"
-                className="h-8 shrink-0 rounded-full gap-1.5"
-                onClick={handleShare}
-              >
-                <Copy className="h-3.5 w-3.5" />
-                {t("button.copy")}
-              </Button>
-            </div>
-          </div>
-
           {/* ===== Guest link section — opens full app in read-only mode =====
-              Unlike the `/p/<slug>` link above (which shows a simplified
-              public page), the guest link `/?project=<slug>&guest=true` opens
-              the SAME app UI as an authenticated viewer — just in read-only
-              mode. This is the "Option A" guest mode from the design doc.
-              Only meaningful when the project is public (otherwise the guest
-              API returns 404 and the guest is redirected to login). */}
+              The guest link `/?project=<slug>&guest=true` opens the SAME app UI
+              as an authenticated viewer — just in read-only mode. Only meaningful
+              when the project is public (otherwise the guest API returns 404
+              and the guest is redirected to login). */}
           <div
             className={cn(
               "rounded-lg border p-3 transition-colors",
@@ -955,14 +907,14 @@ export function SharingSection({
               <Eye className="h-3.5 w-3.5" /> {t("guestLink.title")}
               <InfoIcon text={t("guestLink.info")} />
             </div>
-            <p className="mb-3 type-label text-on-surface-variant leading-snug">
+            <p className="mb-3 type-label-sm text-on-surface-variant leading-snug">
               {t("guestLink.description")}
             </p>
             {/* Private warning — shown when project is NOT public.
                 The guest link still works as a URL, but the public API
                 returns 404 so the guest gets redirected to login. */}
             {!isPublic && (
-              <div className="mb-3 flex items-center gap-1.5 type-label text-warning">
+              <div className="mb-3 flex items-center gap-1.5 type-label-sm text-warning">
                 <AlertTriangle className="h-3.5 w-3.5 shrink-0" />
                 <span>{t("guestLink.privateWarning")}</span>
               </div>
@@ -970,15 +922,9 @@ export function SharingSection({
             <div className="grid grid-cols-[1fr_auto] items-center gap-2">
               <div
                 className="min-w-0 truncate rounded-md border border-outline-variant bg-surface-container-low px-3 py-1.5 type-label-sm"
-                title={
-                  shareUrl
-                    ? `${shareUrl.substring(0, shareUrl.lastIndexOf("/p/"))}/?project=${encodeURIComponent(projectSlug)}&guest=true`
-                    : `/?project=${encodeURIComponent(projectSlug)}&guest=true`
-                }
+                title={shareUrl || `/?project=${encodeURIComponent(projectSlug)}&guest=true`}
               >
-                {shareUrl
-                  ? `${shareUrl.substring(0, shareUrl.lastIndexOf("/p/"))}/?project=${encodeURIComponent(projectSlug)}&guest=true`
-                  : `/?project=${encodeURIComponent(projectSlug)}&guest=true`}
+                {shareUrl || `/?project=${encodeURIComponent(projectSlug)}&guest=true`}
               </div>
               <Button
                 variant={isPublic ? "default" : "outline"}
@@ -991,16 +937,6 @@ export function SharingSection({
               </Button>
             </div>
           </div>
-
-          {/* ===== QR code — CollapsibleSection (open on desktop, closed on mobile) ===== */}
-          <CollapsibleSection title={t("qr.title")} defaultOpen={false}>
-            <p className="type-label text-on-surface-variant">
-              {t("qr.description")}
-            </p>
-            <div className="flex flex-col items-center gap-3">
-              <QrCode projectSlug={projectSlug} projectName={projectName} />
-            </div>
-          </CollapsibleSection>
         </CardContent>
       </Card>
 
