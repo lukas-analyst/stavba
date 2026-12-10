@@ -170,7 +170,7 @@ function isCsrfSafe(req: NextRequest): boolean {
   return false;
 }
 
-export async function middleware(req: NextRequest) {
+export async function proxy(req: NextRequest) {
   const { pathname, search } = req.nextUrl;
 
   // ───────────────────────────────────────────────────────────────
