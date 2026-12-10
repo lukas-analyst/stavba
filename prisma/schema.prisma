@@ -207,10 +207,6 @@ model Project {
   notes         String?
   /// Přesná adresa nemovitosti (číslo popisné, ulice, město, PSČ)
   fullAddress      String?
-  /// Odkaz na architektonickou studii (URL)
-  studyUrl         String?
-  /// Odkaz na projektovou dokumentaci (URL)
-  documentationUrl String?
   /// Vlastní odkaz na mapu (Google Maps, Mapy.cz, ...). Pokud není nastaven,
   /// generuje se automaticky z `fullAddress` (Google Maps search URL).
   mapUrl           String?
@@ -909,8 +905,8 @@ model ExportTemplate {
 // kategorií, vlastním názvem a verzováním. Kategorie jsou předdefinované
 // a překládají se přes i18n (v UI, ne v DB).
 //
-// Migrace: stará URL pole (studyUrl, documentationUrl, mapUrl) v Project
-// modelu zůstávají v DB, ale UI používá novou tabulku project_attachments.
+// Migrace: stará URL pole (studyUrl, documentationUrl) byla odstraněna
+// z DB i ze schématu. UI používá novou tabulku project_attachments.
 // =====================================================================
 
 model ProjectAttachment {
