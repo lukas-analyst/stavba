@@ -1,5 +1,4 @@
 import type { Metadata, Viewport } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
 import { NextIntlClientProvider } from "next-intl";
 import { setRequestLocale, getTranslations } from "next-intl/server";
 import { notFound } from "next/navigation";
@@ -8,17 +7,6 @@ import { Toaster as SonnerToaster } from "@/components/ui/sonner";
 import { Providers } from "@/components/providers";
 import { VERSION_LABEL } from "@/generated/version";
 import { locales, LOCALE_META, defaultLocale, type Locale } from "@/i18n/config";
-import "../globals.css";
-
-// Preload fonts (avoid FOIT — Next.js handles subset inlining automatically).
-const geistSans = Geist({
-  variable: "--font-geist-sans",
-  subsets: ["latin"],
-});
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
 
 // =====================================================================
 // Static route segment config
@@ -132,16 +120,22 @@ export default async function LocaleLayout({
   setRequestLocale(locale as Locale);
 
   return (
-    <html lang={locale} suppressHydrationWarning>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
-      >
-        <NextIntlClientProvider>
-          <Providers>{children}</Providers>
-        </NextIntlClientProvider>
-        <Toaster />
-        <SonnerToaster position="top-center" richColors />
-      </body>
-    </html>
+    <>
+      {/* Set the <html lang> attribute dynamically. The root layout
+          renders <html lang="cs"> as a default; here we use a
+          client-side script to update it to the actual locale. This
+          is needed because the root layout owns <html> (for font
+          variables) but doesn't know the locale. */}
+      <script
+        dangerouslySetInnerHTML={{
+          __html: `document.documentElement.lang = ${JSON.stringify(locale)};`,
+        }}
+      />
+      <NextIntlClientProvider>
+        <Providers>{children}</Providers>
+      </NextIntlClientProvider>
+      <Toaster />
+      <SonnerToaster position="top-center" richColors />
+    </>
   );
 }

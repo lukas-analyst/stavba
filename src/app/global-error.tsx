@@ -32,7 +32,7 @@ export default function GlobalError({
 }) {
   return (
     <html>
-      <body>
+      <body style={{ fontFamily: "system-ui, -apple-system, sans-serif" }}>
         <ErrorLocaleProvider>
           <GlobalErrorContent error={error} reset={reset} />
         </ErrorLocaleProvider>

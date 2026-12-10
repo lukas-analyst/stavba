@@ -1,23 +1,33 @@
 // =====================================================================
-// Root layout — pass-through wrapper
+// Root layout — owns <html> + <body> with font variables
 // ---------------------------------------------------------------------
-// In the next-intl App Router pattern, the root `layout.tsx` must NOT
-// render `<html>` / `<body>` because the actual locale-aware layout
-// lives one level deeper at `src/app/[locale]/layout.tsx`. That nested
-// layout owns the `<html lang="…">` tag so the document language
-// reflects the user's chosen locale.
+// This root layout renders `<html>` and `<body>` with the Geist font
+// CSS variables. This ensures ALL routes (including locale-exempt routes
+// like /terms, /privacy, /invite/*) get the correct font — not just
+// routes under [locale]/.
 //
-// This root layout is intentionally minimal: it just renders `children`.
-// Global styles (`globals.css`) are imported here so they apply to every
-// route (including `/p/*` and `/invite/*` which don't have a `[locale]`
-// segment — they detect locale from the cookie instead).
+// The locale-aware layout (`[locale]/layout.tsx`) no longer renders
+// <html>/<body> — it wraps children in NextIntlClientProvider + Providers.
+// The `lang` attribute is set dynamically via a callback from the locale
+// layout (see setLang pattern below).
 //
 // Note: `error.tsx`, `global-error.tsx`, `not-found.tsx`, and
 // `loading.tsx` remain at the root level so they catch errors for ALL
 // routes regardless of locale segment presence.
 // =====================================================================
 
+import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+
+// Preload fonts (avoid FOIT — Next.js handles subset inlining automatically).
+const geistSans = Geist({
+  variable: "--font-geist-sans",
+  subsets: ["latin"],
+});
+const geistMono = Geist_Mono({
+  variable: "--font-geist-mono",
+  subsets: ["latin"],
+});
 
 // Prevent SSG for the entire app. Auth pages use useSession() which
 // returns undefined during static generation. Since this is an
@@ -29,5 +39,13 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode;
 }>) {
-  return children;
+  return (
+    <html lang="cs" suppressHydrationWarning>
+      <body
+        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-background text-foreground`}
+      >
+        {children}
+      </body>
+    </html>
+  );
 }
