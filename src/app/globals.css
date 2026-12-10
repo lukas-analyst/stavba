@@ -412,7 +412,7 @@
   .type-label-sm {
     font-size: 0.625rem;
     line-height: 1.3;
-    font-weight: 600;
+    font-weight: 400;
     letter-spacing: 0.02em;
   }
   /* MD3 overline — uppercase section labels (e.g. KPI card titles) */

@@ -187,12 +187,6 @@ model Project {
   /// with the project URL, without authentication. If false, the URL
   /// redirects to login. Owner can toggle this in Project Management.
   isPublic      Boolean   @default(false)
-  /// Whether the project allows full viewer access (with PII) for
-  /// unregistered users via /v/[slug]. When true, anyone with the URL
-  /// sees the full app UI (budget, payments, contacts, timeline) in
-  /// read-only mode — same as a registered viewer. Owner can toggle
-  /// this in Project Management → Sharing section.
-  isPublicViewer Boolean  @default(false)
   /// Project status: "active" (in progress), "planning" (not started yet),
   /// "completed" (finished), "paused" (on hold)
   status        String    @default("active")
