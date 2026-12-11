@@ -18,6 +18,7 @@ import {
   Users,
   Receipt,
   FileText,
+  Paperclip,
   ArrowRight,
   CornerDownLeft,
 } from "lucide-react";
@@ -68,6 +69,14 @@ type SearchResult = {
     text: string;
     author: string;
     createdAt: string;
+  }[];
+  attachments: {
+    id: string;
+    projectId: string;
+    label: string;
+    category: string;
+    url: string;
+    updatedAt: string;
   }[];
 };
 
@@ -127,6 +136,7 @@ function GlobalSearchInner({ onOpenChange }: { onOpenChange: (open: boolean) => 
         ...data.contacts.map((c) => ({ type: "contact" as const, ...c })),
         ...data.payments.map((p) => ({ type: "payment" as const, ...p })),
         ...data.notes.map((n) => ({ type: "note" as const, ...n })),
+        ...data.attachments.map((a) => ({ type: "attachment" as const, ...a })),
       ]
     : [];
 
@@ -149,6 +159,9 @@ function GlobalSearchInner({ onOpenChange }: { onOpenChange: (open: boolean) => 
     } else if (result.type === "note") {
       setSelectedProject(result.projectId);
       setActiveTab("notes");
+    } else if (result.type === "attachment") {
+      setSelectedProject(result.projectId);
+      setActiveTab("documents");
     }
     onOpenChange(false);
   };
@@ -207,6 +220,9 @@ function GlobalSearchInner({ onOpenChange }: { onOpenChange: (open: boolean) => 
                 </span>
                 <span className="rounded-md border bg-muted/50 px-2 py-1">
                   {t("group.notes")}
+                </span>
+                <span className="rounded-md border bg-muted/50 px-2 py-1">
+                  {t("group.attachments")}
                 </span>
               </div>
             </div>
@@ -341,6 +357,30 @@ function GlobalSearchInner({ onOpenChange }: { onOpenChange: (open: boolean) => 
                         icon={<FileText className="h-4 w-4 text-info" />}
                         title={snippet}
                         subtitle={`${note.author} · ${formatDate(note.createdAt)}`}
+                      />
+                    );
+                  })}
+                </ResultGroup>
+              )}
+
+              {/* Group: Attachments */}
+              {data && data.attachments.length > 0 && (
+                <ResultGroup label={t("group.attachments")} icon={<Paperclip className="h-3.5 w-3.5" />}>
+                  {data.attachments.map((att) => {
+                    const flatIdx = flatResults.findIndex(
+                      (r) => r.type === "attachment" && r.id === att.id,
+                    );
+                    return (
+                      <ResultItem
+                        key={att.id}
+                        selected={safeSelectedIndex === flatIdx}
+                        flatIdx={flatIdx}
+                        onHover={setSelectedIndex}
+                        onClick={() => handleSelect(flatResults[flatIdx])}
+                        icon={<Paperclip className="h-4 w-4 text-primary" />}
+                        title={att.label}
+                        subtitle={att.category}
+                        badge={formatDate(att.updatedAt)}
                       />
                     );
                   })}

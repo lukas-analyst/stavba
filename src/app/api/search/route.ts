@@ -23,6 +23,7 @@ export async function GET(request: Request) {
         contacts: [],
         payments: [],
         notes: [],
+        attachments: [],
       });
     }
 
@@ -51,10 +52,11 @@ export async function GET(request: Request) {
         contacts: [],
         payments: [],
         notes: [],
+        attachments: [],
       });
     }
 
-    const [projects, items, contacts, payments, notes] = await Promise.all([
+    const [projects, items, contacts, payments, notes, attachments] = await Promise.all([
       dbRead.project.findMany({
         where: {
           id: { in: projectIds },
@@ -162,9 +164,29 @@ export async function GET(request: Request) {
         },
         orderBy: { createdAt: "desc" },
       }),
+      dbRead.projectAttachment.findMany({
+        where: {
+          projectId: { in: projectIds },
+          OR: [
+            { label: { contains: q, mode: "insensitive" } },
+            { category: { contains: q, mode: "insensitive" } },
+            { url: { contains: q, mode: "insensitive" } },
+          ],
+        },
+        take: 5,
+        select: {
+          id: true,
+          projectId: true,
+          label: true,
+          category: true,
+          url: true,
+          updatedAt: true,
+        },
+        orderBy: { updatedAt: "desc" },
+      }),
     ]);
 
-    return NextResponse.json({ projects, items, contacts, payments, notes });
+    return NextResponse.json({ projects, items, contacts, payments, notes, attachments });
   } catch (error) {
     console.error("GET search error:", error);
     return NextResponse.json({ error: "Failed to search" }, { status: 500 });

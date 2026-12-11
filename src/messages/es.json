@@ -2610,7 +2610,8 @@
         "items": "Partidas de presupuesto",
         "contacts": "Contactos",
         "payments": "Pagos",
-        "notes": "Notas"
+        "notes": "Notas",
+        "attachments": "Documentos"
       },
       "footer": {
         "navigation": "Navegación",

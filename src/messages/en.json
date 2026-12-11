@@ -2611,7 +2611,8 @@
         "items": "Budget items",
         "contacts": "Contacts",
         "payments": "Payments",
-        "notes": "Notes"
+        "notes": "Notes",
+        "attachments": "Documents"
       },
       "footer": {
         "navigation": "Navigation",

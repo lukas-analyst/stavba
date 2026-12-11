@@ -95,6 +95,7 @@ const PAGE_LABEL_MAP: Record<string, string> = {
   contacts: "contacts",
   timeline: "timeline",
   notes: "notes",
+  documents: "documents",
   management: "management",
   telemetry: "telemetry",
   admin: "admin",

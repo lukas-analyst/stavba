@@ -2610,7 +2610,8 @@
         "items": "Költségvetési tételek",
         "contacts": "Kapcsolatok",
         "payments": "Fizetések",
-        "notes": "Jegyzetek"
+        "notes": "Jegyzetek",
+        "attachments": "Dokumentumok"
       },
       "footer": {
         "navigation": "Navigáció",

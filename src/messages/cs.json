@@ -2611,7 +2611,8 @@
         "items": "Položky rozpočtu",
         "contacts": "Kontakty",
         "payments": "Platby",
-        "notes": "Poznámky"
+        "notes": "Poznámky",
+        "attachments": "Dokumenty"
       },
       "footer": {
         "navigation": "Navigace",

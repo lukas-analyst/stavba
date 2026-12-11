@@ -2610,7 +2610,8 @@
         "items": "Voci di budget",
         "contacts": "Contatti",
         "payments": "Pagamenti",
-        "notes": "Note"
+        "notes": "Note",
+        "attachments": "Documenti"
       },
       "footer": {
         "navigation": "Navigazione",

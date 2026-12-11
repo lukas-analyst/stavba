@@ -2610,7 +2610,8 @@
         "items": "Hạng mục ngân sách",
         "contacts": "Liên hệ",
         "payments": "Thanh toán",
-        "notes": "Ghi chú"
+        "notes": "Ghi chú",
+        "attachments": "Tài liệu"
       },
       "footer": {
         "navigation": "Điều hướng",

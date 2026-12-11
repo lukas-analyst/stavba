@@ -2610,7 +2610,8 @@
         "items": "Pozycje budżetu",
         "contacts": "Kontakty",
         "payments": "Płatności",
-        "notes": "Notatki"
+        "notes": "Notatki",
+        "attachments": "Dokumenty"
       },
       "footer": {
         "navigation": "Nawigacja",
