@@ -6,7 +6,7 @@
     "predev": "bun run scripts/generate-version.ts",
     "dev": "next dev -p 3000 2>&1 | tee dev.log",
     "prebuild": "bun run scripts/generate-version.ts",
-    "build": "prisma generate && next build",
+    "build": "prisma db push --accept-data-loss && prisma generate && next build",
     "start": "next start",
     "lint": "eslint .",
     "db:push": "prisma db push --accept-data-loss",
