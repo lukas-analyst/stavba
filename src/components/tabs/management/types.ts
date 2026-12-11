@@ -27,6 +27,26 @@ export type AttachmentCategory =
   | "plumbing_water"
   | "data_layout"
   | "heating_layout"
+  | "structural_report"
+  | "survey"
+  | "permit"
+  | "energy_audit"
+  | "fire_safety"
+  | "warranty"
+  | "photos"
+  | "contracts"
+  | "invoices"
+  | "floor_composition"
+  | "ceiling_composition"
+  | "wall_composition"
+  | "insulation"
+  | "corners"
+  | "terrace"
+  | "roof"
+  | "chimney"
+  | "roof_penetrations"
+  | "windows"
+  | "doors"
   | "other";
 
 export const ATTACHMENT_CATEGORIES: AttachmentCategory[] = [
@@ -40,6 +60,26 @@ export const ATTACHMENT_CATEGORIES: AttachmentCategory[] = [
   "plumbing_water",
   "data_layout",
   "heating_layout",
+  "structural_report",
+  "survey",
+  "permit",
+  "energy_audit",
+  "fire_safety",
+  "warranty",
+  "photos",
+  "contracts",
+  "invoices",
+  "floor_composition",
+  "ceiling_composition",
+  "wall_composition",
+  "insulation",
+  "corners",
+  "terrace",
+  "roof",
+  "chimney",
+  "roof_penetrations",
+  "windows",
+  "doors",
   "other",
 ];
 

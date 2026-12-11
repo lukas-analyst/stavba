@@ -61,6 +61,26 @@
         "plumbing_water": "Idraulica",
         "data_layout": "Cablaggio dati",
         "heating_layout": "Riscaldamento",
+        "structural_report": "Relazione strutturale",
+        "survey": "Rilievo topografico",
+        "permit": "Permesso di costruire",
+        "energy_audit": "Audit energetico",
+        "fire_safety": "Sicurezza antincendio",
+        "warranty": "Documenti di garanzia",
+        "photos": "Documentazione fotografica",
+        "contracts": "Contratti",
+        "invoices": "Fatture e documenti di trasporto",
+        "floor_composition": "Composizione del pavimento",
+        "ceiling_composition": "Composizione del soffitto",
+        "wall_composition": "Composizione del muro",
+        "insulation": "Isolamento",
+        "corners": "Angoli",
+        "terrace": "Terrazza",
+        "roof": "Tetto",
+        "chimney": "Camino",
+        "roof_penetrations": "Passaggi tetto",
+        "windows": "Finestre",
+        "doors": "Porte",
         "other": "Altro"
       },
       "label": {
@@ -110,7 +130,8 @@
       "notes": "Note",
       "management": "Gestione progetto",
       "telemetry": "Telemetria",
-      "admin": "Amministrazione"
+      "admin": "Amministrazione",
+      "documents": "Documenti"
     }
   },
   "phases": {
@@ -2173,6 +2194,41 @@
         "createError": "Aggiunta del pagamento non riuscita"
       },
       "loadMore": "Mostra altri {count}"
+    },
+    "documents": {
+      "title": "Documenti",
+      "subtitle": "Dettagli tecnici, progetti, contratti e altri allegati del progetto",
+      "search": "Cerca documenti…",
+      "filterAll": "Tutte le categorie",
+      "filterCategory": "Filtra per categoria",
+      "empty": {
+        "title": "Nessun documento",
+        "description": "Aggiungi progetti, contratti, documentazione fotografica e altri allegati.",
+        "noMatch": "Nessun documento corrispondente",
+        "noMatchDescription": "Modifica il filtro o la ricerca e riprova."
+      },
+      "column": {
+        "name": "Nome",
+        "category": "Categoria",
+        "url": "Collegamento",
+        "updated": "Aggiornato",
+        "actions": "Azioni"
+      },
+      "button": {
+        "add": "Aggiungi documento",
+        "open": "Apri",
+        "duplicate": "Duplica"
+      },
+      "confirmDelete": {
+        "title": "Eliminare il documento?",
+        "body": "Vuoi davvero eliminare il documento „{name}\"? Questa azione non può essere annullata.",
+        "confirm": "Elimina",
+        "cancel": "Annulla"
+      },
+      "toasts": {
+        "deleteSuccess": "Documento eliminato",
+        "deleteError": "Eliminazione del documento non riuscita"
+      }
     }
   },
   "components": {

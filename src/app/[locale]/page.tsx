@@ -29,6 +29,7 @@ const VALID_TABS: ReadonlySet<TabId> = new Set<TabId>([
   "contacts",
   "timeline",
   "notes",
+  "documents",
   "management",
   "telemetry",
   "settings",

@@ -44,7 +44,11 @@ export function AttachmentDialog({
 }) {
   const t = useTranslations("common.attachments");
   const tc = useTranslations("common");
-  const isEdit = !!attachment;
+  // `isEdit` requires both a non-null attachment AND a non-empty id.
+  // This lets callers pre-fill the form for a "duplicate" action by
+  // passing `{ ...original, id: "" }` — the dialog renders the pre-filled
+  // values but saves via the create (POST) path instead of PATCH.
+  const isEdit = !!attachment && !!attachment.id;
   const createAttachment = useCreateAttachment(projectId);
   const updateAttachment = useUpdateAttachment(projectId);
 

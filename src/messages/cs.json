@@ -61,6 +61,26 @@
         "plumbing_water": "Vodovodní rozvody",
         "data_layout": "Datové rozvody",
         "heating_layout": "Vytápění",
+        "structural_report": "Statické posouzení",
+        "survey": "Geodetické zaměření",
+        "permit": "Stavební povolení",
+        "energy_audit": "Energetický audit",
+        "fire_safety": "Požární bezpečnost",
+        "warranty": "Záruční listy",
+        "photos": "Fotodokumentace",
+        "contracts": "Smlouvy",
+        "invoices": "Faktury a dodací listy",
+        "floor_composition": "Skladba podlahy",
+        "ceiling_composition": "Skladba stropu",
+        "wall_composition": "Skladba zdiva",
+        "insulation": "Izolace",
+        "corners": "Rohy",
+        "terrace": "Terasa",
+        "roof": "Střecha",
+        "chimney": "Komín",
+        "roof_penetrations": "Prostupy střechou",
+        "windows": "Okna",
+        "doors": "Dveře",
         "other": "Jiné"
       },
       "label": {
@@ -110,7 +130,8 @@
       "notes": "Poznámky",
       "management": "Správa projektu",
       "telemetry": "Telemetrie",
-      "admin": "Administrace"
+      "admin": "Administrace",
+      "documents": "Dokumenty"
     }
   },
   "phases": {
@@ -2174,6 +2195,41 @@
         "createError": "Nepodařilo se přidat platbu"
       },
       "loadMore": "Zobrazit dalších {count}"
+    },
+    "documents": {
+      "title": "Dokumenty",
+      "subtitle": "Technické detaily, plány, smlouvy a další přílohy projektu",
+      "search": "Hledat dokumenty…",
+      "filterAll": "Všechny kategorie",
+      "filterCategory": "Filtrovat podle kategorie",
+      "empty": {
+        "title": "Žádné dokumenty",
+        "description": "Přidejte plány, smlouvy, fotodokumentaci a další přílohy.",
+        "noMatch": "Žádné odpovídající dokumenty",
+        "noMatchDescription": "Upravte filtr nebo vyhledávání a zkuste to znovu."
+      },
+      "column": {
+        "name": "Název",
+        "category": "Kategorie",
+        "url": "Odkaz",
+        "updated": "Aktualizováno",
+        "actions": "Akce"
+      },
+      "button": {
+        "add": "Přidat dokument",
+        "open": "Otevřít",
+        "duplicate": "Duplikovat"
+      },
+      "confirmDelete": {
+        "title": "Smazat dokument?",
+        "body": "Opravdu chcete smazat dokument „{name}\"? Tuto akci nelze vrátit.",
+        "confirm": "Smazat",
+        "cancel": "Zrušit"
+      },
+      "toasts": {
+        "deleteSuccess": "Dokument smazán",
+        "deleteError": "Nepodařilo se smazat dokument"
+      }
     }
   },
   "components": {

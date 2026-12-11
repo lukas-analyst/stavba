@@ -61,6 +61,26 @@
         "plumbing_water": "Vízvezeték elrendezés",
         "data_layout": "Adat elrendezés",
         "heating_layout": "Fűtés elrendezés",
+        "structural_report": "Statikai szakvélemény",
+        "survey": "Földmérési felvétel",
+        "permit": "Építési engedély",
+        "energy_audit": "Energia audit",
+        "fire_safety": "Tűzbiztonság",
+        "warranty": "Garancia dokumentumok",
+        "photos": "Fotó dokumentáció",
+        "contracts": "Szerződések",
+        "invoices": "Számlák és szállítólevelek",
+        "floor_composition": "Padlóösszetétel",
+        "ceiling_composition": "Mennyezet összetétel",
+        "wall_composition": "Fal összetétel",
+        "insulation": "Szigetelés",
+        "corners": "Sarkok",
+        "terrace": "Terasz",
+        "roof": "Tető",
+        "chimney": "Kémény",
+        "roof_penetrations": "Tetőáttörések",
+        "windows": "Ablakok",
+        "doors": "Ajtók",
         "other": "Egyéb"
       },
       "label": {
@@ -110,7 +130,8 @@
       "notes": "Jegyzetek",
       "management": "Projektkezelés",
       "telemetry": "Telemetria",
-      "admin": "Adminisztráció"
+      "admin": "Adminisztráció",
+      "documents": "Dokumentumok"
     }
   },
   "phases": {
@@ -2173,6 +2194,41 @@
         "createError": "Nem sikerült hozzáadni a fizetést"
       },
       "loadMore": "{count} további megjelenítése"
+    },
+    "documents": {
+      "title": "Dokumentumok",
+      "subtitle": "Műszaki részletek, tervek, szerződések és egyéb projekt-mellékletek",
+      "search": "Dokumentumok keresése…",
+      "filterAll": "Minden kategória",
+      "filterCategory": "Szűrés kategória szerint",
+      "empty": {
+        "title": "Nincsenek dokumentumok",
+        "description": "Adjon hozzá terveket, szerződéseket, fotódokumentációt és egyéb mellékleteket.",
+        "noMatch": "Nincs egyező dokumentum",
+        "noMatchDescription": "Módosítsa a szűrőt vagy a keresést, majd próbálja újra."
+      },
+      "column": {
+        "name": "Név",
+        "category": "Kategória",
+        "url": "Hivatkozás",
+        "updated": "Frissítve",
+        "actions": "Műveletek"
+      },
+      "button": {
+        "add": "Dokumentum hozzáadása",
+        "open": "Megnyitás",
+        "duplicate": "Duplikálás"
+      },
+      "confirmDelete": {
+        "title": "Dokumentum törlése?",
+        "body": "Biztosan törli a(z) „{name}\" dokumentumot? Ez a művelet nem visszavonható.",
+        "confirm": "Törlés",
+        "cancel": "Mégse"
+      },
+      "toasts": {
+        "deleteSuccess": "Dokumentum törölve",
+        "deleteError": "Nem sikerült törölni a dokumentumot"
+      }
     }
   },
   "components": {

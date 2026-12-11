@@ -11,6 +11,7 @@ import {
   Settings,
   Activity,
   Briefcase,
+  FolderOpen,
 } from "lucide-react";
 import type { TabId } from "@/lib/store";
 import { useTranslations } from "next-intl";
@@ -60,6 +61,7 @@ export const NAV_ITEMS: NavItem[] = [
   { id: "contacts", labelKey: "contacts", icon: Users, section: "organization" },
   { id: "timeline", labelKey: "timeline", icon: CalendarRange, section: "organization" },
   { id: "notes", labelKey: "notes", icon: FileText, section: "organization" },
+  { id: "documents", labelKey: "documents", icon: FolderOpen, section: "organization" },
   { id: "management", labelKey: "management", icon: Settings, section: "main", minRole: "editor" },
   { id: "telemetry", labelKey: "telemetry", icon: Activity, section: "organization", minRole: "admin" },
 ];
@@ -87,6 +89,7 @@ export const GUEST_VISIBLE_TABS: ReadonlySet<TabId> = new Set<TabId>([
   "time",
   "contacts",
   "timeline",
+  "documents",
 ]);
 
 // Section metadata (id + i18n key + order) — used for rendering section headings.

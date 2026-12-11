@@ -41,6 +41,10 @@ const NotesTab = dynamic(() => import("@/components/tabs/notes-tab").then(m => m
   ssr: false,
   loading: () => <TabSkeleton />,
 });
+const DocumentsTab = dynamic(() => import("@/components/tabs/documents-tab").then(m => m.DocumentsTab), {
+  ssr: false,
+  loading: () => <TabSkeleton />,
+});
 const ProjectManagementTab = dynamic(() => import("@/components/tabs/project-management-tab").then(m => m.ProjectManagementTab), {
   ssr: false,
   loading: () => <TabSkeleton />,
@@ -214,6 +218,7 @@ export function ProjectDetail({ project }: { project: Project }) {
         {activeTab === "contacts" && <ContactsTab projectId={project.id} />}
         {activeTab === "timeline" && <TimelineTab projectId={project.id} />}
         {activeTab === "notes" && <NotesTab projectId={project.id} />}
+        {activeTab === "documents" && <DocumentsTab projectId={project.id} />}
         {activeTab === "management" && <ProjectManagementTab projectId={project.id} />}
         {activeTab === "telemetry" && <TelemetryTab projectId={project.id} />}
         {activeTab === "admin" && <AdminTab />}

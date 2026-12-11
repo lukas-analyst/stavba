@@ -2,7 +2,7 @@
 
 import { useState } from "react";
 import { useTranslations, useLocale } from "next-intl";
-import { Plus, Pencil, Trash2, Loader2, Paperclip, Compass, FileText, MapPin, UtensilsCrossed, Bath, Zap, Pipette, Droplets, Network, Thermometer, ExternalLink } from "lucide-react";
+import { Plus, Pencil, Trash2, Loader2, Paperclip, Compass, FileText, MapPin, UtensilsCrossed, Bath, Zap, Pipette, Droplets, Network, Thermometer, ExternalLink, Building2, FileCheck, Gauge, Flame, ShieldCheck, Camera, FileSignature, Receipt, Layers, SquareStack, BrickWall, Shield, CornerDownRight, Sun, Home, Wind, CircleDot, RectangleHorizontal, DoorOpen } from "lucide-react";
 import { Card, CardContent, CardHeader, CardTitle, CardDescription } from "@/components/ui/card";
 import { Button } from "@/components/ui/button";
 import {
@@ -37,6 +37,26 @@ const CATEGORY_ICONS: Record<string, typeof Paperclip> = {
   plumbing_water: Droplets,
   data_layout: Network,
   heating_layout: Thermometer,
+  structural_report: Building2,
+  survey: MapPin,
+  permit: FileCheck,
+  energy_audit: Gauge,
+  fire_safety: Flame,
+  warranty: ShieldCheck,
+  photos: Camera,
+  contracts: FileSignature,
+  invoices: Receipt,
+  floor_composition: Layers,
+  ceiling_composition: SquareStack,
+  wall_composition: BrickWall,
+  insulation: Shield,
+  corners: CornerDownRight,
+  terrace: Sun,
+  roof: Home,
+  chimney: Wind,
+  roof_penetrations: CircleDot,
+  windows: RectangleHorizontal,
+  doors: DoorOpen,
   other: Paperclip,
 };
 

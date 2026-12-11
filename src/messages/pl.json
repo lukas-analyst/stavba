@@ -61,6 +61,26 @@
         "plumbing_water": "Instalacja wodociągowa",
         "data_layout": "Instalacja danych",
         "heating_layout": "Instalacja grzewcza",
+        "structural_report": "Ocena statyczna",
+        "survey": "Geodezja",
+        "permit": "Pozwolenie na budowę",
+        "energy_audit": "Audyt energetyczny",
+        "fire_safety": "Bezpieczeństwo pożarowe",
+        "warranty": "Dokumenty gwarancyjne",
+        "photos": "Dokumentacja fotograficzna",
+        "contracts": "Umowy",
+        "invoices": "Faktury i dokumenty dostawy",
+        "floor_composition": "Skład podłogi",
+        "ceiling_composition": "Skład sufitu",
+        "wall_composition": "Skład muru",
+        "insulation": "Izolacja",
+        "corners": "Rogi",
+        "terrace": "Taras",
+        "roof": "Dach",
+        "chimney": "Komin",
+        "roof_penetrations": "Przejścia dachowe",
+        "windows": "Okna",
+        "doors": "Drzwi",
         "other": "Inne"
       },
       "label": {
@@ -110,7 +130,8 @@
       "notes": "Notatki",
       "management": "Zarządzanie projektem",
       "telemetry": "Telemetria",
-      "admin": "Administracja"
+      "admin": "Administracja",
+      "documents": "Dokumenty"
     }
   },
   "phases": {
@@ -2173,6 +2194,41 @@
         "createError": "Nie udało się dodać płatności"
       },
       "loadMore": "Pokaż {count} więcej"
+    },
+    "documents": {
+      "title": "Dokumenty",
+      "subtitle": "Szczegóły techniczne, plany, umowy i inne załączniki projektu",
+      "search": "Szukaj dokumentów…",
+      "filterAll": "Wszystkie kategorie",
+      "filterCategory": "Filtruj według kategorii",
+      "empty": {
+        "title": "Brak dokumentów",
+        "description": "Dodaj plany, umowy, dokumentację zdjęciową i inne załączniki.",
+        "noMatch": "Brak pasujących dokumentów",
+        "noMatchDescription": "Dostosuj filtr lub wyszukiwanie i spróbuj ponownie."
+      },
+      "column": {
+        "name": "Nazwa",
+        "category": "Kategoria",
+        "url": "Link",
+        "updated": "Zaktualizowano",
+        "actions": "Akcje"
+      },
+      "button": {
+        "add": "Dodaj dokument",
+        "open": "Otwórz",
+        "duplicate": "Duplikuj"
+      },
+      "confirmDelete": {
+        "title": "Usunąć dokument?",
+        "body": "Czy na pewno chcesz usunąć dokument „{name}\"? Tej akcji nie można cofnąć.",
+        "confirm": "Usuń",
+        "cancel": "Anuluj"
+      },
+      "toasts": {
+        "deleteSuccess": "Dokument usunięty",
+        "deleteError": "Nie udało się usunąć dokumentu"
+      }
     }
   },
   "components": {

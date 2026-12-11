@@ -61,6 +61,26 @@
         "plumbing_water": "Water plumbing",
         "data_layout": "Data layout",
         "heating_layout": "Heating layout",
+        "structural_report": "Structural report",
+        "survey": "Survey",
+        "permit": "Building permit",
+        "energy_audit": "Energy audit",
+        "fire_safety": "Fire safety",
+        "warranty": "Warranty documents",
+        "photos": "Photo documentation",
+        "contracts": "Contracts",
+        "invoices": "Invoices and delivery notes",
+        "floor_composition": "Floor composition",
+        "ceiling_composition": "Ceiling composition",
+        "wall_composition": "Wall composition",
+        "insulation": "Insulation",
+        "corners": "Corners",
+        "terrace": "Terrace",
+        "roof": "Roof",
+        "chimney": "Chimney",
+        "roof_penetrations": "Roof penetrations",
+        "windows": "Windows",
+        "doors": "Doors",
         "other": "Other"
       },
       "label": {
@@ -110,7 +130,8 @@
       "notes": "Notes",
       "management": "Project management",
       "telemetry": "Telemetry",
-      "admin": "Administration"
+      "admin": "Administration",
+      "documents": "Documents"
     }
   },
   "phases": {
@@ -2174,6 +2195,41 @@
         "createError": "Failed to add payment"
       },
       "loadMore": "Show {count} more"
+    },
+    "documents": {
+      "title": "Documents",
+      "subtitle": "Technical details, plans, contracts and other project attachments",
+      "search": "Search documents…",
+      "filterAll": "All categories",
+      "filterCategory": "Filter by category",
+      "empty": {
+        "title": "No documents",
+        "description": "Add plans, contracts, photo documentation and other attachments.",
+        "noMatch": "No matching documents",
+        "noMatchDescription": "Adjust the filter or search and try again."
+      },
+      "column": {
+        "name": "Name",
+        "category": "Category",
+        "url": "Link",
+        "updated": "Updated",
+        "actions": "Actions"
+      },
+      "button": {
+        "add": "Add document",
+        "open": "Open",
+        "duplicate": "Duplicate"
+      },
+      "confirmDelete": {
+        "title": "Delete document?",
+        "body": "Are you sure you want to delete the document \"{name}\"? This action cannot be undone.",
+        "confirm": "Delete",
+        "cancel": "Cancel"
+      },
+      "toasts": {
+        "deleteSuccess": "Document deleted",
+        "deleteError": "Failed to delete document"
+      }
     }
   },
   "components": {

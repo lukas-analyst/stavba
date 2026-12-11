@@ -61,6 +61,26 @@
         "plumbing_water": "Cấp nước",
         "data_layout": "Mạng dữ liệu",
         "heating_layout": "Sưởi",
+        "structural_report": "Báo cáo kết cấu",
+        "survey": "Đo đạc địa chính",
+        "permit": "Giấy phép xây dựng",
+        "energy_audit": "Kiểm toán năng lượng",
+        "fire_safety": "An toàn phòng cháy",
+        "warranty": "Tài liệu bảo hành",
+        "photos": "Tài liệu ảnh",
+        "contracts": "Hợp đồng",
+        "invoices": "Hóa đơn và phiếu giao hàng",
+        "floor_composition": "Cấu tạo sàn",
+        "ceiling_composition": "Cấu tạo trần",
+        "wall_composition": "Cấu tạo tường",
+        "insulation": "Cách nhiệt",
+        "corners": "Góc",
+        "terrace": "Sân thượng",
+        "roof": "Mái nhà",
+        "chimney": "Ống khói",
+        "roof_penetrations": "Lỗ xuyên mái",
+        "windows": "Cửa sổ",
+        "doors": "Cửa đi",
         "other": "Khác"
       },
       "label": {
@@ -110,7 +130,8 @@
       "notes": "Ghi chú",
       "management": "Quản lý dự án",
       "telemetry": "Telemetry",
-      "admin": "Quản trị"
+      "admin": "Quản trị",
+      "documents": "Tài liệu"
     }
   },
   "phases": {
@@ -2173,6 +2194,41 @@
         "createError": "Không thể thêm thanh toán"
       },
       "loadMore": "Hiển thị thêm {count}"
+    },
+    "documents": {
+      "title": "Tài liệu",
+      "subtitle": "Chi tiết kỹ thuật, bản vẽ, hợp đồng và các tệp đính kèm khác của dự án",
+      "search": "Tìm tài liệu…",
+      "filterAll": "Tất cả danh mục",
+      "filterCategory": "Lọc theo danh mục",
+      "empty": {
+        "title": "Chưa có tài liệu",
+        "description": "Thêm bản vẽ, hợp đồng, tài liệu hình ảnh và các tệp đính kèm khác.",
+        "noMatch": "Không có tài liệu phù hợp",
+        "noMatchDescription": "Điều chỉnh bộ lọc hoặc tìm kiếm và thử lại."
+      },
+      "column": {
+        "name": "Tên",
+        "category": "Danh mục",
+        "url": "Liên kết",
+        "updated": "Cập nhật",
+        "actions": "Thao tác"
+      },
+      "button": {
+        "add": "Thêm tài liệu",
+        "open": "Mở",
+        "duplicate": "Nhân bản"
+      },
+      "confirmDelete": {
+        "title": "Xóa tài liệu?",
+        "body": "Bạn có chắc muốn xóa tài liệu \"{name}\"? Hành động này không thể hoàn tác.",
+        "confirm": "Xóa",
+        "cancel": "Hủy"
+      },
+      "toasts": {
+        "deleteSuccess": "Đã xóa tài liệu",
+        "deleteError": "Không thể xóa tài liệu"
+      }
     }
   },
   "components": {

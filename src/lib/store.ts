@@ -11,6 +11,7 @@ export type TabId =
   | "contacts"
   | "timeline"
   | "notes"
+  | "documents"
   | "management"
   | "telemetry"
   | "settings"
