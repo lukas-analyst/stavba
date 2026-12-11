@@ -85,6 +85,7 @@
       },
       "label": {
         "category": "Kategorie",
+        "type": "Typ",
         "name": "Název",
         "url": "URL odkaz",
         "date": "Datum",
@@ -111,6 +112,14 @@
       },
       "button": {
         "createCategory": "Vytvořit novou kategorii"
+      },
+      "types": {
+        "technical": "Technický",
+        "visual": "Vizuální",
+        "project": "Projektový",
+        "contractual": "Smluvní",
+        "organizational": "Organizační",
+        "other": "Jiné"
       }
     },
     "invitations": {
@@ -2212,6 +2221,7 @@
       "search": "Hledat dokumenty…",
       "filterAll": "Všechny kategorie",
       "filterCategory": "Filtrovat podle kategorie",
+      "filterType": "Filtrovat podle typu",
       "empty": {
         "title": "Žádné dokumenty",
         "description": "Přidejte plány, smlouvy, fotodokumentaci a další přílohy.",
@@ -2221,6 +2231,7 @@
       "column": {
         "name": "Název",
         "category": "Kategorie",
+        "type": "Typ",
         "url": "Odkaz",
         "updated": "Aktualizováno",
         "actions": "Akce"

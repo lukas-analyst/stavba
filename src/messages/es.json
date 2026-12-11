@@ -85,6 +85,7 @@
       },
       "label": {
         "category": "Categoría",
+        "type": "Tipo",
         "name": "Nombre",
         "url": "URL",
         "date": "Fecha",
@@ -111,6 +112,14 @@
       },
       "button": {
         "createCategory": "Crear nueva categoría"
+      },
+      "types": {
+        "technical": "Técnico",
+        "visual": "Visual",
+        "project": "Proyecto",
+        "contractual": "Contractual",
+        "organizational": "Organizativo",
+        "other": "Otro"
       }
     },
     "invitations": {
@@ -2211,6 +2220,7 @@
       "search": "Buscar documentos…",
       "filterAll": "Todas las categorías",
       "filterCategory": "Filtrar por categoría",
+      "filterType": "Filtrar por tipo",
       "empty": {
         "title": "Sin documentos",
         "description": "Añada planos, contratos, documentación fotográfica y otros adjuntos.",
@@ -2220,6 +2230,7 @@
       "column": {
         "name": "Nombre",
         "category": "Categoría",
+        "type": "Tipo",
         "url": "Enlace",
         "updated": "Actualizado",
         "actions": "Acciones"

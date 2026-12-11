@@ -85,6 +85,7 @@
       },
       "label": {
         "category": "Categoria",
+        "type": "Tipo",
         "name": "Nome",
         "url": "URL",
         "date": "Data",
@@ -111,6 +112,14 @@
       },
       "button": {
         "createCategory": "Crea nuova categoria"
+      },
+      "types": {
+        "technical": "Tecnico",
+        "visual": "Visivo",
+        "project": "Progetto",
+        "contractual": "Contrattuale",
+        "organizational": "Organizzativo",
+        "other": "Altro"
       }
     },
     "invitations": {
@@ -2211,6 +2220,7 @@
       "search": "Cerca documenti…",
       "filterAll": "Tutte le categorie",
       "filterCategory": "Filtra per categoria",
+      "filterType": "Filtra per tipo",
       "empty": {
         "title": "Nessun documento",
         "description": "Aggiungi progetti, contratti, documentazione fotografica e altri allegati.",
@@ -2220,6 +2230,7 @@
       "column": {
         "name": "Nome",
         "category": "Categoria",
+        "type": "Tipo",
         "url": "Collegamento",
         "updated": "Aggiornato",
         "actions": "Azioni"

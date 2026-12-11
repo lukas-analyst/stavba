@@ -85,6 +85,7 @@
       },
       "label": {
         "category": "Category",
+        "type": "Typ",
         "name": "Name",
         "url": "URL link",
         "date": "Date",
@@ -111,6 +112,14 @@
       },
       "button": {
         "createCategory": "Create new category"
+      },
+      "types": {
+        "technical": "Technical",
+        "visual": "Visual",
+        "project": "Project",
+        "contractual": "Contractual",
+        "organizational": "Organizational",
+        "other": "Other"
       }
     },
     "invitations": {
@@ -2212,6 +2221,7 @@
       "search": "Search documents…",
       "filterAll": "All categories",
       "filterCategory": "Filter by category",
+      "filterType": "Filter by type",
       "empty": {
         "title": "No documents",
         "description": "Add plans, contracts, photo documentation and other attachments.",
@@ -2221,6 +2231,7 @@
       "column": {
         "name": "Name",
         "category": "Category",
+        "type": "Typ",
         "url": "Link",
         "updated": "Updated",
         "actions": "Actions"

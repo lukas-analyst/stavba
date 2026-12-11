@@ -1372,6 +1372,7 @@ export type ProjectAttachment = {
   id: string;
   projectId: string;
   category: string;
+  type: string;
   label: string;
   url: string;
   version: number;
@@ -1399,7 +1400,7 @@ export function useCreateAttachment(projectId: string) {
   const qc = useQueryClient();
   return useMutation({
     onSettled: () => qc.invalidateQueries({ queryKey: ["attachments", projectId] }),
-    mutationFn: async (data: { category: string; label: string; url: string }) => {
+    mutationFn: async (data: { category: string; type?: string; label: string; url: string }) => {
       const res = await fetch(`/api/projects/${projectId}/attachments`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -1418,7 +1419,7 @@ export function useUpdateAttachment(projectId: string) {
   const qc = useQueryClient();
   return useMutation({
     onSettled: () => qc.invalidateQueries({ queryKey: ["attachments", projectId] }),
-    mutationFn: async ({ id, data }: { id: string; data: Partial<{ label: string; category: string; url: string; sortOrder: number }> }) => {
+    mutationFn: async ({ id, data }: { id: string; data: Partial<{ label: string; category: string; type: string; url: string; sortOrder: number }> }) => {
       const res = await fetch(`/api/attachments/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },

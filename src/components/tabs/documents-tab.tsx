@@ -91,7 +91,10 @@ import { useAppStore } from "@/lib/store";
 import { AttachmentDialog } from "@/components/tabs/management/attachment-dialog";
 import {
   ATTACHMENT_CATEGORIES,
+  ATTACHMENT_TYPES,
+  ATTACHMENT_TYPE_COLORS,
   type AttachmentCategory,
+  type AttachmentType,
 } from "@/components/tabs/management/types";
 
 // =====================================================================
@@ -150,7 +153,7 @@ const CATEGORY_ICONS: Record<string, typeof Paperclip> = {
 // and the raw string (user-created / custom category).
 const KNOWN_CATEGORY_SET: Set<string> = new Set(ATTACHMENT_CATEGORIES);
 
-type SortKey = "name" | "category" | "updated";
+type SortKey = "name" | "category" | "type" | "updated";
 type SortDir = "asc" | "desc";
 
 // Dialog "intent" — drives what AttachmentDialog renders:
@@ -163,6 +166,7 @@ export function DocumentsTab({ projectId }: { projectId: string }) {
   const t = useTranslations("tabs.documents");
   const tc = useTranslations("common");
   const tCategories = useTranslations("common.attachments.categories");
+  const tTypes = useTranslations("common.attachments.types");
   const locale = useLocale() as Locale;
   const bcp47 = toBcp47(locale);
 
@@ -180,6 +184,11 @@ export function DocumentsTab({ projectId }: { projectId: string }) {
   // Toolbar state
   const [search, setSearch] = useState("");
   const debouncedSearch = useDebouncedValue(search, 250);
+  // Two independent filters that work together (AND logic):
+  //   - typeFilter     : one of ATTACHMENT_TYPES + "all"
+  //   - categoryFilter : one of ATTACHMENT_CATEGORIES + "all"
+  // Both default to "all" so the table shows everything on first render.
+  const [typeFilter, setTypeFilter] = useState<string>("all");
   const [categoryFilter, setCategoryFilter] = useState<string>("all");
   const [sortKey, setSortKey] = useState<SortKey>("updated");
   const [sortDir, setSortDir] = useState<SortDir>("desc");
@@ -210,15 +219,29 @@ export function DocumentsTab({ projectId }: { projectId: string }) {
     return category;
   };
 
+  // Type label helper — translates the type id via the shared
+  // `common.attachments.types.*` namespace. Falls back to the raw id
+  // for any unknown value (defensive: a stale attachment from the DB
+  // could have a type that was removed in a future migration).
+  const typeLabel = (typeId: string): string => {
+    if ((ATTACHMENT_TYPES as readonly string[]).includes(typeId)) {
+      return tTypes(typeId as AttachmentType);
+    }
+    return typeId || "other";
+  };
+
   // Filter + sort pipeline
   const filtered = useMemo(() => {
     const arr = (attachments ?? []).filter((att) => {
+      // AND logic: both filters must match (or be "all")
+      if (typeFilter !== "all" && att.type !== typeFilter) return false;
       if (categoryFilter !== "all" && att.category !== categoryFilter) return false;
       if (debouncedSearch.trim()) {
         const q = debouncedSearch.toLowerCase();
         const catLabel = categoryLabel(att.category).toLowerCase();
+        const tLabel = typeLabel(att.type).toLowerCase();
         const text =
-          `${att.label} ${att.category} ${catLabel} ${att.url}`.toLowerCase();
+          `${att.label} ${att.category} ${catLabel} ${att.type} ${tLabel} ${att.url}`.toLowerCase();
         if (!text.includes(q)) return false;
       }
       return true;
@@ -236,6 +259,9 @@ export function DocumentsTab({ projectId }: { projectId: string }) {
             bcp47,
           );
           break;
+        case "type":
+          cmp = typeLabel(a.type).localeCompare(typeLabel(b.type), bcp47);
+          break;
         case "updated":
         default:
           cmp =
@@ -246,7 +272,7 @@ export function DocumentsTab({ projectId }: { projectId: string }) {
     });
 
     return arr;
-  }, [attachments, debouncedSearch, categoryFilter, sortKey, sortDir, bcp47]);
+  }, [attachments, debouncedSearch, typeFilter, categoryFilter, sortKey, sortDir, bcp47]);
 
   // Toggle sort: clicking a header either flips the direction of the
   // current sort key, or sets a new sort key with a sensible default
@@ -298,6 +324,16 @@ export function DocumentsTab({ projectId }: { projectId: string }) {
   };
 
   if (isError) return <QueryError onRetry={() => refetch()} />;
+
+  // SearchableSelect options for the type filter:
+  // "All" first, then every ATTACHMENT_TYPES (translated).
+  const typeOptions = [
+    { value: "all", label: t("filterAll") },
+    ...ATTACHMENT_TYPES.map((typeId) => ({
+      value: typeId,
+      label: tTypes(typeId),
+    })),
+  ];
 
   // SearchableSelect options for the category filter:
   // "All" first, then every known built-in category (translated).
@@ -357,7 +393,7 @@ export function DocumentsTab({ projectId }: { projectId: string }) {
 
   return (
     <div id="documents-root" className="space-y-4">
-      {/* Toolbar: search input (left) + category filter (center) + Add button (right) */}
+      {/* Toolbar: search input (left) + type filter + category filter + Add button (right) */}
       <div
         id="documents-toolbar"
         className="flex flex-wrap items-center gap-2"
@@ -370,6 +406,17 @@ export function DocumentsTab({ projectId }: { projectId: string }) {
             placeholder={t("search")}
             aria-label={t("search")}
             className="h-9 rounded-full pl-8"
+          />
+        </div>
+        {/* Type filter — coexists with the category filter (AND logic). */}
+        <div className="w-full sm:w-44">
+          <SearchableSelect
+            options={typeOptions}
+            value={typeFilter}
+            onChange={setTypeFilter}
+            placeholder={t("filterAll")}
+            searchPlaceholder={t("filterType")}
+            id="documents-type-filter"
           />
         </div>
         <div className="w-full sm:w-56">
@@ -420,13 +467,14 @@ export function DocumentsTab({ projectId }: { projectId: string }) {
         />
       ) : (
         <div className="overflow-x-auto scrollbar-thin rounded-lg border border-outline-variant bg-card">
-          <Table className="min-w-[800px]">
+          <Table className="min-w-[880px]">
             <TableHeader>
               <TableRow className="bg-surface-container-high">
                 {/* Icon column — no label */}
                 <TableHead className="w-12 type-label-sm uppercase text-on-surface-variant"></TableHead>
                 <SortHeader k="name" label={t("column.name")} />
                 <SortHeader k="category" label={t("column.category")} />
+                <SortHeader k="type" label={t("column.type")} />
                 <TableHead className="type-label-sm uppercase text-on-surface-variant">
                   {t("column.url")}
                 </TableHead>
@@ -471,6 +519,21 @@ export function DocumentsTab({ projectId }: { projectId: string }) {
                         className="type-label-sm font-normal"
                       >
                         {categoryLabel(att.category)}
+                      </Badge>
+                    </TableCell>
+                    {/* Type — colored badge using ATTACHMENT_TYPE_COLORS. Falls
+                        back to the "other" color for any unknown type id
+                        (defensive: a stale DB row could have a removed type). */}
+                    <TableCell className="py-2.5 whitespace-nowrap">
+                      <Badge
+                        variant="outline"
+                        className={cn(
+                          "type-label-sm border-transparent font-medium",
+                          ATTACHMENT_TYPE_COLORS[att.type] ??
+                            ATTACHMENT_TYPE_COLORS.other,
+                        )}
+                      >
+                        {typeLabel(att.type)}
                       </Badge>
                     </TableCell>
                     {/* URL */}

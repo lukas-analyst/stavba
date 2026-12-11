@@ -85,6 +85,7 @@
       },
       "label": {
         "category": "Danh mục",
+        "type": "Loại",
         "name": "Tên",
         "url": "URL",
         "date": "Ngày",
@@ -111,6 +112,14 @@
       },
       "button": {
         "createCategory": "Tạo danh mục mới"
+      },
+      "types": {
+        "technical": "Kỹ thuật",
+        "visual": "Hình ảnh",
+        "project": "Dự án",
+        "contractual": "Hợp đồng",
+        "organizational": "Tổ chức",
+        "other": "Khác"
       }
     },
     "invitations": {
@@ -2211,6 +2220,7 @@
       "search": "Tìm tài liệu…",
       "filterAll": "Tất cả danh mục",
       "filterCategory": "Lọc theo danh mục",
+      "filterType": "Lọc theo loại",
       "empty": {
         "title": "Chưa có tài liệu",
         "description": "Thêm bản vẽ, hợp đồng, tài liệu hình ảnh và các tệp đính kèm khác.",
@@ -2220,6 +2230,7 @@
       "column": {
         "name": "Tên",
         "category": "Danh mục",
+        "type": "Loại",
         "url": "Liên kết",
         "updated": "Cập nhật",
         "actions": "Thao tác"

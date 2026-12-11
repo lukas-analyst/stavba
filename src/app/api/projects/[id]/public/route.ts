@@ -246,6 +246,7 @@ async function handlePublicProject(project: {
     select: {
       id: true,
       category: true,
+      type: true,
       label: true,
       url: true,
       version: true,

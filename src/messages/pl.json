@@ -85,6 +85,7 @@
       },
       "label": {
         "category": "Kategoria",
+        "type": "Typ",
         "name": "Nazwa",
         "url": "URL",
         "date": "Data",
@@ -111,6 +112,14 @@
       },
       "button": {
         "createCategory": "Utwórz nową kategorię"
+      },
+      "types": {
+        "technical": "Techniczny",
+        "visual": "Wizualny",
+        "project": "Projektowy",
+        "contractual": "Umowny",
+        "organizational": "Organizacyjny",
+        "other": "Inny"
       }
     },
     "invitations": {
@@ -2211,6 +2220,7 @@
       "search": "Szukaj dokumentów…",
       "filterAll": "Wszystkie kategorie",
       "filterCategory": "Filtruj według kategorii",
+      "filterType": "Filtruj według typu",
       "empty": {
         "title": "Brak dokumentów",
         "description": "Dodaj plany, umowy, dokumentację zdjęciową i inne załączniki.",
@@ -2220,6 +2230,7 @@
       "column": {
         "name": "Nazwa",
         "category": "Kategoria",
+        "type": "Typ",
         "url": "Link",
         "updated": "Zaktualizowano",
         "actions": "Akcje"

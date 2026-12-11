@@ -179,6 +179,7 @@ export async function GET(request: Request) {
           projectId: true,
           label: true,
           category: true,
+          type: true,
           url: true,
           updatedAt: true,
         },

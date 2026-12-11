@@ -84,6 +84,81 @@ export const ATTACHMENT_CATEGORIES: AttachmentCategory[] = [
 ];
 
 // ------------------------------------------------------------
+// Attachment types (classification above category)
+// ------------------------------------------------------------
+// A `type` is a higher-level grouping of attachments — e.g. all
+// structural details fall under "technical", all photos under
+// "visual", all contracts under "contractual". The type is auto-
+// filled when the user picks a category (see CATEGORY_TYPE_MAP)
+// but can still be changed manually in the dialog.
+
+export type AttachmentType =
+  | "technical"
+  | "visual"
+  | "project"
+  | "contractual"
+  | "organizational"
+  | "other";
+
+export const ATTACHMENT_TYPES: AttachmentType[] = [
+  "technical",
+  "visual",
+  "project",
+  "contractual",
+  "organizational",
+  "other",
+];
+
+// Category → default type mapping. Used by the attachment dialog to
+// auto-fill the type when the user picks (or types) a category. Any
+// custom / unknown category falls back to "other".
+export const CATEGORY_TYPE_MAP: Record<string, AttachmentType> = {
+  structural_report: "project",
+  survey: "project",
+  permit: "project",
+  energy_audit: "project",
+  fire_safety: "project",
+  documentation: "project",
+  study: "visual",
+  map: "organizational",
+  photos: "visual",
+  kitchen_layout: "visual",
+  bathroom_layout: "visual",
+  contracts: "contractual",
+  invoices: "contractual",
+  warranty: "contractual",
+  floor_composition: "technical",
+  ceiling_composition: "technical",
+  wall_composition: "technical",
+  insulation: "technical",
+  corners: "technical",
+  terrace: "technical",
+  roof: "technical",
+  chimney: "technical",
+  roof_penetrations: "technical",
+  windows: "technical",
+  doors: "technical",
+  electrical_layout: "technical",
+  plumbing_waste: "technical",
+  plumbing_water: "technical",
+  data_layout: "technical",
+  heating_layout: "technical",
+  other: "other",
+};
+
+// Tailwind classes for the colored type badge. Picked so that the
+// badge matches the project's MD3 soft/strong color tokens — used by
+// both the attachment dialog select option and the documents table.
+export const ATTACHMENT_TYPE_COLORS: Record<string, string> = {
+  technical: "bg-info-soft text-info-strong",
+  visual: "bg-success-soft text-success-strong",
+  project: "bg-primary/10 text-primary",
+  contractual: "bg-warning-soft text-warning-strong",
+  organizational: "bg-secondary text-secondary-foreground",
+  other: "bg-muted text-muted-foreground",
+};
+
+// ------------------------------------------------------------
 // Sharing & invitations
 // ------------------------------------------------------------
 

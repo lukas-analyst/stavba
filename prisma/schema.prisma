@@ -919,6 +919,14 @@ model ProjectAttachment {
   /// "electrical_layout", "plumbing_waste", "plumbing_water",
   /// "data_layout", "heating_layout", "other"
   category    String   @default("other")
+  /// Typ přílohy — nadřazená klasifikace:
+  /// "technical" (technické výkresy, skladby, detaily)
+  /// "visual" (fotodokumentace, vizualizace)
+  /// "project" (projektová dokumentace, posudky, povolení)
+  /// "contractual" (smlouvy, faktury, záruky)
+  /// "organizational" (organizační pokyny, harmonogramy)
+  /// "other" (jiné)
+  type        String   @default("other")
   /// Uživatelský název (např. "Rozvržení kuchyně — verze 2")
   label       String
   /// Aktuální URL (nejnovější verze)

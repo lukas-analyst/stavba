@@ -13,7 +13,7 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import { Loader2, History, RotateCcw, Paperclip, ExternalLink, Plus } from "lucide-react";
+import { Loader2, History, RotateCcw, Paperclip, ExternalLink, Plus, Ruler, Camera, FileCheck, FileSignature, ClipboardList } from "lucide-react";
 import {
   useCreateAttachment,
   useUpdateAttachment,
@@ -23,11 +23,35 @@ import {
 import { toast } from "sonner";
 import { SearchableSelect } from "@/components/ui/searchable-select";
 import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from "@/components/ui/select";
+import { cn } from "@/lib/utils";
+import {
   ATTACHMENT_CATEGORIES,
+  ATTACHMENT_TYPES,
+  ATTACHMENT_TYPE_COLORS,
+  CATEGORY_TYPE_MAP,
+  type AttachmentType,
 } from "./types";
 
 // Known categories set — O(1) lookup for distinguishing built-in vs custom.
 const KNOWN_CATEGORY_SET = new Set<string>(ATTACHMENT_CATEGORIES);
+
+// Icon shown next to each type option in the Select dropdown. Mirrors the
+// table specified in the task — keeps the dialog and the (future) docs in
+// sync. Falls back to Paperclip for any unknown type id.
+const TYPE_ICONS: Record<AttachmentType, typeof Ruler> = {
+  technical: Ruler,
+  visual: Camera,
+  project: FileCheck,
+  contractual: FileSignature,
+  organizational: ClipboardList,
+  other: Paperclip,
+};
 
 export function AttachmentDialog({
   projectId,
@@ -55,6 +79,10 @@ export function AttachmentDialog({
   const [category, setCategory] = useState<string>(
     attachment?.category ?? "other",
   );
+  // Type — classification above category (technical / visual / project /
+  // contractual / organizational / other). Auto-filled when the user
+  // picks a category (see `applyCategory`), but still editable.
+  const [type, setType] = useState<string>(attachment?.type ?? "other");
   const [label, setLabel] = useState(attachment?.label ?? "");
   const [url, setUrl] = useState(attachment?.url ?? "");
   const [urlChanged, setUrlChanged] = useState(false);
@@ -102,6 +130,24 @@ export function AttachmentDialog({
     return category; // custom category from existing attachments
   }, [isCustomMode, customCategory, category, t]);
 
+  // Apply a new category value: set state AND auto-fill the type from
+  // CATEGORY_TYPE_MAP. Built-in categories map to their canonical type;
+  // any custom / unknown category falls back to "other". The user can
+  // still override the auto-filled type via the Select below.
+  //
+  // This is invoked from:
+  //   - SearchableSelect.onChange (built-in or existing custom category)
+  //   - "Cancel" button in custom-create mode (resets to "other")
+  //   - customCategory Input onChange (debounced via React state, fires
+  //     on every keystroke — the auto-fill only changes the type when the
+  //     user has actually typed something new, keeping the previous type
+  //     if they clear the input)
+  const applyCategory = (nextCategory: string) => {
+    setCategory(nextCategory);
+    const mapped = CATEGORY_TYPE_MAP[nextCategory] ?? "other";
+    setType(mapped);
+  };
+
   const handleSave = async () => {
     if (!label.trim() || !url.trim()) return;
 
@@ -110,6 +156,12 @@ export function AttachmentDialog({
       ? (customCategory.trim() || category)
       : category;
 
+    // Determine the final type value — falls back to "other" for any
+    // unknown type id (defensive: the Select only ever sets known ids,
+    // but a stale attachment from the DB could have something else).
+    const knownTypes = new Set<string>(ATTACHMENT_TYPES);
+    const finalType = knownTypes.has(type) ? type : "other";
+
     try {
       if (isEdit && attachment) {
         await updateAttachment.mutateAsync({
@@ -117,6 +169,7 @@ export function AttachmentDialog({
           data: {
             label: label.trim(),
             category: finalCategory,
+            type: finalType,
             url: urlChanged ? url.trim() : undefined,
           },
         });
@@ -124,6 +177,7 @@ export function AttachmentDialog({
       } else {
         await createAttachment.mutateAsync({
           category: finalCategory,
+          type: finalType,
           label: label.trim(),
           url: url.trim(),
         });
@@ -171,7 +225,16 @@ export function AttachmentDialog({
                 <Input
                   id="att-category"
                   value={customCategory}
-                  onChange={(e) => setCustomCategory(e.target.value)}
+                  onChange={(e) => {
+                    const v = e.target.value;
+                    setCustomCategory(v);
+                    // Auto-fill type: any custom category the user types
+                    // (that isn't a known built-in id) maps to "other".
+                    // If they happen to type a built-in id verbatim we
+                    // still honor the mapping.
+                    const mapped = CATEGORY_TYPE_MAP[v] ?? "other";
+                    setType(mapped);
+                  }}
                   placeholder={t("placeholder.customCategory")}
                   className="h-9 rounded-md border-outline-variant bg-surface-container-low"
                   autoFocus
@@ -183,7 +246,8 @@ export function AttachmentDialog({
                   onClick={() => {
                     setIsCustomMode(false);
                     setCustomCategory("");
-                    setCategory("other");
+                    // Reset category + type back to the "other" defaults.
+                    applyCategory("other");
                   }}
                 >
                   {tc("cancel")}
@@ -194,7 +258,7 @@ export function AttachmentDialog({
                 <SearchableSelect
                   options={categoryOptions}
                   value={category}
-                  onChange={(v) => setCategory(v)}
+                  onChange={applyCategory}
                   placeholder={t("label.category")}
                   searchPlaceholder={t("search.category")}
                   emptyText={t("empty.category")}
@@ -205,6 +269,8 @@ export function AttachmentDialog({
                   onClick={() => {
                     setIsCustomMode(true);
                     setCustomCategory("");
+                    // Custom categories default to "other" type.
+                    setType("other");
                   }}
                   className="inline-flex items-center gap-1 type-label text-primary hover:underline"
                 >
@@ -213,6 +279,41 @@ export function AttachmentDialog({
                 </button>
               </div>
             )}
+          </div>
+
+          {/* Typ — classification above category (auto-filled, editable) */}
+          <div className="space-y-2">
+            <Label htmlFor="att-type" className="type-label font-medium text-on-surface-variant">
+              {t("label.type")}
+            </Label>
+            <Select value={type} onValueChange={setType}>
+              <SelectTrigger id="att-type" className="h-9 w-full justify-between rounded-md border-outline-variant bg-surface-container-low">
+                {/* SelectValue renders the selected SelectItem's text content
+                    (the colored badge span defined below) inside the trigger.
+                    The placeholder only shows when no value is selected,
+                    which never happens here because `type` defaults to
+                    "other". */}
+                <SelectValue placeholder={t("label.type")} />
+              </SelectTrigger>
+              <SelectContent>
+                {ATTACHMENT_TYPES.map((typeId) => {
+                  const Icon = TYPE_ICONS[typeId];
+                  return (
+                    <SelectItem key={typeId} value={typeId}>
+                      <span
+                        className={cn(
+                          "inline-flex items-center gap-1.5 rounded-md px-2 py-0.5 type-label-sm font-medium",
+                          ATTACHMENT_TYPE_COLORS[typeId],
+                        )}
+                      >
+                        <Icon className="h-3 w-3" />
+                        {t(`types.${typeId}`)}
+                      </span>
+                    </SelectItem>
+                  );
+                })}
+              </SelectContent>
+            </Select>
           </div>
 
           {/* Název */}

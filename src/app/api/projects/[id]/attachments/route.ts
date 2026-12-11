@@ -23,11 +23,13 @@ import {
 // create custom categories. The DB stores it as String, so we accept
 // any non-empty string here.
 const ATTACHMENT_CATEGORY_SCHEMA = z.string().trim().min(1).max(100);
+const ATTACHMENT_TYPE_SCHEMA = z.string().trim().min(1).max(50);
 
 const ATTACHMENT_SELECT = {
   id: true,
   projectId: true,
   category: true,
+  type: true,
   label: true,
   url: true,
   version: true,
@@ -80,6 +82,7 @@ export async function GET(
 
 const createAttachmentBodySchema = z.object({
   category: ATTACHMENT_CATEGORY_SCHEMA.optional(),
+  type: ATTACHMENT_TYPE_SCHEMA.optional(),
   label: nonEmptyString.max(200, { message: "attachment.labelRequired" }),
   url: nonEmptyString.max(2000, { message: "attachment.urlRequired" }),
   sortOrder: z.number().int().optional(),
@@ -103,13 +106,14 @@ export async function POST(
 
     const result = await parseBody(createAttachmentBodySchema, request, t);
     if (!result.success) return result.response;
-    const { category, label, url, sortOrder } = result.data;
+    const { category, type, label, url, sortOrder } = result.data;
 
     // Vytvořit přílohu + v1 záznam v historii verzí (transaction)
     const attachment = await db.projectAttachment.create({
       data: {
         projectId: id,
         category: category ?? "other",
+        type: type ?? "other",
         label: label.trim(),
         url: url.trim(),
         version: 1,
@@ -133,7 +137,7 @@ export async function POST(
       attachment.id,
       "create",
       null,
-      { category, label, url, version: 1 },
+      { category, type, label, url, version: 1 },
     );
 
     return NextResponse.json(attachment, { status: 201 });

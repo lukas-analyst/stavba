@@ -85,6 +85,7 @@
       },
       "label": {
         "category": "Kategória",
+        "type": "Típus",
         "name": "Név",
         "url": "URL",
         "date": "Dátum",
@@ -111,6 +112,14 @@
       },
       "button": {
         "createCategory": "Új kategória létrehozása"
+      },
+      "types": {
+        "technical": "Műszaki",
+        "visual": "Vizuális",
+        "project": "Projekt",
+        "contractual": "Szerződéses",
+        "organizational": "Szervezési",
+        "other": "Egyéb"
       }
     },
     "invitations": {
@@ -2211,6 +2220,7 @@
       "search": "Dokumentumok keresése…",
       "filterAll": "Minden kategória",
       "filterCategory": "Szűrés kategória szerint",
+      "filterType": "Szűrés típus szerint",
       "empty": {
         "title": "Nincsenek dokumentumok",
         "description": "Adjon hozzá terveket, szerződéseket, fotódokumentációt és egyéb mellékleteket.",
@@ -2220,6 +2230,7 @@
       "column": {
         "name": "Név",
         "category": "Kategória",
+        "type": "Típus",
         "url": "Hivatkozás",
         "updated": "Frissítve",
         "actions": "Műveletek"

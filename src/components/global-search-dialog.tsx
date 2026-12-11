@@ -75,6 +75,7 @@ type SearchResult = {
     projectId: string;
     label: string;
     category: string;
+    type: string;
     url: string;
     updatedAt: string;
   }[];
@@ -129,14 +130,25 @@ function GlobalSearchInner({ onOpenChange }: { onOpenChange: (open: boolean) => 
   }, []);
 
   // Flatten results for keyboard navigation
+  //
+  // NOTE: The `type: "<kind>" as const` discriminator is placed AFTER the
+  // spread (`...p` / `...a` / …) for entities that themselves have a `type`
+  // field (contacts, payments, attachments). If we placed it before the
+  // spread — as the original code did — the spread's `type` (e.g. an
+  // attachment's "technical" type) would overwrite the discriminator and
+  // break the `result.type === "contact"` / `"payment"` / `"attachment"`
+  // narrowing in `handleSelect` below, making those rows unclickable.
+  // Projects / items / notes have no `type` field of their own, so the
+  // order doesn't matter for them — we still use the (post-spread) form
+  // for consistency.
   const flatResults = data
     ? [
-        ...data.projects.map((p) => ({ type: "project" as const, ...p })),
-        ...data.items.map((i) => ({ type: "item" as const, ...i })),
-        ...data.contacts.map((c) => ({ type: "contact" as const, ...c })),
-        ...data.payments.map((p) => ({ type: "payment" as const, ...p })),
-        ...data.notes.map((n) => ({ type: "note" as const, ...n })),
-        ...data.attachments.map((a) => ({ type: "attachment" as const, ...a })),
+        ...data.projects.map((p) => ({ ...p, type: "project" as const })),
+        ...data.items.map((i) => ({ ...i, type: "item" as const })),
+        ...data.contacts.map((c) => ({ ...c, type: "contact" as const })),
+        ...data.payments.map((p) => ({ ...p, type: "payment" as const })),
+        ...data.notes.map((n) => ({ ...n, type: "note" as const })),
+        ...data.attachments.map((a) => ({ ...a, type: "attachment" as const })),
       ]
     : [];
 

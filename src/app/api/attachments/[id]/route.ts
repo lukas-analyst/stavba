@@ -19,11 +19,13 @@ import {
 // Category is a free-text string — accepts any non-empty string
 // (built-in categories + custom user-created categories).
 const ATTACHMENT_CATEGORY_SCHEMA = z.string().trim().min(1).max(100);
+const ATTACHMENT_TYPE_SCHEMA = z.string().trim().min(1).max(50);
 
 const ATTACHMENT_SELECT = {
   id: true,
   projectId: true,
   category: true,
+  type: true,
   label: true,
   url: true,
   version: true,
@@ -46,6 +48,7 @@ const ATTACHMENT_SELECT = {
 const patchAttachmentBodySchema = z.object({
   label: nonEmptyString.max(200).optional(),
   category: ATTACHMENT_CATEGORY_SCHEMA.optional(),
+  type: ATTACHMENT_TYPE_SCHEMA.optional(),
   url: nonEmptyString.max(2000).optional(),
   sortOrder: z.number().int().optional(),
 });
@@ -65,7 +68,7 @@ export async function PATCH(
     // Najít existující přílohu (pro projectId + auth)
     const existing = await db.projectAttachment.findUnique({
       where: { id },
-      select: { projectId: true, label: true, category: true, url: true, version: true, sortOrder: true },
+      select: { projectId: true, label: true, category: true, type: true, url: true, version: true, sortOrder: true },
     });
     if (!existing) {
       return NextResponse.json(
@@ -80,11 +83,12 @@ export async function PATCH(
 
     const result = await parseBody(patchAttachmentBodySchema, request, t);
     if (!result.success) return result.response;
-    const { label, category, url, sortOrder } = result.data;
+    const { label, category, type, url, sortOrder } = result.data;
 
     const updateData: Record<string, unknown> = {};
     if (label !== undefined) updateData.label = label.trim();
     if (category !== undefined) updateData.category = category;
+    if (type !== undefined) updateData.type = type;
     if (sortOrder !== undefined) updateData.sortOrder = sortOrder;
 
     // Pokud se mění URL → vytvořit novou verzi (version++)
@@ -138,8 +142,8 @@ export async function PATCH(
       "ProjectAttachment",
       id,
       "update",
-      { label: existing.label, category: existing.category },
-      { label, category },
+      { label: existing.label, category: existing.category, type: existing.type },
+      { label, category, type },
     );
 
     return NextResponse.json(updated);
