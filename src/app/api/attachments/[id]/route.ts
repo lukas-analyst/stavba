@@ -16,19 +16,9 @@ import {
 // DELETE /api/attachments/[id] — smazat přílohu
 // =====================================================================
 
-const ATTACHMENT_CATEGORY_ENUM = z.enum([
-  "study",
-  "documentation",
-  "map",
-  "kitchen_layout",
-  "bathroom_layout",
-  "electrical_layout",
-  "plumbing_waste",
-  "plumbing_water",
-  "data_layout",
-  "heating_layout",
-  "other",
-]);
+// Category is a free-text string — accepts any non-empty string
+// (built-in categories + custom user-created categories).
+const ATTACHMENT_CATEGORY_SCHEMA = z.string().trim().min(1).max(100);
 
 const ATTACHMENT_SELECT = {
   id: true,
@@ -55,7 +45,7 @@ const ATTACHMENT_SELECT = {
 
 const patchAttachmentBodySchema = z.object({
   label: nonEmptyString.max(200).optional(),
-  category: ATTACHMENT_CATEGORY_ENUM.optional(),
+  category: ATTACHMENT_CATEGORY_SCHEMA.optional(),
   url: nonEmptyString.max(2000).optional(),
   sortOrder: z.number().int().optional(),
 });

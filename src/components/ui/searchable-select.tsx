@@ -133,7 +133,7 @@ export function SearchableSelect({
         </Button>
       </PopoverTrigger>
       <PopoverContent
-        className="w-[var(--radix-popover-trigger-width)] min-w-[300px] p-0 flex flex-col max-h-[min(50vh,400px)]"
+        className="w-[var(--radix-popover-trigger-width)] min-w-[300px] p-0 flex flex-col max-h-[min(60vh,450px)] overflow-hidden"
         align="start"
         onOpenAutoFocus={(e) => e.preventDefault()}
         // CRITICAL for mobile scroll inside Vaul Drawer:

@@ -18,19 +18,11 @@ import {
 // POST /api/projects/[id]/attachments — vytvořit novou přílohu
 // =====================================================================
 
-const ATTACHMENT_CATEGORY_ENUM = z.enum([
-  "study",
-  "documentation",
-  "map",
-  "kitchen_layout",
-  "bathroom_layout",
-  "electrical_layout",
-  "plumbing_waste",
-  "plumbing_water",
-  "data_layout",
-  "heating_layout",
-  "other",
-]);
+// Category is a free-text string — built-in categories are defined in
+// the frontend (ATTACHMENT_CATEGORIES in types.ts), but users can also
+// create custom categories. The DB stores it as String, so we accept
+// any non-empty string here.
+const ATTACHMENT_CATEGORY_SCHEMA = z.string().trim().min(1).max(100);
 
 const ATTACHMENT_SELECT = {
   id: true,
@@ -87,7 +79,7 @@ export async function GET(
 }
 
 const createAttachmentBodySchema = z.object({
-  category: ATTACHMENT_CATEGORY_ENUM.optional(),
+  category: ATTACHMENT_CATEGORY_SCHEMA.optional(),
   label: nonEmptyString.max(200, { message: "attachment.labelRequired" }),
   url: nonEmptyString.max(2000, { message: "attachment.urlRequired" }),
   sortOrder: z.number().int().optional(),
