@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useMemo } from "react";
 import { useTranslations } from "next-intl";
 import {
   Dialog,
@@ -13,25 +13,21 @@ import {
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Label } from "@/components/ui/label";
-import {
-  Select,
-  SelectContent,
-  SelectItem,
-  SelectTrigger,
-  SelectValue,
-} from "@/components/ui/select";
-import { Loader2, History, RotateCcw, Paperclip, ExternalLink } from "lucide-react";
+import { Loader2, History, RotateCcw, Paperclip, ExternalLink, Plus } from "lucide-react";
 import {
   useCreateAttachment,
   useUpdateAttachment,
+  useProjectAttachments,
   type ProjectAttachment,
 } from "@/lib/api";
 import { toast } from "sonner";
-import { cn } from "@/lib/utils";
+import { SearchableSelect } from "@/components/ui/searchable-select";
 import {
   ATTACHMENT_CATEGORIES,
-  type AttachmentCategory,
 } from "./types";
+
+// Known categories set — O(1) lookup for distinguishing built-in vs custom.
+const KNOWN_CATEGORY_SET = new Set<string>(ATTACHMENT_CATEGORIES);
 
 export function AttachmentDialog({
   projectId,
@@ -52,15 +48,67 @@ export function AttachmentDialog({
   const createAttachment = useCreateAttachment(projectId);
   const updateAttachment = useUpdateAttachment(projectId);
 
-  const [category, setCategory] = useState<AttachmentCategory>(
-    (attachment?.category as AttachmentCategory) ?? "other",
+  // Fetch existing attachments to extract custom categories used in this project.
+  // Custom categories = categories not in ATTACHMENT_CATEGORIES (user-created).
+  const { data: existingAttachments } = useProjectAttachments(projectId);
+
+  const [category, setCategory] = useState<string>(
+    attachment?.category ?? "other",
   );
   const [label, setLabel] = useState(attachment?.label ?? "");
   const [url, setUrl] = useState(attachment?.url ?? "");
   const [urlChanged, setUrlChanged] = useState(false);
+  // Custom category input — shown when user picks "Create new category"
+  const [customCategory, setCustomCategory] = useState("");
+  const [isCustomMode, setIsCustomMode] = useState(
+    !!attachment?.category && !KNOWN_CATEGORY_SET.has(attachment.category),
+  );
+
+  // Extract custom categories from existing attachments (distinct, not in known set).
+  // These are shown in the SearchableSelect alongside built-in categories.
+  const customCategories = useMemo(() => {
+    if (!existingAttachments) return [];
+    const seen = new Set<string>();
+    const result: string[] = [];
+    for (const att of existingAttachments) {
+      if (att.category && !KNOWN_CATEGORY_SET.has(att.category) && !seen.has(att.category)) {
+        seen.add(att.category);
+        result.push(att.category);
+      }
+    }
+    return result.sort((a, b) => a.localeCompare(b));
+  }, [existingAttachments]);
+
+  // Build the options for SearchableSelect:
+  // 1. Built-in categories (translated)
+  // 2. Custom categories from this project (raw text)
+  // 3. "Create new category" option
+  const categoryOptions = useMemo(() => {
+    const builtIn = ATTACHMENT_CATEGORIES.map((cat) => ({
+      value: cat,
+      label: t(`categories.${cat}`),
+    }));
+    const custom = customCategories.map((cat) => ({
+      value: cat,
+      label: cat,
+    }));
+    return [...builtIn, ...custom];
+  }, [t, customCategories]);
+
+  // Get the display label for the currently selected category
+  const currentCategoryLabel = useMemo(() => {
+    if (isCustomMode) return customCategory || category;
+    if (KNOWN_CATEGORY_SET.has(category)) return t(`categories.${category}`);
+    return category; // custom category from existing attachments
+  }, [isCustomMode, customCategory, category, t]);
 
   const handleSave = async () => {
     if (!label.trim() || !url.trim()) return;
+
+    // Determine the final category value
+    const finalCategory = isCustomMode
+      ? (customCategory.trim() || category)
+      : category;
 
     try {
       if (isEdit && attachment) {
@@ -68,14 +116,14 @@ export function AttachmentDialog({
           id: attachment.id,
           data: {
             label: label.trim(),
-            category,
+            category: finalCategory,
             url: urlChanged ? url.trim() : undefined,
           },
         });
         toast.success(t("toasts.updateSuccess"));
       } else {
         await createAttachment.mutateAsync({
-          category,
+          category: finalCategory,
           label: label.trim(),
           url: url.trim(),
         });
@@ -113,23 +161,58 @@ export function AttachmentDialog({
           </DialogDescription>
         </DialogHeader>
         <div className="space-y-4">
-          {/* Kategorie */}
+          {/* Kategorie — SearchableSelect with built-in + custom + create new */}
           <div className="space-y-2">
             <Label htmlFor="att-category" className="type-label font-medium text-on-surface-variant">
               {t("label.category")}
             </Label>
-            <Select value={category} onValueChange={(v) => setCategory(v as AttachmentCategory)}>
-              <SelectTrigger id="att-category" className="h-9 rounded-md border-outline-variant bg-surface-container-low">
-                <SelectValue />
-              </SelectTrigger>
-              <SelectContent>
-                {ATTACHMENT_CATEGORIES.map((cat) => (
-                  <SelectItem key={cat} value={cat}>
-                    {t(`categories.${cat}`)}
-                  </SelectItem>
-                ))}
-              </SelectContent>
-            </Select>
+            {isCustomMode ? (
+              <div className="flex gap-2">
+                <Input
+                  id="att-category"
+                  value={customCategory}
+                  onChange={(e) => setCustomCategory(e.target.value)}
+                  placeholder={t("placeholder.customCategory")}
+                  className="h-9 rounded-md border-outline-variant bg-surface-container-low"
+                  autoFocus
+                />
+                <Button
+                  variant="outline"
+                  size="sm"
+                  className="h-9 shrink-0 rounded-md"
+                  onClick={() => {
+                    setIsCustomMode(false);
+                    setCustomCategory("");
+                    setCategory("other");
+                  }}
+                >
+                  {tc("cancel")}
+                </Button>
+              </div>
+            ) : (
+              <div className="space-y-1.5">
+                <SearchableSelect
+                  options={categoryOptions}
+                  value={category}
+                  onChange={(v) => setCategory(v)}
+                  placeholder={t("label.category")}
+                  searchPlaceholder={t("search.category")}
+                  emptyText={t("empty.category")}
+                  className="h-9"
+                />
+                <button
+                  type="button"
+                  onClick={() => {
+                    setIsCustomMode(true);
+                    setCustomCategory("");
+                  }}
+                  className="inline-flex items-center gap-1 type-label text-primary hover:underline"
+                >
+                  <Plus className="h-3 w-3" />
+                  {t("button.createCategory")}
+                </button>
+              </div>
+            )}
           </div>
 
           {/* Název */}
@@ -211,7 +294,7 @@ export function AttachmentDialog({
           <Button variant="outline" onClick={onClose}>{tc("cancel")}</Button>
           <Button
             onClick={handleSave}
-            disabled={isPending || !label.trim() || !url.trim()}
+            disabled={isPending || !label.trim() || !url.trim() || (isCustomMode && !customCategory.trim())}
           >
             {isPending && <Loader2 className="mr-2 h-3.5 w-3.5 animate-spin" />}
             {tc("save")}

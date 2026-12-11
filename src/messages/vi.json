@@ -92,7 +92,8 @@
       },
       "placeholder": {
         "name": "vd. Bố trí bếp — phiên bản 2",
-        "url": "https://drive.google.com/..."
+        "url": "https://drive.google.com/...",
+        "customCategory": "Nhập tên danh mục mới…"
       },
       "toasts": {
         "createSuccess": "Đã thêm tệp đính kèm.",
@@ -101,6 +102,15 @@
         "createError": "Không thể thêm tệp đính kèm. Vui lòng thử lại.",
         "updateError": "Không thể cập nhật tệp đính kèm. Vui lòng thử lại.",
         "deleteError": "Không thể xóa tệp đính kèm. Vui lòng thử lại."
+      },
+      "search": {
+        "category": "Tìm danh mục…"
+      },
+      "empty": {
+        "category": "Không tìm thấy danh mục"
+      },
+      "button": {
+        "createCategory": "Tạo danh mục mới"
       }
     },
     "invitations": {

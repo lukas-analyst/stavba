@@ -92,7 +92,8 @@
       },
       "placeholder": {
         "name": "es. Layout cucina — versione 2",
-        "url": "https://drive.google.com/..."
+        "url": "https://drive.google.com/...",
+        "customCategory": "Inserisci il nome della nuova categoria…"
       },
       "toasts": {
         "createSuccess": "Allegato aggiunto.",
@@ -101,6 +102,15 @@
         "createError": "Impossibile aggiungere l'allegato. Riprova.",
         "updateError": "Impossibile aggiornare l'allegato. Riprova.",
         "deleteError": "Impossibile eliminare l'allegato. Riprova."
+      },
+      "search": {
+        "category": "Cerca categoria…"
+      },
+      "empty": {
+        "category": "Nessuna categoria trovata"
+      },
+      "button": {
+        "createCategory": "Crea nuova categoria"
       }
     },
     "invitations": {

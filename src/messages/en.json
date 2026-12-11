@@ -92,7 +92,8 @@
       },
       "placeholder": {
         "name": "e.g. Kitchen layout — version 2",
-        "url": "https://drive.google.com/..."
+        "url": "https://drive.google.com/...",
+        "customCategory": "Enter new category name…"
       },
       "toasts": {
         "createSuccess": "Attachment added.",
@@ -101,6 +102,15 @@
         "createError": "Failed to add attachment. Please try again.",
         "updateError": "Failed to update attachment. Please try again.",
         "deleteError": "Failed to delete attachment. Please try again."
+      },
+      "search": {
+        "category": "Search category…"
+      },
+      "empty": {
+        "category": "No categories found"
+      },
+      "button": {
+        "createCategory": "Create new category"
       }
     },
     "invitations": {

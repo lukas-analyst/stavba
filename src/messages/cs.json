@@ -92,7 +92,8 @@
       },
       "placeholder": {
         "name": "např. Rozvržení kuchyně — verze 2",
-        "url": "https://drive.google.com/..."
+        "url": "https://drive.google.com/...",
+        "customCategory": "Zadejte název nové kategorie…"
       },
       "toasts": {
         "createSuccess": "Příloha byla přidána.",
@@ -101,6 +102,15 @@
         "createError": "Přílohu se nepodařilo přidat. Zkuste to prosím znovu.",
         "updateError": "Přílohu se nepodařilo aktualizovat. Zkuste to prosím znovu.",
         "deleteError": "Přílohu se nepodařilo smazat. Zkuste to prosím znovu."
+      },
+      "search": {
+        "category": "Hledat kategorii…"
+      },
+      "empty": {
+        "category": "Žádné kategorie nenalezeny"
+      },
+      "button": {
+        "createCategory": "Vytvořit novou kategorii"
       }
     },
     "invitations": {

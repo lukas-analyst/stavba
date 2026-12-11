@@ -92,7 +92,8 @@
       },
       "placeholder": {
         "name": "pl. Konyha elrendezés — 2. verzió",
-        "url": "https://drive.google.com/..."
+        "url": "https://drive.google.com/...",
+        "customCategory": "Adja meg az új kategória nevét…"
       },
       "toasts": {
         "createSuccess": "Melléklet hozzáadva.",
@@ -101,6 +102,15 @@
         "createError": "Nem sikerült hozzáadni a mellékletet. Próbálja újra.",
         "updateError": "Nem sikerült frissíteni a mellékletet. Próbálja újra.",
         "deleteError": "Nem sikerült törölni a mellékletet. Próbálja újra."
+      },
+      "search": {
+        "category": "Kategória keresése…"
+      },
+      "empty": {
+        "category": "Nem található kategória"
+      },
+      "button": {
+        "createCategory": "Új kategória létrehozása"
       }
     },
     "invitations": {

@@ -92,7 +92,8 @@
       },
       "placeholder": {
         "name": "np. Układ kuchni — wersja 2",
-        "url": "https://drive.google.com/..."
+        "url": "https://drive.google.com/...",
+        "customCategory": "Wpisz nazwę nowej kategorii…"
       },
       "toasts": {
         "createSuccess": "Załącznik dodany.",
@@ -101,6 +102,15 @@
         "createError": "Nie udało się dodać załącznika. Spróbuj ponownie.",
         "updateError": "Nie udało się zaktualizować załącznika. Spróbuj ponownie.",
         "deleteError": "Nie udało się usunąć załącznika. Spróbuj ponownie."
+      },
+      "search": {
+        "category": "Szukaj kategorii…"
+      },
+      "empty": {
+        "category": "Nie znaleziono kategorii"
+      },
+      "button": {
+        "createCategory": "Utwórz nową kategorię"
       }
     },
     "invitations": {

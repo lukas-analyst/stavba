@@ -92,7 +92,8 @@
       },
       "placeholder": {
         "name": "ej. Distribución de cocina — versión 2",
-        "url": "https://drive.google.com/..."
+        "url": "https://drive.google.com/...",
+        "customCategory": "Introduzca el nombre de la nueva categoría…"
       },
       "toasts": {
         "createSuccess": "Adjunto añadido.",
@@ -101,6 +102,15 @@
         "createError": "No se pudo añadir el adjunto. Inténtelo de nuevo.",
         "updateError": "No se pudo actualizar el adjunto. Inténtelo de nuevo.",
         "deleteError": "No se pudo eliminar el adjunto. Inténtelo de nuevo."
+      },
+      "search": {
+        "category": "Buscar categoría…"
+      },
+      "empty": {
+        "category": "No se encontraron categorías"
+      },
+      "button": {
+        "createCategory": "Crear nueva categoría"
       }
     },
     "invitations": {
