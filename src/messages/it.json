@@ -2238,7 +2238,8 @@
       "toasts": {
         "deleteSuccess": "Documento eliminato",
         "deleteError": "Eliminazione del documento non riuscita"
-      }
+      },
+      "duplicateSuffix": "(copia)"
     }
   },
   "components": {
@@ -2252,7 +2253,8 @@
         "addItem": "Aggiungi voce",
         "addPayment": "Aggiungi pagamento",
         "addTime": "Aggiungi tempo",
-        "addContact": "Aggiungi contatto"
+        "addContact": "Aggiungi contatto",
+        "addDocument": "Aggiungi documento"
       }
     },
     "aresSearch": {

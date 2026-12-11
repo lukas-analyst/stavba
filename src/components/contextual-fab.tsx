@@ -14,6 +14,7 @@ const FAB_ACTIONS: Partial<Record<string, { actionKey: string; action: string }>
   payments: { actionKey: "addPayment", action: "add-payment" },
   time: { actionKey: "addTime", action: "add-time" },
   contacts: { actionKey: "addContact", action: "add-contact" },
+  documents: { actionKey: "addDocument", action: "add-document" },
 };
 
 export function ContextualFab() {

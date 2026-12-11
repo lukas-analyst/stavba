@@ -2238,7 +2238,8 @@
       "toasts": {
         "deleteSuccess": "Dokumentum törölve",
         "deleteError": "Nem sikerült törölni a dokumentumot"
-      }
+      },
+      "duplicateSuffix": "(másolat)"
     }
   },
   "components": {
@@ -2252,7 +2253,8 @@
         "addItem": "Tétel hozzáadása",
         "addPayment": "Fizetés hozzáadása",
         "addTime": "Idő hozzáadása",
-        "addContact": "Kapcsolat hozzáadása"
+        "addContact": "Kapcsolat hozzáadása",
+        "addDocument": "Dokumentum hozzáadása"
       }
     },
     "aresSearch": {

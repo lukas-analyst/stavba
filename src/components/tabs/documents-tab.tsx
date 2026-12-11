@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useState, useMemo, useEffect } from "react";
 import { useTranslations, useLocale } from "next-intl";
 import {
   useProjectAttachments,
@@ -261,12 +261,27 @@ export function DocumentsTab({ projectId }: { projectId: string }) {
   };
 
   const handleAdd = () => openDialog("new");
+
+  // Listen for FAB "add document" trigger (mobile contextual FAB).
+  // No-op in guest mode — the add dialog should never open.
+  useEffect(() => {
+    const handler = (e: Event) => {
+      if (isGuest) return;
+      const action = (e as CustomEvent<string>).detail;
+      if (action === "add-document") {
+        openDialog("new");
+      }
+    };
+    window.addEventListener("stavba:fab-add", handler);
+    return () => window.removeEventListener("stavba:fab-add", handler);
+  }, [isGuest]);
+
   const handleEdit = (att: ProjectAttachment) => openDialog(att);
   const handleDuplicate = (att: ProjectAttachment) =>
     openDialog({
       ...att,
       id: "",
-      label: `${att.label} (kopie)`,
+      label: `${att.label} ${t("duplicateSuffix")}`,
     });
 
   const handleConfirmDelete = async () => {
