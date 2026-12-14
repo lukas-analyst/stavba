@@ -129,7 +129,7 @@ export const cuidSchema = z
   .string()
   .min(20)
   .max(40)
-  .regex(/^[a-z0-9]+$/i, { message: "generic.invalidId" });
+  .regex(/^[a-z0-9_-]+$/i, { message: "generic.invalidId" });
 
 /**
  * Project slug schema — kebab-case, 3-80 chars. Used for `[slug]` /
