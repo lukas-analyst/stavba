@@ -121,14 +121,14 @@ export const tokenSchema = z.string().refine((t) => isValidTokenFormat(t), {
  *
  * CUID format: lowercase letters + digits, starts with a letter, 24 chars
  * (cuid v2) — but Prisma's cuid() can also be 24+ chars. We accept
- * 20-32 chars as a permissive range. The DB lookup is the authoritative
+ * 20-40 chars as a permissive range. The DB lookup is the authoritative
  * existence check; this schema only catches malformed inputs (e.g. SQL
  * injection attempts, URL-encoded chars, very long strings).
  */
 export const cuidSchema = z
   .string()
   .min(20)
-  .max(32)
+  .max(40)
   .regex(/^[a-z0-9]+$/i, { message: "generic.invalidId" });
 
 /**
