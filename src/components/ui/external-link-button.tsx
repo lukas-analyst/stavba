@@ -13,6 +13,25 @@ import {
   Network,
   Thermometer,
   Paperclip,
+  Building2,
+  FileCheck,
+  Gauge,
+  Flame,
+  ShieldCheck,
+  Camera,
+  FileSignature,
+  Receipt,
+  Layers,
+  SquareStack,
+  BrickWall,
+  Shield,
+  CornerDownRight,
+  Sun,
+  Home,
+  Wind,
+  CircleDot,
+  RectangleHorizontal,
+  DoorOpen,
 } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { useTranslations } from "next-intl";
@@ -33,9 +52,14 @@ type LinkType =
   | "study" | "documentation" | "map" | "custom"
   | "kitchen_layout" | "bathroom_layout" | "electrical_layout"
   | "plumbing_waste" | "plumbing_water" | "data_layout"
-  | "heating_layout" | "other";
+  | "heating_layout" | "other"
+  | "structural_report" | "survey" | "permit" | "energy_audit"
+  | "fire_safety" | "warranty" | "photos" | "contracts"
+  | "invoices" | "floor_composition" | "ceiling_composition"
+  | "wall_composition" | "insulation" | "corners" | "terrace"
+  | "roof" | "chimney" | "roof_penetrations" | "windows" | "doors";
 
-const ICON_MAP: Record<LinkType, typeof ExternalLinkIcon> = {
+const ICON_MAP: Record<string, typeof ExternalLinkIcon> = {
   study: Compass,
   documentation: FileText,
   map: MapPin,
@@ -48,6 +72,26 @@ const ICON_MAP: Record<LinkType, typeof ExternalLinkIcon> = {
   heating_layout: Thermometer,
   other: Paperclip,
   custom: ExternalLinkIcon,
+  structural_report: Building2,
+  survey: MapPin,
+  permit: FileCheck,
+  energy_audit: Gauge,
+  fire_safety: Flame,
+  warranty: ShieldCheck,
+  photos: Camera,
+  contracts: FileSignature,
+  invoices: Receipt,
+  floor_composition: Layers,
+  ceiling_composition: SquareStack,
+  wall_composition: BrickWall,
+  insulation: Shield,
+  corners: CornerDownRight,
+  terrace: Sun,
+  roof: Home,
+  chimney: Wind,
+  roof_penetrations: CircleDot,
+  windows: RectangleHorizontal,
+  doors: DoorOpen,
 };
 
 const I18N_KEY_MAP: Record<LinkType, string | null> = {
@@ -81,7 +125,10 @@ export function ExternalLinkButton({
   const t = useTranslations("common.links");
   const tAttachments = useTranslations("common.attachments.categories");
 
-  const Icon = ICON_MAP[type];
+  // Fallback to Paperclip for any unknown/custom category — prevents
+  // React error #130 (element type is invalid: got undefined) when
+  // the attachment has a custom category not in ICON_MAP.
+  const Icon = ICON_MAP[type] ?? Paperclip;
   const i18nKey = I18N_KEY_MAP[type];
 
   // For study/documentation/map, use common.links.*
