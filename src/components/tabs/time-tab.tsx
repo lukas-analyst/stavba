@@ -53,6 +53,7 @@ import {
 import {
   Plus,
   Pencil,
+  Copy,
   Trash2,
   MoreHorizontal,
   Search,
@@ -111,6 +112,10 @@ export function TimeTab({ projectId }: { projectId: string }) {
   const isGuest = useAppStore((s) => s.isGuest);
   const [addOpen, setAddOpen] = useState(false);
   const [editEntry, setEditEntry] = useState<TimeEntry | null>(null);
+  // Duplicate: opens TimeDialog in create mode with pre-filled data.
+  // Uses a separate state + key so the dialog mounts fresh each time.
+  // `id: ""` makes isEdit=false → create path (POST) instead of update (PATCH).
+  const [duplicateEntry, setDuplicateEntry] = useState<TimeEntry | null>(null);
   const [search, setSearch] = useState("");
   // Debounce search so filter only re-runs 250ms after typing stops
   const debouncedSearch = useDebouncedValue(search, 250);
@@ -396,6 +401,7 @@ export function TimeTab({ projectId }: { projectId: string }) {
                     entry={entry}
                     projectId={projectId}
                     onEdit={() => setEditEntry(entry)}
+                    onDuplicate={() => setDuplicateEntry({ ...entry, id: "" })}
                     updateTimeEntry={updateTimeEntry}
                     readOnly={isGuest}
                     onDelete={async () => {
@@ -452,6 +458,27 @@ export function TimeTab({ projectId }: { projectId: string }) {
         editEntry={editEntry}
         onClose={() => setEditEntry(null)}
       />
+
+      {/* Duplicate — opens TimeDialog in create mode with pre-filled data.
+          The `key` forces a fresh mount so the dialog's useState picks up
+          the duplicated entry's fields. `id: ""` makes isEdit=false so
+          it saves via POST (create) instead of PATCH (update). */}
+      {duplicateEntry && (
+        <TimeDialog
+          open={true}
+          onOpenChange={(open) => {
+            if (!open) setDuplicateEntry(null);
+          }}
+          key={`dup-${duplicateEntry.id || "new"}-${Date.now()}`}
+          projectId={projectId}
+          budgetItems={budgetItems ?? []}
+          contacts={contacts ?? []}
+          createTimeEntry={createTimeEntry}
+          updateBudgetItem={updateBudgetItem}
+          editEntry={duplicateEntry}
+          onClose={() => setDuplicateEntry(null)}
+        />
+      )}
     </div>
   );
 }
@@ -910,6 +937,7 @@ function TimeRow({
   projectId,
   onEdit,
   onDelete,
+  onDuplicate,
   updateTimeEntry,
   readOnly = false,
 }: {
@@ -917,6 +945,7 @@ function TimeRow({
   projectId: string;
   onEdit: () => void;
   onDelete: () => void;
+  onDuplicate: () => void;
   updateTimeEntry?: ReturnType<typeof useUpdateTimeEntry>;
   /** When true (guest mode), inline editors render as plain text, the row
    * isn't click-to-edit, and the edit/delete dropdown is hidden. */
@@ -1068,6 +1097,9 @@ function TimeRow({
                 <DropdownMenuItem onClick={onEdit}>
                   <Pencil className="mr-2 h-3.5 w-3.5" /> {tc("edit")}
                 </DropdownMenuItem>
+                <DropdownMenuItem onClick={onDuplicate}>
+                  <Copy className="mr-2 h-3.5 w-3.5" /> {tc("duplicate")}
+                </DropdownMenuItem>
                 <DropdownMenuItem
                   className="text-destructive focus:text-destructive"
                   onClick={() => setConfirm(true)}
@@ -1154,7 +1186,7 @@ function TimeDialogInner({
   editEntry,
   onClose,
 }: TimeDialogProps) {
-  const isEdit = !!editEntry;
+  const isEdit = !!editEntry?.id;
   const today = new Date().toISOString().substring(0, 10);
   const { trackEvent } = useAnalytics(projectId);
   const t = useTranslations("tabs.time");
