@@ -117,6 +117,9 @@ export function PaymentsTab({ projectId }: { projectId: string }) {
   const locale = useLocale() as Locale;
   const [addOpen, setAddOpen] = useState(false);
   const [editPayment, setEditPayment] = useState<Payment | null>(null);
+  // Duplicate: opens PaymentDialog in create mode with pre-filled data.
+  // Uses a separate state + key so the dialog mounts fresh each time.
+  const [duplicatePayment, setDuplicatePayment] = useState<Payment | null>(null);
   const [search, setSearch] = useState("");
   // Debounce search so filter only re-runs 250ms after typing stops
   const debouncedSearch = useDebouncedValue(search, 250);
@@ -437,6 +440,7 @@ export function PaymentsTab({ projectId }: { projectId: string }) {
                         projectCurrency={projectCurrency}
                         readOnly={isGuest}
                         onEdit={() => setEditPayment(p)}
+                        onDuplicate={() => setDuplicatePayment({ ...p, id: "" })}
                         updatePayment={updatePayment}
                         onDelete={async () => {
                           try {
@@ -472,6 +476,7 @@ export function PaymentsTab({ projectId }: { projectId: string }) {
                       projectCurrency={projectCurrency}
                       readOnly={isGuest}
                       onEdit={() => setEditPayment(parent)}
+                      onDuplicate={() => setDuplicatePayment({ ...parent, id: "" })}
                       updatePayment={updatePayment}
                       onAddInstallment={() => setInstallmentPrefillParent(parent)}
                       onDelete={async () => {
@@ -506,6 +511,7 @@ export function PaymentsTab({ projectId }: { projectId: string }) {
                         projectCurrency={projectCurrency}
                         readOnly={isGuest}
                         onEdit={() => setEditPayment(c)}
+                        onDuplicate={() => setDuplicatePayment({ ...c, id: "" })}
                         updatePayment={updatePayment}
                         onDelete={async () => {
                           try {
@@ -608,6 +614,29 @@ export function PaymentsTab({ projectId }: { projectId: string }) {
         payment={editPayment}
         onClose={() => setEditPayment(null)}
       />
+
+      {/* Duplicate — opens PaymentDialog in create mode with pre-filled data.
+          The `key` forces a fresh mount so the dialog's useState picks up
+          the duplicated payment's fields. `id: ""` makes isEdit=false so
+          it saves via POST (create) instead of PATCH (update). */}
+      {duplicatePayment && (
+        <PaymentDialog
+          open={true}
+          onOpenChange={(open) => {
+            if (!open) setDuplicatePayment(null);
+          }}
+          key={`dup-${duplicatePayment.id || "new"}-${Date.now()}`}
+          projectId={projectId}
+          projectCurrency={projectCurrency}
+          budgetItems={budgetItems ?? []}
+          contacts={contacts ?? []}
+          payments={payments ?? []}
+          createPayment={createPayment}
+          updateBudgetItem={updateBudgetItem}
+          payment={duplicatePayment}
+          onClose={() => setDuplicatePayment(null)}
+        />
+      )}
     </div>
   );
 }

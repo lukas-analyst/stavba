@@ -2047,7 +2047,8 @@
         "menu": {
           "edit": "Upravit",
           "addInstallment": "Přidat splátku",
-          "delete": "Smazat"
+          "delete": "Smazat",
+          "duplicate": "Duplikovat"
         },
         "delete": {
           "title": "Smazat platbu?",

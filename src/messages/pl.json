@@ -2046,7 +2046,8 @@
         "menu": {
           "edit": "Edytuj",
           "addInstallment": "Dodaj ratę",
-          "delete": "Usuń"
+          "delete": "Usuń",
+          "duplicate": "Duplikuj"
         },
         "delete": {
           "title": "Usunąć płatność?",

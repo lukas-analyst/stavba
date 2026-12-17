@@ -2046,7 +2046,8 @@
         "menu": {
           "edit": "Modifica",
           "addInstallment": "Aggiungi rata",
-          "delete": "Elimina"
+          "delete": "Elimina",
+          "duplicate": "Duplica"
         },
         "delete": {
           "title": "Eliminare il pagamento?",

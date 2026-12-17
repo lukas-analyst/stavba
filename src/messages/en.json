@@ -2047,7 +2047,8 @@
         "menu": {
           "edit": "Edit",
           "addInstallment": "Add installment",
-          "delete": "Delete"
+          "delete": "Delete",
+          "duplicate": "Duplicate"
         },
         "delete": {
           "title": "Delete payment?",

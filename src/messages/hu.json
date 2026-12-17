@@ -2046,7 +2046,8 @@
         "menu": {
           "edit": "Szerkesztés",
           "addInstallment": "Részlet hozzáadása",
-          "delete": "Törlés"
+          "delete": "Törlés",
+          "duplicate": "Duplikál"
         },
         "delete": {
           "title": "Törli a fizetést?",

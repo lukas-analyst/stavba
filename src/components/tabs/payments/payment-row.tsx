@@ -25,7 +25,7 @@ import {
   DropdownMenuItem,
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
-import { Pencil, MoreHorizontal, Trash2, RotateCw, ExternalLink, Plus } from "lucide-react";
+import { Pencil, MoreHorizontal, Trash2, RotateCw, ExternalLink, Plus, Copy } from "lucide-react";
 import { formatCurrency, formatCzk, formatDate, PAYMENT_TYPES } from "@/lib/format";
 import { CURRENCY_MAP } from "@/lib/currency-config";
 import { cn } from "@/lib/utils";
@@ -47,6 +47,7 @@ export const PaymentRow = memo(function PaymentRow({
   readOnly = false,
   onEdit,
   onDelete,
+  onDuplicate,
   onAddInstallment,
   updatePayment,
 }: {
@@ -67,6 +68,7 @@ export const PaymentRow = memo(function PaymentRow({
   readOnly?: boolean;
   onEdit: () => void;
   onDelete: () => void;
+  onDuplicate: () => void;
   // Show "Add installment" menu item — only for installment-parent rows.
   onAddInstallment?: () => void;
   updatePayment?: ReturnType<typeof useUpdatePayment>;
@@ -355,6 +357,9 @@ export const PaymentRow = memo(function PaymentRow({
               <DropdownMenuContent align="end">
                 <DropdownMenuItem onClick={onEdit}>
                   <Pencil className="mr-2 h-3.5 w-3.5" /> {t("row.menu.edit")}
+                </DropdownMenuItem>
+                <DropdownMenuItem onClick={onDuplicate}>
+                  <Copy className="mr-2 h-3.5 w-3.5" /> {t("row.menu.duplicate")}
                 </DropdownMenuItem>
                 {isParent && onAddInstallment && (
                   <DropdownMenuItem onClick={onAddInstallment}>
