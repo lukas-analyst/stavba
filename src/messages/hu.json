@@ -1821,6 +1821,25 @@
           "totalHours": "Összes óra",
           "paymentCount": "Fizetések száma",
           "timeEntryCount": "Időbejegyzések"
+        },
+        "chart": {
+          "unit": {
+            "hours": "Órák",
+            "days": "Napok"
+          },
+          "granularity": {
+            "day": "Napok",
+            "month": "Hónapok",
+            "year": "Évek"
+          },
+          "series": {
+            "hours": "Órák",
+            "days": "Napok",
+            "paid": "Fizetve"
+          },
+          "empty": "Nincs idő- vagy fizetési adat",
+          "emptyDescription": "Adj hozzá időbejegyzést vagy fizetést ehhez a kapcsolathoz a diagram megjelenítéséhez.",
+          "error": "A diagram betöltése sikertelen. Próbáld újra."
         }
       },
       "form": {

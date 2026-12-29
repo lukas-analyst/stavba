@@ -8,6 +8,8 @@ import {
   useUpdateContact,
   useDeleteContact,
   useContactStats,
+  useContactTimeseries,
+  useProjects,
   useCreateContactPerson,
   useDeleteContactPerson,
   type Contact,
@@ -82,6 +84,8 @@ import {
   ChevronDown,
 } from "lucide-react";
 import { AresSearch, type AresCompany } from "@/components/ares-search";
+import { ContactTimeseriesChart } from "@/components/charts/lazy-charts";
+import { Skeleton } from "@/components/ui/skeleton";
 import {
   CONTACT_TYPES,
   formatCzk,
@@ -769,6 +773,13 @@ function ContactDetailDialog({
   const locale = useLocale() as Locale;
   // Guest mode — hide the Edit button in the detail dialog header.
   const isGuest = useAppStore((s) => s.isGuest);
+  // Project currency for the paid axis of the timeseries chart.
+  const { data: projects } = useProjects();
+  const projectCurrency =
+    projects?.find((p) => p.id === projectId)?.currency ?? "CZK";
+  // Čas × Finance data (lazy — hook běží jen když je dialog otevřený,
+  // contactId je null při zavřeném dialogu → enabled: false).
+  const timeseries = useContactTimeseries(projectId, contact?.id ?? null);
   if (!contact) return null;
   const contactTypeInfo = CONTACT_TYPES.find((c) => c.value === contact.type);
   const contactTypeEmoji = contactTypeInfo?.emoji ?? "•";
@@ -894,37 +905,34 @@ function ContactDetailDialog({
 
               <Separator />
 
-              {/* Souhrn času a financí */}
+              {/* Souhrn času a financí — dynamický graf s posuvníkem času
+                  (nahrazuje dřívější 4 statické dlaždice).
+                  Pravidla: docs/TESTS/contact-timeseries-chart.md */}
               <section className="space-y-2">
                 <h4 className="type-overline text-muted-foreground">
                   {t("detail.section.summary")}
                 </h4>
-                <div className="grid grid-cols-2 gap-2 sm:grid-cols-4">
-                  <DetailStat
-                    icon={<Wallet className="h-4 w-4" />}
-                    label={t("detail.stat.totalPaid")}
-                    value={stat ? formatCzk(stat.totalPaid, locale) : "—"}
-                    tone="amber"
+                {timeseries.isLoading ? (
+                  <Skeleton className="h-[330px] w-full rounded-lg" />
+                ) : timeseries.isError ? (
+                  <div className="rounded-md border border-dashed px-4 py-8 text-center type-label text-muted-foreground">
+                    {t("detail.chart.error")}
+                  </div>
+                ) : !timeseries.data ||
+                  (timeseries.data.entries.length === 0 &&
+                    timeseries.data.payments.length === 0) ? (
+                  <EmptyStateBox
+                    icon={Clock}
+                    title={t("detail.chart.empty")}
+                    description={t("detail.chart.emptyDescription")}
+                    className="py-10"
                   />
-                  <DetailStat
-                    icon={<Clock3 className="h-4 w-4" />}
-                    label={t("detail.stat.totalHours")}
-                    value={stat ? formatNumber(stat.totalHours, " h", locale) : "—"}
-                    tone="violet"
+                ) : (
+                  <ContactTimeseriesChart
+                    data={timeseries.data}
+                    projectCurrency={projectCurrency}
                   />
-                  <DetailStat
-                    icon={<PackageCheck className="h-4 w-4" />}
-                    label={t("detail.stat.paymentCount")}
-                    value={stat ? String(stat.paymentCount) : "—"}
-                    tone="amber"
-                  />
-                  <DetailStat
-                    icon={<Clock3 className="h-4 w-4" />}
-                    label={t("detail.stat.timeEntryCount")}
-                    value={stat ? String(stat.timeEntryCount) : "—"}
-                    tone="violet"
-                  />
-                </div>
+                )}
               </section>
             </div>
           </ScrollArea>
@@ -978,32 +986,6 @@ function DetailRow({
     >
       {content}
     </a>
-  );
-}
-
-function DetailStat({
-  icon,
-  label,
-  value,
-  tone,
-}: {
-  icon: React.ReactNode;
-  label: string;
-  value: string;
-  tone: "amber" | "violet";
-}) {
-  const toneClasses =
-    tone === "amber"
-      ? "border-warning/30 bg-warning-soft/50 text-warning-strong dark:border-warning-strong/50 dark:bg-warning-soft/70 dark:text-warning-strong"
-      : "border-time/30 bg-time-soft/50 text-time-strong dark:border-time-strong/50 dark:bg-time-soft/70 dark:text-time-strong";
-  return (
-    <div className={cn("rounded-md border px-3 py-2", toneClasses)}>
-      <div className="flex items-center gap-1.5">
-        {icon}
-        <span className="type-overline opacity-80">{label}</span>
-      </div>
-      <div className="mt-1 type-body font-bold tabular-nums">{value}</div>
-    </div>
   );
 }
 

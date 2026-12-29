@@ -1821,6 +1821,25 @@
           "totalHours": "Tổng giờ",
           "paymentCount": "Số thanh toán",
           "timeEntryCount": "Mục thời gian"
+        },
+        "chart": {
+          "unit": {
+            "hours": "Giờ",
+            "days": "Ngày"
+          },
+          "granularity": {
+            "day": "Ngày",
+            "month": "Tháng",
+            "year": "Năm"
+          },
+          "series": {
+            "hours": "Giờ",
+            "days": "Ngày",
+            "paid": "Đã trả"
+          },
+          "empty": "Chưa có dữ liệu thời gian hay thanh toán",
+          "emptyDescription": "Thêm mục thời gian hoặc khoản thanh toán cho liên hệ này để xem biểu đồ.",
+          "error": "Không thể tải biểu đồ. Vui lòng thử lại."
         }
       },
       "form": {

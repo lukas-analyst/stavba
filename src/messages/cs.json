@@ -1822,6 +1822,25 @@
           "totalHours": "Celkem hodin",
           "paymentCount": "Počet plateb",
           "timeEntryCount": "Časových záznamů"
+        },
+        "chart": {
+          "unit": {
+            "hours": "Hodiny",
+            "days": "Dny"
+          },
+          "granularity": {
+            "day": "Dny",
+            "month": "Měsíce",
+            "year": "Roky"
+          },
+          "series": {
+            "hours": "Hodiny",
+            "days": "Dny",
+            "paid": "Zaplaceno"
+          },
+          "empty": "Žádná data o čase ani platbách",
+          "emptyDescription": "Přidejte kontaktu časový záznam nebo platbu a graf se zobrazí.",
+          "error": "Graf se nepodařilo načíst. Zkuste to prosím znovu."
         }
       },
       "form": {

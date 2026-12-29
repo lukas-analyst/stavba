@@ -47,3 +47,13 @@ export const SpendingTrendChart = dynamic(
     loading: () => <ChartSkeleton />,
   },
 );
+
+// Contact timeseries chart (ComposedChart + Brush) — Čas × Finance
+// v detailu kontaktu (lazy — recharts se dotáhne až při otevření detailu).
+export const ContactTimeseriesChart = dynamic(
+  () => import("./contact-timeseries-chart").then((m) => m.ContactTimeseriesChart),
+  {
+    ssr: false,
+    loading: () => <ChartSkeleton />,
+  },
+);

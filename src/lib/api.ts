@@ -1068,6 +1068,30 @@ export function useContactStats(projectId: string | null) {
   });
 }
 
+// ===== Contact Timeseries (graf Čas × Finance v detailu kontaktu) =====
+// Minimální projekce dat (bucketing dělá klient přes
+// src/lib/contact-timeseries.ts, aby přepínání granularity
+// den/měsíc/rok bylo okamžité bez refetche).
+export type ContactTimeseriesData = {
+  entries: { date: string; dateTo: string | null; hours: number }[];
+  payments: { date: string; amountConverted: number }[];
+};
+
+export function useContactTimeseries(projectId: string | null, contactId: string | null) {
+  return useQuery<ContactTimeseriesData>({
+    queryKey: ["contactTimeseries", projectId, contactId],
+    staleTime: 30 * 1000, // 30s — shodné s TTL server cache
+    queryFn: async () => {
+      const res = await fetch(
+        `/api/projects/${projectId}/contacts/${contactId}/timeseries`,
+      );
+      if (!res.ok) throw new Error("Failed to load contact timeseries");
+      return res.json();
+    },
+    enabled: !!projectId && !!contactId,
+  });
+}
+
 // ===== Spending Trend =====
 export type SpendingMonth = {
   key: string;

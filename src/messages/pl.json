@@ -1821,6 +1821,25 @@
           "totalHours": "Łącznie godzin",
           "paymentCount": "Liczba płatności",
           "timeEntryCount": "Wpisy czasu"
+        },
+        "chart": {
+          "unit": {
+            "hours": "Godziny",
+            "days": "Dni"
+          },
+          "granularity": {
+            "day": "Dni",
+            "month": "Miesiące",
+            "year": "Lata"
+          },
+          "series": {
+            "hours": "Godziny",
+            "days": "Dni",
+            "paid": "Zapłacono"
+          },
+          "empty": "Brak danych o czasie i płatnościach",
+          "emptyDescription": "Dodaj wpis czasu lub płatność do tego kontaktu, aby zobaczyć wykres.",
+          "error": "Nie udało się wczytać wykresu. Spróbuj ponownie."
         }
       },
       "form": {

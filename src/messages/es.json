@@ -1821,6 +1821,25 @@
           "totalHours": "Total de horas",
           "paymentCount": "Nº de pagos",
           "timeEntryCount": "Registros de tiempo"
+        },
+        "chart": {
+          "unit": {
+            "hours": "Horas",
+            "days": "Días"
+          },
+          "granularity": {
+            "day": "Días",
+            "month": "Meses",
+            "year": "Años"
+          },
+          "series": {
+            "hours": "Horas",
+            "days": "Días",
+            "paid": "Pagado"
+          },
+          "empty": "Sin datos de tiempo ni pagos",
+          "emptyDescription": "Añade un registro de tiempo o un pago a este contacto para ver el gráfico.",
+          "error": "No se pudo cargar el gráfico. Inténtalo de nuevo."
         }
       },
       "form": {

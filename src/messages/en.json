@@ -1822,6 +1822,25 @@
           "totalHours": "Total hours",
           "paymentCount": "Payment count",
           "timeEntryCount": "Time entries"
+        },
+        "chart": {
+          "unit": {
+            "hours": "Hours",
+            "days": "Days"
+          },
+          "granularity": {
+            "day": "Days",
+            "month": "Months",
+            "year": "Years"
+          },
+          "series": {
+            "hours": "Hours",
+            "days": "Days",
+            "paid": "Paid"
+          },
+          "empty": "No time or payment data",
+          "emptyDescription": "Add a time entry or payment to this contact to see the chart.",
+          "error": "Failed to load the chart. Please try again."
         }
       },
       "form": {
