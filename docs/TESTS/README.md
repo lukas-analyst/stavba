@@ -43,11 +43,56 @@ docs/TESTS/
 - Sloupec „Stav" (☐) se odškrtává při procházení; sada se verzuje („Verze sady") při větších změnách.
 - Sekce E (regrese) je povinná — kontrola, že okolní funkce zůstaly nedotčeny.
 
-## aktuální sady
+## Kvalitní brány (quality gates)
+
+### Příkazy
+
+| Příkaz | Co dělá |
+|---|---|
+| `bun run lint` | ESLint (celý repozitář) |
+| `bun run typecheck` | `tsc --noEmit` — plná kontrola typů (v současnosti končí chybou kvůli historickému dluhu) |
+| `bun run typecheck:ratchet` | Brzda proti novým typovým chybám (viz níže) — zelená, dokud nepřibude NOVÁ chyba |
+| `bun run test` | Unit testy (Bun test runner) |
+| `bun run check` | lint + typecheck + testy — cílová brána po splacení dluhu |
+
+### Pre-commit hook
+
+Hooky jsou verzované v `.githooks/`. Po naklonování repozitáře je aktivuje
+`bun install` (postinstall), případně ručně:
+
+```bash
+bun run hooks:install   # git config core.hooksPath .githooks
+```
+
+Před každým commitem se spustí: **ESLint → TypeScript ratchet → unit testy**.
+CI na GitHubu (`.github/workflows/quality.yml`) spouští totéž na serveru —
+ochrana i proti `git commit --no-verify` a rozbitému lokálnímu prostředí.
+
+### Ratchet — brzda proti novým typovým chybám
+
+Projekt má historický dluh typových chyb (`ignoreBuildErrors: true` v
+next.config.ts). Až na něj dojde, platí pravidlo **„žádné NOVÉ chyby“**:
+
+- `.typecheck-baseline.json` (verzovaná v repu) ukládá počty chyb per soubor + kód chyby.
+- Nová chyba (nový soubor, nebo vyšší počet) → ratchet selže a commit se zablokuje.
+- Oprava chyby → baseline se automaticky zmenší (dluh jde jen dolů).
+- Počty jsou per soubor + kód, nikoli globální — „někde opravím 10 a jinde přidám 10“ NEprojde bez povšimnutí.
+- Vědomé přijetí výjimky: `bun run typecheck:ratchet --update`.
+
+### Roadmapa k přísné bráně
+
+1. **Fáze 1 — quick wins (~72 % dluhu):** typ `TranslateFn` v api-validation,
+   pole `required` v project-templates, mrtvé Supabase soubory.
+2. **Fáze 2 — zbytek podle rizika:** nejdřív TS2554/TS2339 (podezření na
+   skutečné bugy), pak drobné TS2322 po souborech.
+3. **Při baseline = 0:** v `next.config.ts` nastavit `typescript.ignoreBuildErrors: false`
+   a v `.githooks/pre-commit` vyměnit ratchet za přísný `bun run typecheck`.
+
+## Aktuální sady
 
 | Sada | Unit | Manuální | Status |
 |---|---|---|---|
-| Graf času a financí v detailu kontaktu | `tests/unit/contact-timeseries.test.ts` | `contact-timeseries-chart.md` | testy připraveny, čeká na implementaci |
+| Graf času a financí v detailu kontaktu | `tests/unit/contact-timeseries.test.ts` | `contact-timeseries-chart.md` | implementováno — testy zelené (26/26) |
 
 ## Pravidlo pro nové funkce
 
@@ -55,3 +100,9 @@ docs/TESTS/
 2. Implementuj, dokud nejsou unit testy zelené (`bun run test`).
 3. Procházej manuální sadu (případně s Agent Browserem) a odškrtávej.
 4. Sada zůstává v repozitáři jako regresní pojistka do budoucna.
+
+## Poznámka k verzování
+
+`tests/` je verzovaná v gitu (dříve byla omylem v .gitignore — opraveno).
+Unit testy se spouštějí v pre-commit hooku i v CI, takže regrese se zachytí
+před pushnutím i na serveru.

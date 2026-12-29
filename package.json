@@ -10,11 +10,15 @@
     "start": "next start",
     "lint": "eslint .",
     "test": "bun test",
+    "typecheck": "tsc --noEmit",
+    "typecheck:ratchet": "bun scripts/typecheck-ratchet.ts",
+    "check": "bun run lint && bun run typecheck && bun test",
+    "hooks:install": "git config core.hooksPath .githooks || true",
     "db:push": "prisma db push --accept-data-loss",
     "db:generate": "prisma generate",
     "db:migrate": "prisma migrate dev",
     "db:reset": "prisma migrate reset",
-    "postinstall": "prisma generate",
+    "postinstall": "prisma generate && bun run hooks:install",
     "version": "bun run scripts/generate-version.ts"
   },
   "dependencies": {

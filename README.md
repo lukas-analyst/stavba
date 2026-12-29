@@ -41,7 +41,7 @@ Stavba je webová aplikace postavená na Next.js 16, která umožňuje:
 ## Lokální vývoj
 
 ```bash
-# Instalace závislostí
+# Instalace závislostí (aktivuje i git pre-commit hooky)
 bun install
 
 # Nastavení env (vytvoř .env.local s Neon DATABASE_URL + NEXTAUTH_SECRET)
@@ -50,10 +50,15 @@ bun install
 # Spuštění dev serveru
 bun run dev
 
-# Lint + type check
-bun run lint
-npx tsc --noEmit
+# Kvalitní brány (spouští se automaticky před každým commitem)
+bun run lint               # ESLint
+bun run typecheck          # tsc --noEmit (historický dluh — viz docs/TESTS/README.md)
+bun run typecheck:ratchet  # brzda: selže pouze při NOVÉ typové chybě
+bun run test               # unit testy
 ```
+
+Pre-commit hooky verzované v `.githooks/` lze po naklonování aktivovat ručně:
+`bun run hooks:install`. Detaily a roadmapa k přísné bráně: `docs/TESTS/README.md`.
 
 ## Produkční nasazení
 

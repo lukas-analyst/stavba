@@ -119,9 +119,12 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // Ignore TypeScript errors during build (pre-existing TS errors in scripts/
-  // and skills/ — fixing all is a separate task). Dev mode still shows
-  // errors in the editor.
+  // Ignore TypeScript errors during build — historical debt (246 errors,
+  // tracked in .typecheck-baseline.json). The pre-commit ratchet
+  // (`bun run typecheck:ratchet`, .githooks/pre-commit) blocks NEW errors
+  // while the debt is being paid down — see docs/TESTS/README.md.
+  // TODO(debt): when .typecheck-baseline.json reaches 0, flip to `false`
+  // and swap the ratchet for strict `bun run typecheck` in the hook.
   typescript: {
     ignoreBuildErrors: true,
   },

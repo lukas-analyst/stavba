@@ -1,0 +1,17 @@
+#!/bin/sh
+# Kvalitní brány před každým commitem — viz docs/TESTS/README.md
+#
+# Spouští: ESLint → TypeScript ratchet (žádné NOVÉ typové chyby) → unit testy.
+# Nouzové přeskočení (používej jen vědomě): git commit --no-verify
+set -e
+
+echo "── [1/3] ESLint ──────────────────────────"
+bun run lint
+
+echo "── [2/3] TypeScript (ratchet) ────────────"
+bun run typecheck:ratchet
+
+echo "── [3/3] Unit testy ──────────────────────"
+bun run test
+
+echo "OK — všechny kvalitní brány prošly"

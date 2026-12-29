@@ -1,0 +1,248 @@
+{
+  ".next/dev/types/validator.ts": {
+    "TS2344": 1
+  },
+  "scripts/restore-troja-test.ts": {
+    "TS2322": 1
+  },
+  "scripts/seed-dummy.ts": {
+    "TS2339": 2
+  },
+  "scripts/seed-test.ts": {
+    "TS2322": 1
+  },
+  "scripts/seed.ts": {
+    "TS2322": 1
+  },
+  "src/app/api/account/recover/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/account/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/admin/backfill-converted/route.ts": {
+    "TS2322": 2,
+    "TS2554": 5
+  },
+  "src/app/api/analytics/claim-guest/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/analytics/guest/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/analytics/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/attachments/[id]/route.ts": {
+    "TS2345": 3
+  },
+  "src/app/api/auth/audit-log/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/auth/forgot-password/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/auth/register/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/auth/reset-password/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/auth/verify-email/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/budget-items/[id]/comments/route.ts": {
+    "TS2345": 3
+  },
+  "src/app/api/budget-items/[id]/duplicate/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/budget-items/[id]/route.ts": {
+    "TS2345": 3
+  },
+  "src/app/api/comments/[id]/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/contacts/[id]/persons/[personId]/route.ts": {
+    "TS2345": 5
+  },
+  "src/app/api/contacts/[id]/persons/route.ts": {
+    "TS2345": 3
+  },
+  "src/app/api/contacts/[id]/route.ts": {
+    "TS2345": 3
+  },
+  "src/app/api/cron/process-recurring-payments/route.ts": {
+    "TS2554": 3
+  },
+  "src/app/api/invitations/[token]/accept/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/invitations/[token]/reject/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/notes/[id]/route.ts": {
+    "TS2322": 1,
+    "TS2345": 3
+  },
+  "src/app/api/payments/[id]/route.ts": {
+    "TS2345": 3
+  },
+  "src/app/api/projects/[id]/attachments/route.ts": {
+    "TS2345": 3
+  },
+  "src/app/api/projects/[id]/audit/route.ts": {
+    "TS2305": 1,
+    "TS2345": 3
+  },
+  "src/app/api/projects/[id]/budget/route.ts": {
+    "TS2345": 3
+  },
+  "src/app/api/projects/[id]/contacts/[contactId]/timeseries/route.ts": {
+    "TS2345": 2
+  },
+  "src/app/api/projects/[id]/contacts/route.ts": {
+    "TS2345": 3
+  },
+  "src/app/api/projects/[id]/export-pdf/route.ts": {
+    "TS2339": 1,
+    "TS2345": 1
+  },
+  "src/app/api/projects/[id]/invitations/[invitationId]/route.ts": {
+    "TS2345": 2
+  },
+  "src/app/api/projects/[id]/invitations/route.ts": {
+    "TS2345": 3
+  },
+  "src/app/api/projects/[id]/members/[memberId]/route.ts": {
+    "TS2345": 5
+  },
+  "src/app/api/projects/[id]/members/route.ts": {
+    "TS2345": 3
+  },
+  "src/app/api/projects/[id]/notes/route.ts": {
+    "TS2345": 3
+  },
+  "src/app/api/projects/[id]/payments/route.ts": {
+    "TS2345": 3
+  },
+  "src/app/api/projects/[id]/reorder/route.ts": {
+    "TS2345": 2
+  },
+  "src/app/api/projects/[id]/request-access/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/projects/[id]/route.ts": {
+    "TS2322": 1,
+    "TS2345": 4
+  },
+  "src/app/api/projects/[id]/snapshots/route.ts": {
+    "TS2345": 3
+  },
+  "src/app/api/projects/[id]/time/route.ts": {
+    "TS2345": 3
+  },
+  "src/app/api/projects/from-template/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/projects/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/revalidate/route.ts": {
+    "TS2345": 1,
+    "TS2554": 1
+  },
+  "src/app/api/snapshots/[id]/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/api/time-entries/[id]/route.ts": {
+    "TS2345": 3
+  },
+  "src/app/api/users/[id]/route.ts": {
+    "TS2345": 3
+  },
+  "src/app/api/users/profile/export-templates/[templateId]/route.ts": {
+    "TS2322": 1,
+    "TS2345": 3
+  },
+  "src/app/api/users/profile/export-templates/route.ts": {
+    "TS2322": 2,
+    "TS2345": 1
+  },
+  "src/app/api/users/profile/password/route.ts": {
+    "TS2345": 1
+  },
+  "src/app/invite/[token]/page.tsx": {
+    "TS18047": 4
+  },
+  "src/components/app-sidebar.tsx": {
+    "TS2339": 1
+  },
+  "src/components/budget-item-dialog.tsx": {
+    "TS2322": 1
+  },
+  "src/components/charts/category-chart.tsx": {
+    "TS2322": 1
+  },
+  "src/components/error-locale-provider.tsx": {
+    "TS2739": 1
+  },
+  "src/components/tabs/budget/row-drag-context.tsx": {
+    "TS2305": 1
+  },
+  "src/components/tabs/budget/sortable-budget-item-rows.tsx": {
+    "TS2322": 2
+  },
+  "src/components/tabs/budget/sortable-category-card.tsx": {
+    "TS2322": 1
+  },
+  "src/components/tabs/contacts-tab.tsx": {
+    "TS2322": 1
+  },
+  "src/components/tabs/dashboard-tab.tsx": {
+    "TS2339": 5,
+    "TS2345": 2
+  },
+  "src/components/tabs/dashboard-test-tab.tsx": {
+    "TS2345": 2
+  },
+  "src/components/tabs/payments/payment-dialog.tsx": {
+    "TS2322": 3,
+    "TS2339": 4
+  },
+  "src/components/tabs/time-tab.tsx": {
+    "TS2339": 4
+  },
+  "src/components/tabs/timeline-tab.tsx": {
+    "TS2345": 1
+  },
+  "src/components/ui/external-link-button.tsx": {
+    "TS2740": 1
+  },
+  "src/lib/api.ts": {
+    "TS1117": 1,
+    "TS2339": 2
+  },
+  "src/lib/audit.ts": {
+    "TS2345": 2
+  },
+  "src/lib/auth.ts": {
+    "TS2353": 1
+  },
+  "src/lib/dashboard-cache.ts": {
+    "TS2339": 1,
+    "TS2554": 1
+  },
+  "src/lib/project-templates.ts": {
+    "TS2741": 74
+  },
+  "src/utils/supabase/client.ts": {
+    "TS2307": 1
+  },
+  "src/utils/supabase/middleware.ts": {
+    "TS2307": 1
+  },
+  "src/utils/supabase/server.ts": {
+    "TS2307": 1
+  }
+}

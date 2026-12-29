@@ -37,6 +37,14 @@
     ".next/dev/types/**/*.ts"
   ],
   "exclude": [
-    "node_modules"
+    "node_modules",
+    "skills",
+    "examples",
+    "mini-services",
+    "upload",
+    "download",
+    "backups",
+    "tool-results",
+    "agent-ctx"
   ]
 }
