@@ -81,10 +81,15 @@ next.config.ts). Až na něj dojde, platí pravidlo **„žádné NOVÉ chyby“
 
 ### Roadmapa k přísné bráně
 
-1. **Fáze 1 — quick wins (~72 % dluhu):** typ `TranslateFn` v api-validation,
-   pole `required` v project-templates, mrtvé Supabase soubory.
-2. **Fáze 2 — zbytek podle rizika:** nejdřív TS2554/TS2339 (podezření na
-   skutečné bugy), pak drobné TS2322 po souborech.
+1. ~~**Fáze 1 — quick wins (~72 % dluhu)**~~ **HOTOVO (commit `253a139`):**
+   typ `TranslateFn` (−102), `required: false` v project-templates (−74),
+   mrtvé Supabase soubory (−3). Baseline: 246 → 67. Bez dopadu na runtime.
+2. **Fáze 2 — zbytek (67 chyb) podle rizika:**
+   - Nejdřív **TS2554 (10×) + TS2339 (20×)** — podezření na skutečné bugy
+     (backfill-converted route, cron opakující se platby, dashboard-tab…).
+   - Pak **TS2322 (19×) + TS2345 (7×) + TS18047 (4×)** — nesoulad typů
+     (payment-dialog, invite page, timeline-tab, audit.ts `never`…).
+   - Zbytek: ojedinělé TS2305/TS2740/TS2739/TS2353/TS2344 + `scripts/`.
 3. **Při baseline = 0:** v `next.config.ts` nastavit `typescript.ignoreBuildErrors: false`
    a v `.githooks/pre-commit` vyměnit ratchet za přísný `bun run typecheck`.
 
