@@ -58,41 +58,41 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
       // Příprava
       { category: "Projekt a příprava", subcategory: "Architekt - Studie", phase: PRIPRAVA, required: true, planCost: 50000, flexibilityPercent: 20, planDays: 30, note: "Architektonická studie rekonstrukce" },
       { category: "Projekt a příprava", subcategory: "Architekt - Projekt", phase: PRIPRAVA, required: true, planCost: 100000, flexibilityPercent: 20, planDays: 45, note: "Projektová dokumentace pro stavební povolení" },
-      { category: "Projekt a příprava", subcategory: "Statický posudek", phase: PRIPRAVA, planCost: 25000, flexibilityPercent: 50, planDays: 14, note: "Pokud se zasahuje do nosných konstrukcí" },
-      { category: "Projekt a příprava", subcategory: "Povolení na stavební úřad", phase: PRIPRAVA, planCost: 20000, flexibilityPercent: 10, planDays: 60, note: "Ohlášení stavebního úřadu nebo stavební povolení" },
-      { category: "Projekt a příprava", subcategory: "Průzkum sítí", phase: PRIPRAVA, planCost: 15000, flexibilityPercent: 30, planDays: 7, note: "Průzkum stávajících inženýrských sítí" },
+      { category: "Projekt a příprava", subcategory: "Statický posudek", phase: PRIPRAVA, required: false, planCost: 25000, flexibilityPercent: 50, planDays: 14, note: "Pokud se zasahuje do nosných konstrukcí" },
+      { category: "Projekt a příprava", subcategory: "Povolení na stavební úřad", phase: PRIPRAVA, required: false, planCost: 20000, flexibilityPercent: 10, planDays: 60, note: "Ohlášení stavebního úřadu nebo stavební povolení" },
+      { category: "Projekt a příprava", subcategory: "Průzkum sítí", phase: PRIPRAVA, required: false, planCost: 15000, flexibilityPercent: 30, planDays: 7, note: "Průzkum stávajících inženýrských sítí" },
 
       // Demolice
       { category: "Demolice", subcategory: "Demoliční práce", phase: DEMOLICE, required: true, planCost: 80000, flexibilityPercent: 50, planDays: 14, note: "Odstranění stávajících konstrukcí, podlah, omítek" },
       { category: "Demolice", subcategory: "Kontejnery a odvoz", phase: DEMOLICE, required: true, planCost: 30000, flexibilityPercent: 30, planDays: 7, note: "Odvoz suti a stavebního odpadu" },
 
       // Hrubá stavba
-      { category: "Hrubá stavba", subcategory: "Zesílení konstrukcí", phase: HRUBA_STAVBA, planCost: 80000, flexibilityPercent: 30, planDays: 21, note: "Zesílení nosných stěn a stropů (pokud potřeba)" },
-      { category: "Hrubá stavba", subcategory: "Vnitřní omítky - materiál", phase: HRUBA_STAVBA, planCost: 60000, flexibilityPercent: 20, planDays: 7, note: "Maltové směsi, dodatkový materiál" },
-      { category: "Hrubá stavba", subcategory: "Vnitřní omítky - práce", phase: HRUBA_STAVBA, planCost: 90000, flexibilityPercent: 15, planDays: 14 },
-      { category: "Hrubá stavba", subcategory: "Podlahy - betonová místost", phase: HRUBA_STAVBA, planCost: 40000, flexibilityPercent: 20, planDays: 5, note: "Hrubé podlahy, vyrovnání" },
+      { category: "Hrubá stavba", subcategory: "Zesílení konstrukcí", phase: HRUBA_STAVBA, required: false, planCost: 80000, flexibilityPercent: 30, planDays: 21, note: "Zesílení nosných stěn a stropů (pokud potřeba)" },
+      { category: "Hrubá stavba", subcategory: "Vnitřní omítky - materiál", phase: HRUBA_STAVBA, required: false, planCost: 60000, flexibilityPercent: 20, planDays: 7, note: "Maltové směsi, dodatkový materiál" },
+      { category: "Hrubá stavba", subcategory: "Vnitřní omítky - práce", phase: HRUBA_STAVBA, required: false, planCost: 90000, flexibilityPercent: 15, planDays: 14 },
+      { category: "Hrubá stavba", subcategory: "Podlahy - betonová místost", phase: HRUBA_STAVBA, required: false, planCost: 40000, flexibilityPercent: 20, planDays: 5, note: "Hrubé podlahy, vyrovnání" },
 
       // Rozvody a sítě
-      { category: "Rozvody a sítě", subcategory: "Rozvody vody", phase: HRUBA_STAVBA, planCost: 50000, flexibilityPercent: 30, planDays: 7 },
-      { category: "Rozvody a sítě", subcategory: "Odpadní potrubí", phase: HRUBA_STAVBA, planCost: 40000, flexibilityPercent: 25, planDays: 5 },
-      { category: "Rozvody a sítě", subcategory: "Elektroinstalace", phase: HRUBA_STAVBA, planCost: 120000, flexibilityPercent: 25, planDays: 14, note: "Rozvody, zásuvky, vypínače, jističové skříně" },
-      { category: "Rozvody a sítě", subcategory: "Datové rozvody", phase: HRUBA_STAVBA, planCost: 20000, flexibilityPercent: 30, planDays: 3, note: "Internet, TV, síťové rozvody" },
-      { category: "Rozvody a sítě", subcategory: "Vytápění - zdroj", phase: HRUBA_STAVBA, planCost: 150000, flexibilityPercent: 40, planDays: 5, note: "Kotel/tepelne čerpadlo/podlahové topení" },
+      { category: "Rozvody a sítě", subcategory: "Rozvody vody", phase: HRUBA_STAVBA, required: false, planCost: 50000, flexibilityPercent: 30, planDays: 7 },
+      { category: "Rozvody a sítě", subcategory: "Odpadní potrubí", phase: HRUBA_STAVBA, required: false, planCost: 40000, flexibilityPercent: 25, planDays: 5 },
+      { category: "Rozvody a sítě", subcategory: "Elektroinstalace", phase: HRUBA_STAVBA, required: false, planCost: 120000, flexibilityPercent: 25, planDays: 14, note: "Rozvody, zásuvky, vypínače, jističové skříně" },
+      { category: "Rozvody a sítě", subcategory: "Datové rozvody", phase: HRUBA_STAVBA, required: false, planCost: 20000, flexibilityPercent: 30, planDays: 3, note: "Internet, TV, síťové rozvody" },
+      { category: "Rozvody a sítě", subcategory: "Vytápění - zdroj", phase: HRUBA_STAVBA, required: false, planCost: 150000, flexibilityPercent: 40, planDays: 5, note: "Kotel/tepelne čerpadlo/podlahové topení" },
 
       // Zabydlování
-      { category: "Zabydlování", subcategory: "Sádrokarton - materiál", phase: ZABYDLOVANI, planCost: 40000, flexibilityPercent: 20, planDays: 3 },
-      { category: "Zabydlování", subcategory: "Sádrokarton - práce", phase: ZABYDLOVANI, planCost: 60000, flexibilityPercent: 15, planDays: 10 },
-      { category: "Zabydlování", subcategory: "Dveře a zárubně", phase: ZABYDLOVANI, planCost: 60000, flexibilityPercent: 20, planDays: 5 },
-      { category: "Zabydlování", subcategory: "Podlahové krytiny", phase: ZABYDLOVANI, planCost: 80000, flexibilityPercent: 25, planDays: 7, note: "Laminát, dlažba, koberec" },
-      { category: "Zabydlování", subcategory: "Malování", phase: ZABYDLOVANI, planCost: 35000, flexibilityPercent: 15, planDays: 7 },
-      { category: "Zabydlování", subcategory: "Kuchyň", phase: ZABYDLOVANI, planCost: 100000, flexibilityPercent: 30, planDays: 14 },
-      { category: "Zabydlování", subcategory: "Koupelna", phase: ZABYDLOVANI, planCost: 80000, flexibilityPercent: 30, planDays: 14, note: "Vana/sprcha, WC, umyvadlo, dlažba" },
-      { category: "Zabydlování", subcategory: "Sanita", phase: ZABYDLOVANI, planCost: 30000, flexibilityPercent: 20, planDays: 3 },
+      { category: "Zabydlování", subcategory: "Sádrokarton - materiál", phase: ZABYDLOVANI, required: false, planCost: 40000, flexibilityPercent: 20, planDays: 3 },
+      { category: "Zabydlování", subcategory: "Sádrokarton - práce", phase: ZABYDLOVANI, required: false, planCost: 60000, flexibilityPercent: 15, planDays: 10 },
+      { category: "Zabydlování", subcategory: "Dveře a zárubně", phase: ZABYDLOVANI, required: false, planCost: 60000, flexibilityPercent: 20, planDays: 5 },
+      { category: "Zabydlování", subcategory: "Podlahové krytiny", phase: ZABYDLOVANI, required: false, planCost: 80000, flexibilityPercent: 25, planDays: 7, note: "Laminát, dlažba, koberec" },
+      { category: "Zabydlování", subcategory: "Malování", phase: ZABYDLOVANI, required: false, planCost: 35000, flexibilityPercent: 15, planDays: 7 },
+      { category: "Zabydlování", subcategory: "Kuchyň", phase: ZABYDLOVANI, required: false, planCost: 100000, flexibilityPercent: 30, planDays: 14 },
+      { category: "Zabydlování", subcategory: "Koupelna", phase: ZABYDLOVANI, required: false, planCost: 80000, flexibilityPercent: 30, planDays: 14, note: "Vana/sprcha, WC, umyvadlo, dlažba" },
+      { category: "Zabydlování", subcategory: "Sanita", phase: ZABYDLOVANI, required: false, planCost: 30000, flexibilityPercent: 20, planDays: 3 },
 
       // Do budoucna
-      { category: "Do budoucna", subcategory: "Zahrada a terasa", phase: DO_BUDOUCNA, planCost: 50000, flexibilityPercent: 100, planDays: 10 },
-      { category: "Do budoucna", subcategory: "Mobiliář", phase: DO_BUDOUCNA, planCost: 80000, flexibilityPercent: 100, planDays: 14 },
-      { category: "Do budoucna", subcategory: "Inteligentní dům", phase: DO_BUDOUCNA, planCost: 40000, flexibilityPercent: 100, planDays: 7, note: "Smart home, automatizace" },
+      { category: "Do budoucna", subcategory: "Zahrada a terasa", phase: DO_BUDOUCNA, required: false, planCost: 50000, flexibilityPercent: 100, planDays: 10 },
+      { category: "Do budoucna", subcategory: "Mobiliář", phase: DO_BUDOUCNA, required: false, planCost: 80000, flexibilityPercent: 100, planDays: 14 },
+      { category: "Do budoucna", subcategory: "Inteligentní dům", phase: DO_BUDOUCNA, required: false, planCost: 40000, flexibilityPercent: 100, planDays: 7, note: "Smart home, automatizace" },
     ],
   },
   {
@@ -115,29 +115,29 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
       { category: "Hrubá stavba", subcategory: "Střecha - konstrukce", phase: HRUBA_STAVBA, required: true, planCost: 180000, flexibilityPercent: 20, planDays: 14, note: "Krov, klempíř" },
       { category: "Hrubá stavba", subcategory: "Střecha - krytina", phase: HRUBA_STAVBA, required: true, planCost: 120000, flexibilityPercent: 15, planDays: 7, note: "Tašky, folie, doplňky" },
       { category: "Hrubá stavba", subcategory: "Okna a dveře", phase: HRUBA_STAVBA, required: true, planCost: 150000, flexibilityPercent: 20, planDays: 7 },
-      { category: "Hrubá stavba", subcategory: "Vnitřní omítky", phase: HRUBA_STAVBA, planCost: 120000, flexibilityPercent: 15, planDays: 21 },
-      { category: "Hrubá stavba", subcategory: "Fasáda", phase: HRUBA_STAVBA, planCost: 200000, flexibilityPercent: 20, planDays: 21, note: "Zateplení, omítka, barva" },
+      { category: "Hrubá stavba", subcategory: "Vnitřní omítky", phase: HRUBA_STAVBA, required: false, planCost: 120000, flexibilityPercent: 15, planDays: 21 },
+      { category: "Hrubá stavba", subcategory: "Fasáda", phase: HRUBA_STAVBA, required: false, planCost: 200000, flexibilityPercent: 20, planDays: 21, note: "Zateplení, omítka, barva" },
 
       // Rozvody a sítě
-      { category: "Rozvody a sítě", subcategory: "Rozvody vody", phase: HRUBA_STAVBA, planCost: 80000, flexibilityPercent: 25, planDays: 10 },
-      { category: "Rozvody a sítě", subcategory: "Odpadní potrubí", phase: HRUBA_STAVBA, planCost: 60000, flexibilityPercent: 20, planDays: 7 },
-      { category: "Rozvody a sítě", subcategory: "Elektroinstalace", phase: HRUBA_STAVBA, planCost: 180000, flexibilityPercent: 20, planDays: 21 },
-      { category: "Rozvody a sítě", subcategory: "Vytápění - zdroj", phase: HRUBA_STAVBA, planCost: 250000, flexibilityPercent: 30, planDays: 10, note: "Tepelné čerpadlo nebo kotel" },
-      { category: "Rozvody a sítě", subcategory: "Podlahové topení", phase: HRUBA_STAVBA, planCost: 120000, flexibilityPercent: 20, planDays: 10 },
+      { category: "Rozvody a sítě", subcategory: "Rozvody vody", phase: HRUBA_STAVBA, required: false, planCost: 80000, flexibilityPercent: 25, planDays: 10 },
+      { category: "Rozvody a sítě", subcategory: "Odpadní potrubí", phase: HRUBA_STAVBA, required: false, planCost: 60000, flexibilityPercent: 20, planDays: 7 },
+      { category: "Rozvody a sítě", subcategory: "Elektroinstalace", phase: HRUBA_STAVBA, required: false, planCost: 180000, flexibilityPercent: 20, planDays: 21 },
+      { category: "Rozvody a sítě", subcategory: "Vytápění - zdroj", phase: HRUBA_STAVBA, required: false, planCost: 250000, flexibilityPercent: 30, planDays: 10, note: "Tepelné čerpadlo nebo kotel" },
+      { category: "Rozvody a sítě", subcategory: "Podlahové topení", phase: HRUBA_STAVBA, required: false, planCost: 120000, flexibilityPercent: 20, planDays: 10 },
 
       // Zabydlování
-      { category: "Zabydlování", subcategory: "Sádrokartony", phase: ZABYDLOVANI, planCost: 100000, flexibilityPercent: 20, planDays: 14 },
-      { category: "Zabydlování", subcategory: "Podlahové krytiny", phase: ZABYDLOVANI, planCost: 120000, flexibilityPercent: 25, planDays: 10 },
-      { category: "Zabydlování", subcategory: "Dveře a kování", phase: ZABYDLOVANI, planCost: 80000, flexibilityPercent: 20, planDays: 7 },
-      { category: "Zabydlování", subcategory: "Malování", phase: ZABYDLOVANI, planCost: 50000, flexibilityPercent: 15, planDays: 10 },
-      { category: "Zabydlování", subcategory: "Kuchyně", phase: ZABYDLOVANI, planCost: 150000, flexibilityPercent: 30, planDays: 21 },
-      { category: "Zabydlování", subcategory: "Koupelny", phase: ZABYDLOVANI, planCost: 100000, flexibilityPercent: 30, planDays: 14 },
-      { category: "Zabydlování", subcategory: "Schodiště", phase: ZABYDLOVANI, planCost: 80000, flexibilityPercent: 25, planDays: 14 },
+      { category: "Zabydlování", subcategory: "Sádrokartony", phase: ZABYDLOVANI, required: false, planCost: 100000, flexibilityPercent: 20, planDays: 14 },
+      { category: "Zabydlování", subcategory: "Podlahové krytiny", phase: ZABYDLOVANI, required: false, planCost: 120000, flexibilityPercent: 25, planDays: 10 },
+      { category: "Zabydlování", subcategory: "Dveře a kování", phase: ZABYDLOVANI, required: false, planCost: 80000, flexibilityPercent: 20, planDays: 7 },
+      { category: "Zabydlování", subcategory: "Malování", phase: ZABYDLOVANI, required: false, planCost: 50000, flexibilityPercent: 15, planDays: 10 },
+      { category: "Zabydlování", subcategory: "Kuchyně", phase: ZABYDLOVANI, required: false, planCost: 150000, flexibilityPercent: 30, planDays: 21 },
+      { category: "Zabydlování", subcategory: "Koupelny", phase: ZABYDLOVANI, required: false, planCost: 100000, flexibilityPercent: 30, planDays: 14 },
+      { category: "Zabydlování", subcategory: "Schodiště", phase: ZABYDLOVANI, required: false, planCost: 80000, flexibilityPercent: 25, planDays: 14 },
 
       // Do budoucna
-      { category: "Do budoucna", subcategory: "Zahrada a plot", phase: DO_BUDOUCNA, planCost: 100000, flexibilityPercent: 100, planDays: 21 },
-      { category: "Do budoucna", subcategory: "Příjezdová cesta", phase: DO_BUDOUCNA, planCost: 80000, flexibilityPercent: 50, planDays: 7 },
-      { category: "Do budoucna", subcategory: "Mobiliář", phase: DO_BUDOUCNA, planCost: 120000, flexibilityPercent: 100, planDays: 21 },
+      { category: "Do budoucna", subcategory: "Zahrada a plot", phase: DO_BUDOUCNA, required: false, planCost: 100000, flexibilityPercent: 100, planDays: 21 },
+      { category: "Do budoucna", subcategory: "Příjezdová cesta", phase: DO_BUDOUCNA, required: false, planCost: 80000, flexibilityPercent: 50, planDays: 7 },
+      { category: "Do budoucna", subcategory: "Mobiliář", phase: DO_BUDOUCNA, required: false, planCost: 120000, flexibilityPercent: 100, planDays: 21 },
     ],
   },
   {
@@ -146,21 +146,21 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
     description: "Vybavení a úpravy interiéru (malování, podlahy, vybavení).",
     items: [
       { category: "Příprava", subcategory: "Návrh interiéru", phase: PRIPRAVA, required: true, planCost: 40000, flexibilityPercent: 20, planDays: 21, note: "Interiérový designér" },
-      { category: "Příprava", subcategory: "Výběr materiálů", phase: PRIPRAVA, planCost: 5000, flexibilityPercent: 50, planDays: 14, note: "Vzorníky, výběr" },
-      { category: "Příprava", subcategory: "Nátěry - materiál", phase: PRIPRAVA, planCost: 15000, flexibilityPercent: 20, planDays: 3 },
-      { category: "Demolice", subcategory: "Odstranění starých podlah a nábytku", phase: DEMOLICE, planCost: 20000, flexibilityPercent: 30, planDays: 5 },
-      { category: "Demolice", subcategory: "Odvoz", phase: DEMOLICE, planCost: 8000, flexibilityPercent: 30, planDays: 2 },
+      { category: "Příprava", subcategory: "Výběr materiálů", phase: PRIPRAVA, required: false, planCost: 5000, flexibilityPercent: 50, planDays: 14, note: "Vzorníky, výběr" },
+      { category: "Příprava", subcategory: "Nátěry - materiál", phase: PRIPRAVA, required: false, planCost: 15000, flexibilityPercent: 20, planDays: 3 },
+      { category: "Demolice", subcategory: "Odstranění starých podlah a nábytku", phase: DEMOLICE, required: false, planCost: 20000, flexibilityPercent: 30, planDays: 5 },
+      { category: "Demolice", subcategory: "Odvoz", phase: DEMOLICE, required: false, planCost: 8000, flexibilityPercent: 30, planDays: 2 },
       { category: "Zabydlování", subcategory: "Malování stěn", phase: ZABYDLOVANI, required: true, planCost: 30000, flexibilityPercent: 15, planDays: 7 },
-      { category: "Zabydlování", subcategory: "Podlahy - laminát", phase: ZABYDLOVANI, planCost: 50000, flexibilityPercent: 20, planDays: 5 },
-      { category: "Zabydlování", subcategory: "Podlahy - dlažba", phase: ZABYDLOVANI, planCost: 40000, flexibilityPercent: 20, planDays: 5, note: "Koupelna, kuchyň" },
-      { category: "Zabydlování", subcategory: "Sádrokarton prvky", phase: ZABYDLOVANI, planCost: 30000, flexibilityPercent: 25, planDays: 5, note: "Příčky, podhledy" },
-      { category: "Zabydlování", subcategory: "Dveře", phase: ZABYDLOVANI, planCost: 40000, flexibilityPercent: 20, planDays: 3 },
-      { category: "Zabydlování", subcategory: "Kuchyňská linka", phase: ZABYDLOVANI, planCost: 120000, flexibilityPercent: 30, planDays: 14 },
-      { category: "Zabydlování", subcategory: "Vestavěné skříně", phase: ZABYDLOVANI, planCost: 60000, flexibilityPercent: 25, planDays: 14 },
-      { category: "Zabydlování", subcategory: "Osvětlení", phase: ZABYDLOVANI, planCost: 25000, flexibilityPercent: 25, planDays: 3 },
-      { category: "Zabydlování", subcategory: "Koupelna - zařízení", phase: ZABYDLOVANI, planCost: 60000, flexibilityPercent: 30, planDays: 7 },
-      { category: "Zabydlování", subcategory: "Nábytek", phase: ZABYDLOVANI, planCost: 80000, flexibilityPercent: 100, planDays: 14 },
-      { category: "Do budoucna", subcategory: "Dekorace a doplňky", phase: DO_BUDOUCNA, planCost: 20000, flexibilityPercent: 100, planDays: 7 },
+      { category: "Zabydlování", subcategory: "Podlahy - laminát", phase: ZABYDLOVANI, required: false, planCost: 50000, flexibilityPercent: 20, planDays: 5 },
+      { category: "Zabydlování", subcategory: "Podlahy - dlažba", phase: ZABYDLOVANI, required: false, planCost: 40000, flexibilityPercent: 20, planDays: 5, note: "Koupelna, kuchyň" },
+      { category: "Zabydlování", subcategory: "Sádrokarton prvky", phase: ZABYDLOVANI, required: false, planCost: 30000, flexibilityPercent: 25, planDays: 5, note: "Příčky, podhledy" },
+      { category: "Zabydlování", subcategory: "Dveře", phase: ZABYDLOVANI, required: false, planCost: 40000, flexibilityPercent: 20, planDays: 3 },
+      { category: "Zabydlování", subcategory: "Kuchyňská linka", phase: ZABYDLOVANI, required: false, planCost: 120000, flexibilityPercent: 30, planDays: 14 },
+      { category: "Zabydlování", subcategory: "Vestavěné skříně", phase: ZABYDLOVANI, required: false, planCost: 60000, flexibilityPercent: 25, planDays: 14 },
+      { category: "Zabydlování", subcategory: "Osvětlení", phase: ZABYDLOVANI, required: false, planCost: 25000, flexibilityPercent: 25, planDays: 3 },
+      { category: "Zabydlování", subcategory: "Koupelna - zařízení", phase: ZABYDLOVANI, required: false, planCost: 60000, flexibilityPercent: 30, planDays: 7 },
+      { category: "Zabydlování", subcategory: "Nábytek", phase: ZABYDLOVANI, required: false, planCost: 80000, flexibilityPercent: 100, planDays: 14 },
+      { category: "Do budoucna", subcategory: "Dekorace a doplňky", phase: DO_BUDOUCNA, required: false, planCost: 20000, flexibilityPercent: 100, planDays: 7 },
     ],
   },
   {
@@ -175,14 +175,14 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
       { category: "Hrubá stavba", subcategory: "Základ", phase: HRUBA_STAVBA, required: true, planCost: 100000, flexibilityPercent: 25, planDays: 10 },
       { category: "Hrubá stavba", subcategory: "Zdění", phase: HRUBA_STAVBA, required: true, planCost: 120000, flexibilityPercent: 20, planDays: 21 },
       { category: "Hrubá stavba", subcategory: "Střecha", phase: HRUBA_STAVBA, required: true, planCost: 100000, flexibilityPercent: 20, planDays: 10 },
-      { category: "Hrubá stavba", subcategory: "Okna a dveře", phase: HRUBA_STAVBA, planCost: 50000, flexibilityPercent: 20, planDays: 5 },
-      { category: "Hrubá stavba", subcategory: "Propojení s existujícím objektem", phase: HRUBA_STAVBA, planCost: 40000, flexibilityPercent: 30, planDays: 7, note: "Průraz, izolace, dilatace" },
-      { category: "Rozvody a sítě", subcategory: "Elektroinstalace", phase: HRUBA_STAVBA, planCost: 50000, flexibilityPercent: 20, planDays: 7 },
-      { category: "Rozvody a sítě", subcategory: "Vytápění", phase: HRUBA_STAVBA, planCost: 60000, flexibilityPercent: 25, planDays: 5, note: "Prodloužení stávajícího vytápění" },
-      { category: "Zabydlování", subcategory: "Omítky", phase: ZABYDLOVANI, planCost: 40000, flexibilityPercent: 15, planDays: 7 },
-      { category: "Zabydlování", subcategory: "Podlahy", phase: ZABYDLOVANI, planCost: 40000, flexibilityPercent: 20, planDays: 5 },
-      { category: "Zabydlování", subcategory: "Malování", phase: ZABYDLOVANI, planCost: 20000, flexibilityPercent: 15, planDays: 5 },
-      { category: "Zabydlování", subcategory: "Fasáda", phase: ZABYDLOVANI, planCost: 60000, flexibilityPercent: 20, planDays: 7, note: "Zateplení a sjednocení s existujícím objektem" },
+      { category: "Hrubá stavba", subcategory: "Okna a dveře", phase: HRUBA_STAVBA, required: false, planCost: 50000, flexibilityPercent: 20, planDays: 5 },
+      { category: "Hrubá stavba", subcategory: "Propojení s existujícím objektem", phase: HRUBA_STAVBA, required: false, planCost: 40000, flexibilityPercent: 30, planDays: 7, note: "Průraz, izolace, dilatace" },
+      { category: "Rozvody a sítě", subcategory: "Elektroinstalace", phase: HRUBA_STAVBA, required: false, planCost: 50000, flexibilityPercent: 20, planDays: 7 },
+      { category: "Rozvody a sítě", subcategory: "Vytápění", phase: HRUBA_STAVBA, required: false, planCost: 60000, flexibilityPercent: 25, planDays: 5, note: "Prodloužení stávajícího vytápění" },
+      { category: "Zabydlování", subcategory: "Omítky", phase: ZABYDLOVANI, required: false, planCost: 40000, flexibilityPercent: 15, planDays: 7 },
+      { category: "Zabydlování", subcategory: "Podlahy", phase: ZABYDLOVANI, required: false, planCost: 40000, flexibilityPercent: 20, planDays: 5 },
+      { category: "Zabydlování", subcategory: "Malování", phase: ZABYDLOVANI, required: false, planCost: 20000, flexibilityPercent: 15, planDays: 5 },
+      { category: "Zabydlování", subcategory: "Fasáda", phase: ZABYDLOVANI, required: false, planCost: 60000, flexibilityPercent: 20, planDays: 7, note: "Zateplení a sjednocení s existujícím objektem" },
     ],
   },
   {
@@ -198,35 +198,35 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
       { category: "Demolice", subcategory: "Kontejner a odvoz suti", phase: DEMOLICE, required: true, planCost: 12000, flexibilityPercent: 20, planDays: 3 },
 
       // Hrubá stavba
-      { category: "Hrubá stavba", subcategory: "Vnitřní omítky - materiál", phase: HRUBA_STAVBA, planCost: 25000, flexibilityPercent: 20, planDays: 3 },
+      { category: "Hrubá stavba", subcategory: "Vnitřní omítky - materiál", phase: HRUBA_STAVBA, required: false, planCost: 25000, flexibilityPercent: 20, planDays: 3 },
       { category: "Hrubá stavba", subcategory: "Vnitřní omítky - práce", phase: HRUBA_STAVBA, required: true, planCost: 45000, flexibilityPercent: 15, planDays: 10 },
-      { category: "Hrubá stavba", subcategory: "Sádrokarton příčky - materiál", phase: HRUBA_STAVBA, planCost: 20000, flexibilityPercent: 20, planDays: 2 },
-      { category: "Hrubá stavba", subcategory: "Sádrokarton příčky - práce", phase: HRUBA_STAVBA, planCost: 30000, flexibilityPercent: 15, planDays: 7 },
+      { category: "Hrubá stavba", subcategory: "Sádrokarton příčky - materiál", phase: HRUBA_STAVBA, required: false, planCost: 20000, flexibilityPercent: 20, planDays: 2 },
+      { category: "Hrubá stavba", subcategory: "Sádrokarton příčky - práce", phase: HRUBA_STAVBA, required: false, planCost: 30000, flexibilityPercent: 15, planDays: 7 },
 
       // Rozvody a sítě
       { category: "Rozvody a sítě", subcategory: "Elektroinstalace", phase: HRUBA_STAVBA, required: true, planCost: 90000, flexibilityPercent: 20, planDays: 10, note: "Rozvody, zásuvky, vypínače, jističové skříně" },
       { category: "Rozvody a sítě", subcategory: "Rozvody vody a odpadu", phase: HRUBA_STAVBA, required: true, planCost: 45000, flexibilityPercent: 25, planDays: 5 },
-      { category: "Rozvody a sítě", subcategory: "Vytápění - úprava radiátorů", phase: HRUBA_STAVBA, planCost: 35000, flexibilityPercent: 30, planDays: 5, note: "Výměna radiátorů a úprava rozvodů" },
+      { category: "Rozvody a sítě", subcategory: "Vytápění - úprava radiátorů", phase: HRUBA_STAVBA, required: false, planCost: 35000, flexibilityPercent: 30, planDays: 5, note: "Výměna radiátorů a úprava rozvodů" },
 
       // Koupelna
-      { category: "Koupelna", subcategory: "Obklady a dlažba - materiál i práce", phase: ZABYDLOVANI, planCost: 40000, flexibilityPercent: 20, planDays: 5 },
+      { category: "Koupelna", subcategory: "Obklady a dlažba - materiál i práce", phase: ZABYDLOVANI, required: false, planCost: 40000, flexibilityPercent: 20, planDays: 5 },
       { category: "Koupelna", subcategory: "Vana/sprcha, WC, umyvadlo", phase: ZABYDLOVANI, required: true, planCost: 40000, flexibilityPercent: 25, planDays: 3 },
-      { category: "Koupelna", subcategory: "Práce - montáž", phase: ZABYDLOVANI, planCost: 30000, flexibilityPercent: 20, planDays: 7 },
+      { category: "Koupelna", subcategory: "Práce - montáž", phase: ZABYDLOVANI, required: false, planCost: 30000, flexibilityPercent: 20, planDays: 7 },
 
       // Kuchyně
       { category: "Kuchyně", subcategory: "Kuchyňská linka - dodávka", phase: ZABYDLOVANI, required: true, planCost: 100000, flexibilityPercent: 25, planDays: 21, note: "Včetně montáže" },
-      { category: "Kuchyně", subcategory: "Spotřebiče", phase: ZABYDLOVANI, planCost: 55000, flexibilityPercent: 30, planDays: 7, note: "Sporák, digestoř, lednice, myčka" },
-      { category: "Kuchyně", subcategory: "Instalace a připojení", phase: ZABYDLOVANI, planCost: 15000, flexibilityPercent: 20, planDays: 3 },
+      { category: "Kuchyně", subcategory: "Spotřebiče", phase: ZABYDLOVANI, required: false, planCost: 55000, flexibilityPercent: 30, planDays: 7, note: "Sporák, digestoř, lednice, myčka" },
+      { category: "Kuchyně", subcategory: "Instalace a připojení", phase: ZABYDLOVANI, required: false, planCost: 15000, flexibilityPercent: 20, planDays: 3 },
 
       // Podlahy
       { category: "Podlahy", subcategory: "Laminát - materiál i práce", phase: ZABYDLOVANI, required: true, planCost: 50000, flexibilityPercent: 20, planDays: 5 },
-      { category: "Podlahy", subcategory: "Dlažba (koupelna, kuchyň)", phase: ZABYDLOVANI, planCost: 25000, flexibilityPercent: 20, planDays: 4 },
+      { category: "Podlahy", subcategory: "Dlažba (koupelna, kuchyň)", phase: ZABYDLOVANI, required: false, planCost: 25000, flexibilityPercent: 20, planDays: 4 },
 
       // Malování
       { category: "Malování", subcategory: "Stěny a stropy", phase: ZABYDLOVANI, required: true, planCost: 40000, flexibilityPercent: 15, planDays: 7 },
 
       // Do budoucna
-      { category: "Do budoucna", subcategory: "Drobné opravy a rezerva", phase: DO_BUDOUCNA, planCost: 30000, flexibilityPercent: 100, planDays: 5, note: "Rezerva na nenadálé práce" },
+      { category: "Do budoucna", subcategory: "Drobné opravy a rezerva", phase: DO_BUDOUCNA, required: false, planCost: 30000, flexibilityPercent: 100, planDays: 5, note: "Rezerva na nenadálé práce" },
     ],
   },
   {
@@ -254,7 +254,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
 
       // Vybavení
       { category: "Vybavení", subcategory: "Vana/sprcha, WC, umyvadlo", phase: ZABYDLOVANI, required: true, planCost: 26000, flexibilityPercent: 30, planDays: 1, note: "Sanitární keramika a baterie" },
-      { category: "Vybavení", subcategory: "Montáž vybavení - práce", phase: ZABYDLOVANI, planCost: 8000, flexibilityPercent: 20, planDays: 2 },
+      { category: "Vybavení", subcategory: "Montáž vybavení - práce", phase: ZABYDLOVANI, required: false, planCost: 8000, flexibilityPercent: 20, planDays: 2 },
     ],
   },
   {
@@ -273,7 +273,7 @@ export const PROJECT_TEMPLATES: ProjectTemplate[] = [
 
       // Izolace
       { category: "Izolace", subcategory: "Hydroizolace - folie a parozábrana", phase: HRUBA_STAVBA, required: true, planCost: 25000, flexibilityPercent: 20, planDays: 3, note: "Podkrovní a parotěsné fólie" },
-      { category: "Izolace", subcategory: "Tepelná izolace", phase: HRUBA_STAVBA, planCost: 30000, flexibilityPercent: 30, planDays: 4, note: "Minerální vlna mezi krokve" },
+      { category: "Izolace", subcategory: "Tepelná izolace", phase: HRUBA_STAVBA, required: false, planCost: 30000, flexibilityPercent: 30, planDays: 4, note: "Minerální vlna mezi krokve" },
 
       // Krytina
       { category: "Krytina", subcategory: "Krytina - materiál (tašky)", phase: ZABYDLOVANI, required: true, planCost: 80000, flexibilityPercent: 15, planDays: 5, note: "Betónové tašky, hřebeny, doplňky" },

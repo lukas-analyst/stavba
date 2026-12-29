@@ -243,8 +243,18 @@ export const optionalCuidOrNull = z.union([cuidSchema, z.null(), z.undefined()])
  *
  * If `t` is not provided (e.g. in tests or non-route contexts), the code
  * itself is returned as the message — this is useful for debugging.
+ *
+ * The `params` type MUST match next-intl's `Translator` contract
+ * (`Record<string, string | number | Date>`): TypeScript checks function
+ * assignability contravariantly, so a `Translator` is only assignable to
+ * this type when the param types are identical. Using the looser
+ * `Record<string, unknown>` here caused 102 type errors across every
+ * API route passing next-intl's `t` into these helpers.
  */
-export type TranslateFn = (key: string, params?: Record<string, unknown>) => string;
+export type TranslateFn = (
+  key: string,
+  params?: Record<string, string | number | Date>,
+) => string;
 
 /**
  * Translate an error code via `t`, but ONLY if the code looks like an i18n

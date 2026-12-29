@@ -14,163 +14,33 @@
   "scripts/seed.ts": {
     "TS2322": 1
   },
-  "src/app/api/account/recover/route.ts": {
-    "TS2345": 1
-  },
-  "src/app/api/account/route.ts": {
-    "TS2345": 1
-  },
   "src/app/api/admin/backfill-converted/route.ts": {
     "TS2322": 2,
     "TS2554": 5
   },
-  "src/app/api/analytics/claim-guest/route.ts": {
-    "TS2345": 1
-  },
-  "src/app/api/analytics/guest/route.ts": {
-    "TS2345": 1
-  },
-  "src/app/api/analytics/route.ts": {
-    "TS2345": 1
-  },
-  "src/app/api/attachments/[id]/route.ts": {
-    "TS2345": 3
-  },
-  "src/app/api/auth/audit-log/route.ts": {
-    "TS2345": 1
-  },
-  "src/app/api/auth/forgot-password/route.ts": {
-    "TS2345": 1
-  },
-  "src/app/api/auth/register/route.ts": {
-    "TS2345": 1
-  },
-  "src/app/api/auth/reset-password/route.ts": {
-    "TS2345": 1
-  },
-  "src/app/api/auth/verify-email/route.ts": {
-    "TS2345": 1
-  },
-  "src/app/api/budget-items/[id]/comments/route.ts": {
-    "TS2345": 3
-  },
-  "src/app/api/budget-items/[id]/duplicate/route.ts": {
-    "TS2345": 1
-  },
-  "src/app/api/budget-items/[id]/route.ts": {
-    "TS2345": 3
-  },
-  "src/app/api/comments/[id]/route.ts": {
-    "TS2345": 1
-  },
-  "src/app/api/contacts/[id]/persons/[personId]/route.ts": {
-    "TS2345": 5
-  },
-  "src/app/api/contacts/[id]/persons/route.ts": {
-    "TS2345": 3
-  },
-  "src/app/api/contacts/[id]/route.ts": {
-    "TS2345": 3
-  },
   "src/app/api/cron/process-recurring-payments/route.ts": {
     "TS2554": 3
   },
-  "src/app/api/invitations/[token]/accept/route.ts": {
-    "TS2345": 1
-  },
-  "src/app/api/invitations/[token]/reject/route.ts": {
-    "TS2345": 1
-  },
   "src/app/api/notes/[id]/route.ts": {
-    "TS2322": 1,
-    "TS2345": 3
-  },
-  "src/app/api/payments/[id]/route.ts": {
-    "TS2345": 3
-  },
-  "src/app/api/projects/[id]/attachments/route.ts": {
-    "TS2345": 3
+    "TS2322": 1
   },
   "src/app/api/projects/[id]/audit/route.ts": {
-    "TS2305": 1,
-    "TS2345": 3
-  },
-  "src/app/api/projects/[id]/budget/route.ts": {
-    "TS2345": 3
-  },
-  "src/app/api/projects/[id]/contacts/[contactId]/timeseries/route.ts": {
-    "TS2345": 2
-  },
-  "src/app/api/projects/[id]/contacts/route.ts": {
-    "TS2345": 3
+    "TS2305": 1
   },
   "src/app/api/projects/[id]/export-pdf/route.ts": {
-    "TS2339": 1,
-    "TS2345": 1
-  },
-  "src/app/api/projects/[id]/invitations/[invitationId]/route.ts": {
-    "TS2345": 2
-  },
-  "src/app/api/projects/[id]/invitations/route.ts": {
-    "TS2345": 3
-  },
-  "src/app/api/projects/[id]/members/[memberId]/route.ts": {
-    "TS2345": 5
-  },
-  "src/app/api/projects/[id]/members/route.ts": {
-    "TS2345": 3
-  },
-  "src/app/api/projects/[id]/notes/route.ts": {
-    "TS2345": 3
-  },
-  "src/app/api/projects/[id]/payments/route.ts": {
-    "TS2345": 3
-  },
-  "src/app/api/projects/[id]/reorder/route.ts": {
-    "TS2345": 2
-  },
-  "src/app/api/projects/[id]/request-access/route.ts": {
-    "TS2345": 1
+    "TS2339": 1
   },
   "src/app/api/projects/[id]/route.ts": {
-    "TS2322": 1,
-    "TS2345": 4
-  },
-  "src/app/api/projects/[id]/snapshots/route.ts": {
-    "TS2345": 3
-  },
-  "src/app/api/projects/[id]/time/route.ts": {
-    "TS2345": 3
-  },
-  "src/app/api/projects/from-template/route.ts": {
-    "TS2345": 1
-  },
-  "src/app/api/projects/route.ts": {
-    "TS2345": 1
+    "TS2322": 1
   },
   "src/app/api/revalidate/route.ts": {
-    "TS2345": 1,
     "TS2554": 1
   },
-  "src/app/api/snapshots/[id]/route.ts": {
-    "TS2345": 1
-  },
-  "src/app/api/time-entries/[id]/route.ts": {
-    "TS2345": 3
-  },
-  "src/app/api/users/[id]/route.ts": {
-    "TS2345": 3
-  },
   "src/app/api/users/profile/export-templates/[templateId]/route.ts": {
-    "TS2322": 1,
-    "TS2345": 3
+    "TS2322": 1
   },
   "src/app/api/users/profile/export-templates/route.ts": {
-    "TS2322": 2,
-    "TS2345": 1
-  },
-  "src/app/api/users/profile/password/route.ts": {
-    "TS2345": 1
+    "TS2322": 2
   },
   "src/app/invite/[token]/page.tsx": {
     "TS18047": 4
@@ -232,17 +102,5 @@
   "src/lib/dashboard-cache.ts": {
     "TS2339": 1,
     "TS2554": 1
-  },
-  "src/lib/project-templates.ts": {
-    "TS2741": 74
-  },
-  "src/utils/supabase/client.ts": {
-    "TS2307": 1
-  },
-  "src/utils/supabase/middleware.ts": {
-    "TS2307": 1
-  },
-  "src/utils/supabase/server.ts": {
-    "TS2307": 1
   }
 }
