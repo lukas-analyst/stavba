@@ -26,6 +26,12 @@ jobs:
       - name: Instalace závislostí
         run: bun install --frozen-lockfile
 
+      # src/generated/ je gitignored a generuje se v predev/prebuild —
+      # v čerstvém checkoutu chybí, takže typecheck by hlásil TS2307 na
+      # @/generated/version. (Skript je idempotentní.)
+      - name: Generace verzových metadat (src/generated)
+        run: bun run scripts/generate-version.ts
+
       - name: ESLint
         run: bun run lint
 
