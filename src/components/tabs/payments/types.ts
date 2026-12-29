@@ -77,7 +77,9 @@ export interface PaymentDialogProps {
    */
   projectCurrency?: string;
   budgetItems: { id: string; category: string; subcategory: string | null; parentId?: string | null; completed?: boolean }[];
-  contacts: { id: string; name: string; type: string }[];
+  // Shape of `Contact` minus fields this dialog doesn't use; role/company
+  // are included because the SearchableSelect hint renders them.
+  contacts: { id: string; name: string; type: string; role?: string | null; company?: string | null }[];
   /**
    * All payments in the project. Used to populate the "Připojit k faktuře"
    * Select in edit mode — lists installment-parent payments (invoiceTotal != null)

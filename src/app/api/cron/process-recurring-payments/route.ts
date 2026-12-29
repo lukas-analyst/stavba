@@ -190,9 +190,9 @@ export async function GET(request: Request) {
     // next refresh (15s TTL would catch it eventually, but a proactive
     // bust keeps dashboards + payment tables in sync immediately).
     try {
-      revalidateTag("payments");
-      revalidateTag("dashboards");
-      revalidateTag("budgets");
+      revalidateTag("payments", "max");
+      revalidateTag("dashboards", "max");
+      revalidateTag("budgets", "max");
     } catch {
       // Non-fatal — caches will expire via TTL anyway.
     }

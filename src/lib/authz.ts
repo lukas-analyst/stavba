@@ -156,7 +156,7 @@ type ProjectAccessResult =
   | {
       ok: true;
       user: SessionUser;
-      project: { id: string; ownerId: string; name: string };
+      project: { id: string; ownerId: string; name: string; currency: string };
       role: "owner" | "editor" | "viewer" | "admin";
     }
   | {
@@ -234,7 +234,7 @@ export async function requireProjectAccess(
   if (fullUser?.isAdmin) {
     const project = await db.project.findUnique({
       where: { id: projectId },
-      select: { id: true, ownerId: true, name: true },
+      select: { id: true, ownerId: true, name: true, currency: true },
     });
     if (!project) {
       return {
@@ -252,7 +252,9 @@ export async function requireProjectAccess(
   // 3. Fetch the project (just the fields we need for auth decision)
   const project = await db.project.findUnique({
     where: { id: projectId },
-    select: { id: true, ownerId: true, name: true },
+    // `currency` is included for callers (e.g. PDF export) that need the
+    // project's default currency without an extra round-trip.
+    select: { id: true, ownerId: true, name: true, currency: true },
   });
 
   if (!project) {

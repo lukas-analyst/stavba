@@ -74,7 +74,7 @@ export async function POST(request: Request) {
     }
 
     for (const tag of tags) {
-      revalidateTag(tag);
+      revalidateTag(tag, "max");
     }
 
     // Fire-and-forget: refresh materialized views in the background.

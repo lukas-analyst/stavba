@@ -155,6 +155,7 @@ export const getDashboardData = unstable_cache(
         floors: true,
         propertyNote: true,
         ownerId: true,
+        starred: true,
       },
     });
     if (!project) return null;
@@ -563,6 +564,10 @@ export const getDashboardData = unstable_cache(
         status: project.status,
         startDate: project.startDate ? project.startDate.toISOString() : null,
         endDate: project.endDate ? project.endDate.toISOString() : null,
+        // Map link fields — dashboard-tab renders a map link when mapUrl
+        // or fullAddress is set (previously missing → link never rendered).
+        fullAddress: project.fullAddress,
+        mapUrl: project.mapUrl,
       },
       totals: {
         planTotal,
@@ -610,5 +615,5 @@ export const getDashboardData = unstable_cache(
 // =====================================================================
 export async function invalidateDashboard(projectId: string) {
   const { revalidateTag } = await import("next/cache");
-  revalidateTag("dashboards");
+  revalidateTag("dashboards", "max");
 }

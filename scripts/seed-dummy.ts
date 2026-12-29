@@ -88,11 +88,9 @@ async function main() {
   await db.snapshot.deleteMany();
   await db.auditLog.deleteMany();
   await db.projectInvitation.deleteMany();
-  await db.projectShareLink.deleteMany();
   await db.projectMember.deleteMany();
   await db.project.deleteMany();
   await db.account.deleteMany();
-  await db.session.deleteMany();
   await db.user.deleteMany();
   console.log("   ✅ All data deleted\n");
 

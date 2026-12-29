@@ -127,6 +127,9 @@ export type BudgetItem = {
   contactId: string | null;
   contact?: { id: string; name: string; role: string | null; phone: string | null } | null;
   sortOrder: number;
+  // Server-side creation timestamp (ISO string) — the budget GET endpoint
+  // returns it and the optimistic reorder cache sorts by it.
+  createdAt: string;
   _count?: { payments: number; timeEntries: number; comments: number };
   // External hyperlinks (1:N) — present when the budget GET endpoint
   // includes them. Ordered by sortOrder.
@@ -1163,17 +1166,16 @@ export type Comment = {
 export function useComments(budgetItemId: string | null) {
   return useQuery<Comment[]>({
     queryKey: ["comments", budgetItemId],
-    staleTime: 15 * 1000, // 15s — comments update on mutations
+    // Comments are conversation-like and users expect to always see the
+    // latest ones when they open a dialog. Immediately stale + force a
+    // refetch on every mount.
+    staleTime: 0,
     queryFn: async () => {
       const res = await fetch(`/api/budget-items/${budgetItemId}/comments`);
       if (!res.ok) throw new Error("Failed to load comments");
       return res.json();
     },
     enabled: !!budgetItemId,
-    // Comments are conversation-like and users expect to always see the
-    // latest ones when they open a dialog. Force a refetch on every mount
-    // and treat the data as immediately stale.
-    staleTime: 0,
     refetchOnMount: "always",
   });
 }

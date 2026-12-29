@@ -30,6 +30,9 @@ export type DashboardProject = {
   status: string;
   startDate: string | null;
   endDate: string | null;
+  // "Detaily projektu" fields — dashboard-tab renders a map link from them.
+  fullAddress: string | null;
+  mapUrl: string | null;
 };
 
 export type DashboardData = {

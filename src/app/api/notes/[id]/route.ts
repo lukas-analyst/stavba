@@ -63,7 +63,9 @@ export async function PATCH(
       );
     }
 
-    const data: { text?: string; author?: string | null } = {};
+    // `author` is non-nullable in the schema (String) — null is normalized
+    // to "Anonym" below, so the local type doesn't include null.
+    const data: { text?: string; author?: string } = {};
     if (text !== undefined) data.text = text;
     if (author !== undefined) data.author = (author ?? "Anonym").slice(0, 100);
 

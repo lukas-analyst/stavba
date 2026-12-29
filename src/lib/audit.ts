@@ -1,5 +1,6 @@
 import { db } from "@/lib/db";
 import { requireUser } from "@/lib/require-user";
+import type { Prisma } from "@prisma/client";
 import {
   FIELD_LABELS,
   translateValue,
@@ -133,7 +134,7 @@ export async function logChanges(
   }
 
   if (action === "update" && oldData && newData) {
-    const entries = [];
+    const entries: Prisma.AuditLogCreateManyInput[] = [];
     for (const key of Object.keys(newData)) {
       if (key === "updatedAt" || key === "createdAt") continue;
       const oldVal = oldData[key];

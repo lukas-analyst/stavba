@@ -1142,7 +1142,7 @@ interface TimeDialogProps {
   onOpenChange: (open: boolean) => void;
   projectId: string;
   budgetItems: { id: string; category: string; subcategory: string | null; parentId?: string | null; completed?: boolean }[];
-  contacts: { id: string; name: string; type: string }[];
+  contacts: { id: string; name: string; type: string; role?: string | null; company?: string | null }[];
   createTimeEntry: ReturnType<typeof useCreateTimeEntry>;
   updateTimeEntry?: ReturnType<typeof useUpdateTimeEntry>;
   updateBudgetItem: ReturnType<typeof useUpdateBudgetItem>;

@@ -243,18 +243,22 @@ export default function InvitationPage({
     return null;
   }
 
-  const roleId: RoleId = isKnownRole(info.role) ? info.role : "viewer";
+  // TS narrowing doesn't reach into `resolveStatusKey` (function
+  // declarations are hoisted), so bind the narrowed value here.
+  const invitation = info;
+
+  const roleId: RoleId = isKnownRole(invitation.role) ? invitation.role : "viewer";
   const roleLabel = tRoles(roleId);
   const roleDesc = t(`roleDescription.${roleId}`);
-  const isExpired = new Date(info.expiresAt) < new Date();
-  const isUsed = info.status !== "pending";
+  const isExpired = new Date(invitation.expiresAt) < new Date();
+  const isUsed = invitation.status !== "pending";
 
   // Map the DB status (or expired-pending) to a translation key.
   function resolveStatusKey(): InviteStatusKey {
-    if (info.status === "accepted") return "accepted";
-    if (info.status === "rejected") return "rejected";
-    if (info.status === "revoked") return "revoked";
-    if (info.status === "expired" || isExpired) return "expired";
+    if (invitation.status === "accepted") return "accepted";
+    if (invitation.status === "rejected") return "rejected";
+    if (invitation.status === "revoked") return "revoked";
+    if (invitation.status === "expired" || isExpired) return "expired";
     return "invalid";
   }
   const statusLabel = t(`status.${resolveStatusKey()}`);

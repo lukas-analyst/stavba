@@ -101,6 +101,11 @@ export const NAV_SECTIONS: { id: NavSection; labelKey: string }[] = [
 ];
 
 // =====================================================================
+// Localized variant of `NavItem` — returned by `useLocalizedNav()` with the
+// resolved label attached. Consumers rendering the label (AppSidebar's
+// NavButton) should accept this type instead of the raw `NavItem`.
+export type LocalizedNavItem = NavItem & { label: string };
+
 // useLocalizedNav — resolves NAV_ITEMS / NAV_SECTIONS with current locale
 // ---------------------------------------------------------------------
 // Returns the same arrays but with `label` (localized string) attached,
@@ -110,9 +115,12 @@ export const NAV_SECTIONS: { id: NavSection; labelKey: string }[] = [
 //   const { items, sections } = useLocalizedNav();
 //   items[0].label // → "Přehled" (cs) or "Overview" (en)
 // =====================================================================
-export function useLocalizedNav() {
+export function useLocalizedNav(): {
+  items: LocalizedNavItem[];
+  sections: ((typeof NAV_SECTIONS)[number] & { label: string })[];
+} {
   const t = useTranslations("nav");
-  const items = NAV_ITEMS.map((item) => ({
+  const items: LocalizedNavItem[] = NAV_ITEMS.map((item) => ({
     ...item,
     label: t(`items.${item.labelKey}`),
   }));

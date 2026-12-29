@@ -6,7 +6,7 @@ import { useRouter } from "next/navigation";
 import { useSession } from "next-auth/react";
 import { Settings, LogIn, Eye } from "lucide-react";
 import { useTranslations } from "next-intl";
-import { useLocalizedNav, GUEST_VISIBLE_TABS, type NavItem } from "@/lib/navigation";
+import { useLocalizedNav, GUEST_VISIBLE_TABS, type LocalizedNavItem } from "@/lib/navigation";
 import { useAppStore } from "@/lib/store";
 import { useProjects, useProjectMembers } from "@/lib/api";
 import { computeUserRole, roleClears } from "@/lib/roles";
@@ -218,7 +218,7 @@ function NavButton({
   isActive,
   onClick,
 }: {
-  tab: NavItem;
+  tab: LocalizedNavItem;
   isActive: boolean;
   onClick: () => void;
 }) {

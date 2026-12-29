@@ -214,7 +214,9 @@ export async function PATCH(
         floorArea: floorArea !== undefined ? floorArea : undefined,
         floors: floors !== undefined ? floors : undefined,
         propertyNote: propertyNote !== undefined ? propertyNote : undefined,
-        totalBudget: totalBudget !== undefined ? totalBudget : undefined,
+        // Schema column is non-nullable Float — a null request body
+        // (used by the client to "clear" the budget) normalizes to 0.
+        totalBudget: totalBudget !== undefined ? (totalBudget ?? 0) : undefined,
       },
     });
 
