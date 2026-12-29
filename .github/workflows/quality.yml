@@ -1,0 +1,36 @@
+# Kvalitní brány na serveru (GitHub Actions)
+#
+# Zrcadlí .githooks/pre-commit, ale na serveru — ochrana i proti
+# `git commit --no-verify` a rozbitým lokálním prostředím.
+#
+# Pozn.: `bun run typecheck:ratchet` selže pouze při NOVÝCH typových chybách
+# (viz .typecheck-baseline.json) — stávající dluh je postupně splácen,
+# dokud nebude moci být nahrazen přísným `bun run typecheck`.
+# Podrobnosti: docs/TESTS/README.md
+
+name: Quality gates
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: oven-sh/setup-bun@v2
+
+      - name: Instalace závislostí
+        run: bun install --frozen-lockfile
+
+      - name: ESLint
+        run: bun run lint
+
+      - name: TypeScript (ratchet — žádné nové chyby)
+        run: bun run typecheck:ratchet
+
+      - name: Unit testy
+        run: bun run test
