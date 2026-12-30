@@ -113,6 +113,12 @@ function PaymentDialogInner({
   const tPaymentTypes = useTranslations("paymentTypes");
   const locale = useLocale() as Locale;
   const isInstallment = !!payment?.installmentOf;
+  // Invoice-parent edit mode: the edited payment IS an installment invoice
+  // (has `invoiceTotal`). In this mode the final invoice amount is EDITABLE
+  // next to the 1st-installment amount — previously `invoiceTotal` was
+  // silently preserved on submit with no input field, so the user had no
+  // intuitive way to change the invoice's final amount.
+  const isInvoiceParentEdit = isEdit && payment?.invoiceTotal != null;
   const today = new Date().toISOString().substring(0, 10);
 
   // Smart defaults: remember last used values per project (only for create flow)
@@ -157,6 +163,12 @@ function PaymentDialogInner({
   // Installment mode (create-only)
   const [isInvoice, setIsInvoice] = useState(false);
   const [invoiceTotal, setInvoiceTotal] = useState("");
+  // Editable invoice total — edit-mode only (invoice parents). Create mode
+  // uses `invoiceTotal` above; edit mode initializes from the payment being
+  // edited so the user can adjust the final amount of an existing invoice.
+  const [invoiceTotalEdit, setInvoiceTotalEdit] = useState(
+    payment?.invoiceTotal != null ? String(payment.invoiceTotal) : "",
+  );
   const [markCompleted, setMarkCompleted] = useState(false);
 
   // Recurring interval ("none" | "weekly" | "monthly" | "quarterly" | "yearly").
@@ -201,6 +213,7 @@ function PaymentDialogInner({
     setType("receipt");
     setIsInvoice(false);
     setInvoiceTotal("");
+    setInvoiceTotalEdit("");
     setVatRate("");
     setMarkCompleted(false);
     setInstallmentParentId("");
@@ -290,6 +303,27 @@ function PaymentDialogInner({
     if (!isInvoice && (!amount || isNaN(Number(amount.replace(",", "."))))) {
       newErrors.amount = t("dialog.error.amount");
     }
+    // Invoice-parent edit: the final amount must be a valid positive number
+    // and must not drop below what has already been paid via installments
+    // (parent amount + children) — that would show >100% progress on the
+    // invoice cards. The check uses the CURRENT form values, so lowering
+    // the 1st installment at the same time is handled correctly.
+    if (isInvoiceParentEdit) {
+      const totalNum = Number(invoiceTotalEdit.replace(",", "."));
+      if (!invoiceTotalEdit || isNaN(totalNum) || totalNum <= 0) {
+        newErrors.invoiceTotal = t("dialog.error.invoiceTotal");
+      } else {
+        const amountNum = Number(amount.replace(",", "."));
+        const paidTotal =
+          childPayments.reduce((s, c) => s + c.amount, 0) +
+          (isNaN(amountNum) ? (payment?.amount ?? 0) : amountNum);
+        if (totalNum < paidTotal) {
+          newErrors.invoiceTotal = t("dialog.error.invoiceTotalBelowPaid", {
+            paid: formatCzk(paidTotal, locale),
+          });
+        }
+      }
+    }
     setErrors(newErrors);
     if (Object.keys(newErrors).length > 0) return;
 
@@ -317,8 +351,12 @@ function PaymentDialogInner({
           // When the user picks a non-"none" interval, the server
           // recomputes `recurringNextDate` from `date + interval`.
           recurringInterval: recurringInterval === "none" ? null : recurringInterval,
-          // Preserve invoiceTotal if this is an installment parent
-          ...(payment.invoiceTotal != null ? { invoiceTotal: payment.invoiceTotal } : {}),
+          // Invoice parent: send the (possibly edited) invoice total —
+          // the field is now editable in the dialog instead of being
+          // silently preserved.
+          ...(payment.invoiceTotal != null
+            ? { invoiceTotal: Number(invoiceTotalEdit.replace(",", ".")) }
+            : {}),
         };
         // U22: Only include `installmentOf` when the parent-candidate Select
         // is shown (i.e., this payment is a "leaf" that can be linked to a
@@ -682,6 +720,111 @@ function PaymentDialogInner({
             />
           </div>
         </div>
+      ) : isInvoiceParentEdit ? (
+        // Edit mode of an installment invoice — the "final amount"
+        // (invoiceTotal) is editable next to the 1st-installment amount.
+        // A live info line shows paid / remaining / percent and updates
+        // as the user types the new total.
+        <>
+          <div className="grid grid-cols-2 gap-3">
+            <div className="space-y-2">
+              <Label htmlFor="invoiceTotal">{t("dialog.label.invoiceTotal")}</Label>
+              <Input
+                id="invoiceTotal"
+                value={invoiceTotalEdit}
+                onChange={(e) => {
+                  setInvoiceTotalEdit(e.target.value);
+                  if (errors.invoiceTotal)
+                    setErrors((prev) => {
+                      const n = { ...prev };
+                      delete n.invoiceTotal;
+                      return n;
+                    });
+                }}
+                placeholder={t("dialog.placeholder.invoiceTotal")}
+                inputMode="decimal"
+                className={cn(errors.invoiceTotal && "border-destructive")}
+              />
+              {errors.invoiceTotal && (
+                <p className="type-label text-destructive mt-1">{errors.invoiceTotal}</p>
+              )}
+              {(() => {
+                const totalNum = Number(invoiceTotalEdit.replace(",", "."));
+                if (!invoiceTotalEdit || isNaN(totalNum) || totalNum <= 0) return null;
+                const amountNum = Number(amount.replace(",", "."));
+                const paidTotal =
+                  childPayments.reduce((s, c) => s + c.amount, 0) +
+                  (isNaN(amountNum) ? (payment?.amount ?? 0) : amountNum);
+                const remaining = totalNum - paidTotal;
+                const percent = (paidTotal / totalNum) * 100;
+                return (
+                  <p className="type-label tabular-nums text-muted-foreground">
+                    {t("dialog.invoiceTotalEdit.paidInfo", {
+                      paid: formatCzk(paidTotal, locale),
+                      total: formatCzk(totalNum, locale),
+                      remaining: formatCzk(remaining, locale),
+                      percent: percent.toFixed(0),
+                    })}
+                  </p>
+                );
+              })()}
+              <CurrencyConversionPreview
+                amountStr={invoiceTotalEdit}
+                fromCurrency={currency}
+                toCurrency={projectCurrency}
+                rates={exchangeRates}
+                isLoading={ratesLoading}
+              />
+            </div>
+            <div className="space-y-2">
+              <Label htmlFor="amount">{t("dialog.label.firstInstallment")}</Label>
+              <div className="flex gap-2">
+                <Input
+                  id="amount"
+                  value={amount}
+                  onChange={(e) => {
+                    setAmount(e.target.value);
+                    if (errors.amount)
+                      setErrors((prev) => {
+                        const n = { ...prev };
+                        delete n.amount;
+                        return n;
+                      });
+                  }}
+                  placeholder={t("dialog.placeholder.firstInstallment")}
+                  inputMode="decimal"
+                  className={cn("flex-1", errors.amount && "border-destructive")}
+                />
+                <CurrencySelect
+                  id="amount-currency"
+                  value={currency}
+                  onChange={setCurrency}
+                  defaultCurrency={projectCurrency}
+                  className="w-32 shrink-0"
+                />
+              </div>
+              {errors.amount && (
+                <p className="type-label text-destructive mt-1">{errors.amount}</p>
+              )}
+              <CurrencyConversionPreview
+                amountStr={amount}
+                fromCurrency={currency}
+                toCurrency={projectCurrency}
+                rates={exchangeRates}
+                isLoading={ratesLoading}
+              />
+            </div>
+          </div>
+          <div className="space-y-2">
+            <Label htmlFor="date">{t("dialog.label.invoiceDate")}</Label>
+            <Input
+              id="date"
+              type="date"
+              value={date}
+              onChange={(e) => setDate(e.target.value)}
+            />
+          </div>
+        </>
       ) : (
         <div className="grid grid-cols-2 gap-3">
           <div className="space-y-2">

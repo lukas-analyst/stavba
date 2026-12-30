@@ -2147,6 +2147,7 @@
         "error": {
           "budgetItem": "Seleziona una voce di budget",
           "invoiceTotal": "Inserisci un totale fattura valido",
+          "invoiceTotalBelowPaid": "Inferiore alle rate già pagate ({paid}) — modifica o elimina prima le rate",
           "amount": "Inserisci un importo valido"
         },
         "prefill": {
@@ -2177,6 +2178,9 @@
         },
         "isInvoice": {
           "label": "Pagamento a rate (fattura con più pagamenti)"
+        },
+        "invoiceTotalEdit": {
+          "paidInfo": "Pagato {paid} di {total} · residuo {remaining} ({percent} %)"
         },
         "installmentOf": {
           "label": "Collega a fattura (come rata)",

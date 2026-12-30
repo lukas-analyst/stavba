@@ -2147,6 +2147,7 @@
         "error": {
           "budgetItem": "Wybierz pozycję budżetu",
           "invoiceTotal": "Wpisz prawidłową łączną kwotę faktury",
+          "invoiceTotalBelowPaid": "Niższa niż suma już opłaconych rat ({paid}) — najpierw popraw lub usuń raty",
           "amount": "Wpisz prawidłową kwotę"
         },
         "prefill": {
@@ -2177,6 +2178,9 @@
         },
         "isInvoice": {
           "label": "Płatność ratalna (faktura z wieloma płatnościami)"
+        },
+        "invoiceTotalEdit": {
+          "paidInfo": "Opłacono {paid} z {total} · pozostało {remaining} ({percent} %)"
         },
         "installmentOf": {
           "label": "Połącz z fakturą (jako rata)",

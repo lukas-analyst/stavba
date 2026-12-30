@@ -2148,6 +2148,7 @@
         "error": {
           "budgetItem": "Select a budget item",
           "invoiceTotal": "Enter a valid invoice total",
+          "invoiceTotalBelowPaid": "Lower than installments already paid ({paid}) — adjust or remove installments first",
           "amount": "Enter a valid amount"
         },
         "prefill": {
@@ -2178,6 +2179,9 @@
         },
         "isInvoice": {
           "label": "Installment payment (invoice with multiple payments)"
+        },
+        "invoiceTotalEdit": {
+          "paidInfo": "Paid {paid} of {total} · {remaining} remaining ({percent} %)"
         },
         "installmentOf": {
           "label": "Link to invoice (as installment)",

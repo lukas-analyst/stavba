@@ -2148,6 +2148,7 @@
         "error": {
           "budgetItem": "Vyberte položku rozpočtu",
           "invoiceTotal": "Zadejte platnou celkovou částku faktury",
+          "invoiceTotalBelowPaid": "Nižší než už zaplacené splátky ({paid}) — nejprve upravte nebo smažte splátky",
           "amount": "Zadejte platnou částku"
         },
         "prefill": {
@@ -2178,6 +2179,9 @@
         },
         "isInvoice": {
           "label": "Platba ve splátkách (faktura s více platbami)"
+        },
+        "invoiceTotalEdit": {
+          "paidInfo": "Zaplaceno {paid} z {total} · zbývá {remaining} ({percent} %)"
         },
         "installmentOf": {
           "label": "Připojit k faktuře (jako splátka)",

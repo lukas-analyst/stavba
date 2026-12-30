@@ -2147,6 +2147,7 @@
         "error": {
           "budgetItem": "Válasszon költségvetési tételt",
           "invoiceTotal": "Adjon meg érvényes számla végösszeget",
+          "invoiceTotalBelowPaid": "Alacsonyabb, mint a már kifizetett részfizetések ({paid}) — előbb módosítsa vagy törölje a részfizetéseket",
           "amount": "Adjon meg érvényes összeget"
         },
         "prefill": {
@@ -2177,6 +2178,9 @@
         },
         "isInvoice": {
           "label": "Részletfizetés (számla több fizetéssel)"
+        },
+        "invoiceTotalEdit": {
+          "paidInfo": "Kifizetve: {paid} / {total} · hátralék: {remaining} ({percent} %)"
         },
         "installmentOf": {
           "label": "Számlához kapcsolás (részletként)",

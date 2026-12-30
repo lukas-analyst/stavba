@@ -2147,6 +2147,7 @@
         "error": {
           "budgetItem": "Vui lòng chọn hạng mục ngân sách",
           "invoiceTotal": "Vui lòng nhập tổng hóa đơn hợp lệ",
+          "invoiceTotalBelowPaid": "Thấp hơn tổng đã thanh toán ({paid}) — hãy sửa hoặc xóa các kỳ thanh toán trước",
           "amount": "Vui lòng nhập số tiền hợp lệ"
         },
         "prefill": {
@@ -2177,6 +2178,9 @@
         },
         "isInvoice": {
           "label": "Thanh toán trả góp (hóa đơn có nhiều lần thanh toán)"
+        },
+        "invoiceTotalEdit": {
+          "paidInfo": "Đã trả {paid} trên tổng {total} · còn lại {remaining} ({percent} %)"
         },
         "installmentOf": {
           "label": "Liên kết đến hóa đơn (như lần trả)",

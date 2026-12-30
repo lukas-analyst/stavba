@@ -2147,6 +2147,7 @@
         "error": {
           "budgetItem": "Selecciona una partida de presupuesto",
           "invoiceTotal": "Introduce un total de factura válido",
+          "invoiceTotalBelowPaid": "Inferior a lo ya pagado en cuotas ({paid}) — ajusta o elimina primero las cuotas",
           "amount": "Introduce un importe válido"
         },
         "prefill": {
@@ -2177,6 +2178,9 @@
         },
         "isInvoice": {
           "label": "Pago en cuotas (factura con varios pagos)"
+        },
+        "invoiceTotalEdit": {
+          "paidInfo": "Pagado {paid} de {total} · queda {remaining} ({percent} %)"
         },
         "installmentOf": {
           "label": "Vincular a factura (como cuota)",
