@@ -1058,9 +1058,11 @@ function ContactForm({
     // If the contact form has notes and ARES returned an address, append it
     // so the user keeps the info without overwriting existing notes.
     if (c.address) {
+      // Local constant: TS narrowing doesn't reach inside the setNotes closure.
+      const aresAddress = c.address;
       setNotes((prev) => {
         const trimmedPrev = prev.trim();
-        const addrLine = t("form.ares.addressPrefix", { address: c.address });
+        const addrLine = t("form.ares.addressPrefix", { address: aresAddress });
         return trimmedPrev ? `${trimmedPrev}\n${addrLine}` : addrLine;
       });
     }

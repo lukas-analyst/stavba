@@ -119,14 +119,13 @@ const nextConfig: NextConfig = {
       },
     ];
   },
-  // Ignore TypeScript errors during build — historical debt (246 errors,
-  // tracked in .typecheck-baseline.json). The pre-commit ratchet
-  // (`bun run typecheck:ratchet`, .githooks/pre-commit) blocks NEW errors
-  // while the debt is being paid down — see docs/TESTS/README.md.
-  // TODO(debt): when .typecheck-baseline.json reaches 0, flip to `false`
-  // and swap the ratchet for strict `bun run typecheck` in the hook.
+  // TypeScript errors fail the build (strict gate). The historical debt
+  // (246 errors) was paid down in Fáze 1+2 — baseline reached 0 and the
+  // ratchet was swapped for strict `bun run typecheck` in pre-commit/CI.
+  // If you need to bypass temporarily: do NOT flip this flag back, fix
+  // the errors instead (see docs/TESTS/README.md).
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   // Remove console.log/debug in production builds (keeps console.error/warn)
   compiler: {

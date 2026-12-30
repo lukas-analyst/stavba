@@ -1,6 +1,7 @@
 import { unstable_cache } from "next/cache";
 import { dbRead as db } from "@/lib/db";
 import type { AlertItem } from "@/lib/api-types";
+import { normalizePhase } from "@/lib/format";
 
 // =====================================================================
 // Dashboard data access layer — single source of truth for the dashboard
@@ -451,7 +452,7 @@ export const getDashboardData = unstable_cache(
     const byPhase = phaseRows.map((row) => {
       const r = normalizeRow(row as unknown as Record<string, unknown>) as RawPhaseRow & Record<string, unknown>;
       return {
-        phase: r.phase,
+        phase: normalizePhase(r.phase),
         plan: Number(r.plan),
         actual: Number(r.actual),
         hours: Number(r.hours),

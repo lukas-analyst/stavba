@@ -5,6 +5,7 @@ import { db, dbRead } from "@/lib/db";
 import { requireVerifiedUser } from "@/lib/authz";
 import { parseParam, parseBody, cuidSchema } from "@/lib/api-validation";
 import type { ExportTemplateData } from "@/lib/pdf/pdf-types";
+import { toPdfSectionIds } from "@/lib/pdf/pdf-types";
 
 // PUT /api/users/profile/export-templates/[templateId]
 // Updates an existing export template with the current selection.
@@ -77,7 +78,7 @@ export async function PUT(
     const updated: ExportTemplateData = {
       id: template.id,
       name: template.name,
-      sections: JSON.parse(template.sections) as string[],
+      sections: toPdfSectionIds(JSON.parse(template.sections)),
       locale: template.locale,
       currency: template.currency,
       sectionOrientations: template.sectionOrientations

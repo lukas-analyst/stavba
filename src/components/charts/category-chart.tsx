@@ -18,10 +18,26 @@ export function CategoryChart({ data }: { data: { name: string; value: number }[
           outerRadius={90}
           innerRadius={40}
           dataKey="value"
-          label={({ percent }) =>
-            percent && percent > 0.05 ? `${(percent * 100).toFixed(0)}%` : ""
-          }
-          labelStyle={{ fontSize: 11 }}
+          // Custom label render — Pie has no `labelStyle` prop, so the
+          // fontSize goes directly on the SVG <text> element.
+          label={({ cx, cy, midAngle, outerRadius, percent }: any) => {
+            if (!percent || percent <= 0.05) return null;
+            const RADIAN = Math.PI / 180;
+            const x = cx + outerRadius * Math.cos(-midAngle * RADIAN);
+            const y = cy + outerRadius * Math.sin(-midAngle * RADIAN);
+            return (
+              <text
+                x={x}
+                y={y}
+                fill="currentColor"
+                fontSize={11}
+                textAnchor={x > cx ? "start" : "end"}
+                dominantBaseline="central"
+              >
+                {`${(percent * 100).toFixed(0)}%`}
+              </text>
+            );
+          }}
         >
           {data.map((_, i) => (
             <Cell key={i} fill={PIE_COLORS[i % PIE_COLORS.length]} />

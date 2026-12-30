@@ -710,14 +710,11 @@ export const authOptions: NextAuthOptions = {
     verifyRequest: "/auth/verify-pending",
   },
 
-  // trustHost: Required in NextAuth v4.24+ when the app is accessed
-  // from a host that doesn't match NEXTAUTH_URL. In our case, the
-  // Preview Panel accesses the app through a different hostname/IP
-  // than localhost, so without this, NextAuth throws a Configuration
-  // error and redirects to /api/auth/error?error=Configuration.
-  // This is safe because we set NEXTAUTH_SECRET (JWTs are still signed).
-  trustHost: true,
-
+  // Host trust: `trustHost` is a NextAuth v5 option — it does not exist in
+  // the v4 runtime (verified: zero occurrences in next-auth 4.24.11), so it
+  // was removed from here. The historical "Configuration" error was caused
+  // by a missing NEXTAUTH_SECRET (v4's check), not by host mismatch —
+  // resolved by `RESOLVED_NEXTAUTH_SECRET` below.
   // Secret used to sign JWTs — resolved at module load time by
   // `resolveNextAuthSecret()` above (with hardcoded sandbox fallback).
   secret: RESOLVED_NEXTAUTH_SECRET,

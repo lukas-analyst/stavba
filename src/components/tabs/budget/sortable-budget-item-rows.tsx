@@ -211,8 +211,10 @@ function BudgetItemRows({
   highlightId,
   registerRow,
   selectionMode = false,
-  selectedIds,
-  onToggleSelection,
+  // Defaults keep the recursive render below type-safe when selection
+  // mode is off (empty set + no-op callback instead of undefined).
+  selectedIds = new Set<string>(),
+  onToggleSelection = () => {},
   allItems,
   projectCurrency,
   readOnly = false,

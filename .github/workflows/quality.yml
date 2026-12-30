@@ -3,9 +3,9 @@
 # Zrcadlí .githooks/pre-commit, ale na serveru — ochrana i proti
 # `git commit --no-verify` a rozbitým lokálním prostředím.
 #
-# Pozn.: `bun run typecheck:ratchet` selže pouze při NOVÝCH typových chybách
-# (viz .typecheck-baseline.json) — stávající dluh je postupně splácen,
-# dokud nebude moci být nahrazen přísným `bun run typecheck`.
+# Od Fáze 2 (baseline 0) je TypeScript brána PŘÍSNÁ — jakákoli typová
+# chyba blokuje merge/push. Ratchet (.typecheck-baseline.json) zůstává
+# v repu jen jako historie; ke smazání při příští údržbě.
 # Podrobnosti: docs/TESTS/README.md
 
 name: Quality gates
@@ -28,15 +28,16 @@ jobs:
 
       # src/generated/ je gitignored a generuje se v predev/prebuild —
       # v čerstvém checkoutu chybí, takže typecheck by hlásil TS2307 na
-      # @/generated/version. (Skript je idempotentní.)
+      # @/generated/version. (Skript je idempotentní; `bun run typecheck`
+      # ho generuje samo, explicitní krok je tu pro přehlednost logu.)
       - name: Generace verzových metadat (src/generated)
         run: bun run scripts/generate-version.ts
 
       - name: ESLint
         run: bun run lint
 
-      - name: TypeScript (ratchet — žádné nové chyby)
-        run: bun run typecheck:ratchet
+      - name: TypeScript (přísný — 0 chyb)
+        run: bun run typecheck
 
       - name: Unit testy
         run: bun run test

@@ -1,7 +1,8 @@
 import { NextResponse } from "next/server";
 import { getTranslations } from "next-intl/server";
 import { z } from "zod";
-import { db, dbRead, Prisma } from "@/lib/db";
+import { db, dbRead } from "@/lib/db";
+import { Prisma } from "@prisma/client";
 import { requireProjectAccess } from "@/lib/authz";
 import {
   parseBody,

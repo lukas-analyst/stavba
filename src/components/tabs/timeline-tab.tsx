@@ -1105,8 +1105,10 @@ function BudgetItemDialogLazy({
   const item = items?.find((i) => i.id === itemId) ?? null;
 
   // Dynamic import of BudgetItemDialog (heavy component with many fields)
+  // Type is derived from the module itself so the specific props match —
+  // ComponentType<Record<string, unknown>> would reject prop-typed components.
   const [DialogComponent, setDialogComponent] = useState<
-    React.ComponentType<Record<string, unknown>> | null
+    (typeof import("@/components/budget-item-dialog"))["BudgetItemDialog"] | null
   >(null);
   useEffect(() => {
     import("@/components/budget-item-dialog").then((mod) => {

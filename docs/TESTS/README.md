@@ -50,10 +50,10 @@ docs/TESTS/
 | Příkaz | Co dělá |
 |---|---|
 | `bun run lint` | ESLint (celý repozitář) |
-| `bun run typecheck` | `tsc --noEmit` — plná kontrola typů (v současnosti končí chybou kvůli historickému dluhu) |
-| `bun run typecheck:ratchet` | Brzda proti novým typovým chybám (viz níže) — zelená, dokud nepřibude NOVÁ chyba |
+| `bun run typecheck` | `tsc --noEmit` — plná kontrola typů (PŘÍSNÁ — musí projít s 0 chyb) |
+| `bun run typecheck:ratchet` | Historická mezibrána (ratchet) — stále funkční, brána je od Fáze 2 přísná |
 | `bun run test` | Unit testy (Bun test runner) |
-| `bun run check` | lint + typecheck + testy — cílová brána po splacení dluhu |
+| `bun run check` | lint + typecheck + testy — aktivní kvalitní brána |
 
 ### Pre-commit hook
 
@@ -64,34 +64,51 @@ Hooky jsou verzované v `.githooks/`. Po naklonování repozitáře je aktivuje
 bun run hooks:install   # git config core.hooksPath .githooks
 ```
 
-Před každým commitem se spustí: **ESLint → TypeScript ratchet → unit testy**.
+Před každým commitem se spustí: **ESLint → TypeScript (přísný) → unit testy**.
 CI na GitHubu (`.github/workflows/quality.yml`) spouští totéž na serveru —
 ochrana i proti `git commit --no-verify` a rozbitému lokálnímu prostředí.
 
-### Ratchet — brzda proti novým typovým chybám
+### TypeScript brána — PŘÍSNÁ (od Fáze 2)
 
-Projekt má historický dluh typových chyb (`ignoreBuildErrors: true` v
-next.config.ts). Až na něj dojde, platí pravidlo **„žádné NOVÉ chyby“**:
+Historický dluh typových chyb (246) byl splacen — baseline dosáhla 0.
+Nyní platí **přísné pravidlo: 0 chyb**:
 
-- `.typecheck-baseline.json` (verzovaná v repu) ukládá počty chyb per soubor + kód chyby.
-- Nová chyba (nový soubor, nebo vyšší počet) → ratchet selže a commit se zablokuje.
-- Oprava chyby → baseline se automaticky zmenší (dluh jde jen dolů).
-- Počty jsou per soubor + kód, nikoli globální — „někde opravím 10 a jinde přidám 10“ NEprojde bez povšimnutí.
+- `next.config.ts` má `typescript.ignoreBuildErrors: false` — typové chyby
+  selhávají i build.
+- Pre-commit i CI spouští `bun run typecheck` — jakákoli chyba blokuje commit/push.
+- Nenávrat k `ignoreBuildErrors: true`. Když se něco rozbije, oprav to.
+- Pozn.: lokální `typecheck`/`typecheck:ratchet` samo generuje
+  `src/generated/version.ts` (idempotentně) — TS2307 na `@/generated/version`
+  tedy nemůže nastat jako falešný alarm.
+
+### Ratchet (historie) — jak se dluh splácel
+
+Mezi Fází 1 a 2 běžel ratchet jako mezibrána **„žádné NOVÉ chyby“**:
+
+- `.typecheck-baseline.json` ukládá počty chyb per soubor + kód chyby.
+- Nová chyba → ratchet selže a commit se zablokuje; oprava → auto-shrink.
+- Počty per soubor + kód — „někde opravím 10 a jinde přidám 10“ NEprojde.
 - Vědomé přijetí výjimky: `bun run typecheck:ratchet --update`.
+- Skript `scripts/typecheck-ratchet.ts` a baseline zůstávají v repu jako
+  historie; odstranit je lze při příští údržbě.
 
-### Roadmapa k přísné bráně
+### Roadmapa k přísné bráně — DOKONČENA
 
 1. ~~**Fáze 1 — quick wins (~72 % dluhu)**~~ **HOTOVO (commit `253a139`):**
    typ `TranslateFn` (−102), `required: false` v project-templates (−74),
    mrtvé Supabase soubory (−3). Baseline: 246 → 67. Bez dopadu na runtime.
-2. **Fáze 2 — zbytek (67 chyb) podle rizika:**
-   - Nejdřív **TS2554 (10×) + TS2339 (20×)** — podezření na skutečné bugy
-     (backfill-converted route, cron opakující se platby, dashboard-tab…).
-   - Pak **TS2322 (19×) + TS2345 (7×) + TS18047 (4×)** — nesoulad typů
-     (payment-dialog, invite page, timeline-tab, audit.ts `never`…).
-   - Zbytek: ojedinělé TS2305/TS2740/TS2739/TS2353/TS2344 + `scripts/`.
-3. **Při baseline = 0:** v `next.config.ts` nastavit `typescript.ignoreBuildErrors: false`
-   a v `.githooks/pre-commit` vyměnit ratchet za přísný `bun run typecheck`.
+2. ~~**Fáze 2 — zbytek (67 chyb) podle rizika**~~ **HOTOVO:**
+   - TS2554/TS2339 (skutečné bugy): backfill-converted route, cron platby,
+     invite page, authz… (mezikomity).
+   - TS2322/TS2345 (nesoulad typů): seed skripty (owner+slug),
+     export-templates (`toPdfSectionIds` sanitizace), dashboard enumy
+     (`normalizePhase` server-side), payment-dialog (`Number(vatRate)`),
+     sortable-budget (defaulty), timeline-tab (odvozený typ dialogu),
+     recharts Pie label, Radix tri-state Checkbox, `BudgetItemPatchData`.
+   - Ojedinělé: `Prisma` import z @prisma/client, `I18N_KEY_MAP` doplnění,
+     locales `Partial<Record>`…
+3. ~~**Při baseline = 0**~~ **HOTOVO:** `ignoreBuildErrors: false`,
+   pre-commit + CI na přísném `bun run typecheck`.
 
 ## Aktuální sady
 

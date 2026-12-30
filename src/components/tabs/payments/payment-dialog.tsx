@@ -311,7 +311,7 @@ function PaymentDialogInner({
           invoiceNumber: invoiceNumber || null,
           invoiceUrl: invoiceUrl || null,
           description: description || null,
-          vatRate: vatRate || null,
+          vatRate: vatRate === "" ? null : Number(vatRate),
           // Recurring: always send `recurringInterval` on submit — the
           // server normalizes "none" / null to NULL (disable recurrence).
           // When the user picks a non-"none" interval, the server
@@ -356,7 +356,7 @@ function PaymentDialogInner({
           currency: currency || null,
           invoiceTotal: inv, // full invoice amount
           installmentOf: null, // this IS the parent
-          vatRate: vatRate || null,
+          vatRate: vatRate === "" ? null : Number(vatRate),
           date,
           type,
           vendor,
@@ -381,7 +381,7 @@ function PaymentDialogInner({
           contactId: contactId || null,
           amount: amt,
           currency: currency || null,
-          vatRate: vatRate || null,
+          vatRate: vatRate === "" ? null : Number(vatRate),
           date,
           type,
           vendor,

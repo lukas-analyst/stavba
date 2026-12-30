@@ -66,6 +66,20 @@ export const ALL_SECTIONS: { id: PdfSectionId; labelKey: string; enabled: boolea
   { id: "trend", labelKey: "sections.trend", enabled: false },
 ];
 
+const VALID_SECTION_IDS: ReadonlySet<string> = new Set(ALL_SECTIONS.map((s) => s.id));
+
+/**
+ * Sanitize raw parsed JSON into a valid PdfSectionId[].
+ * Templates are persisted as free-form string arrays (zod validates only
+ * string[]); drop unknown/legacy IDs so downstream code can rely on the union.
+ */
+export function toPdfSectionIds(raw: unknown): PdfSectionId[] {
+  if (!Array.isArray(raw)) return [];
+  return raw.filter(
+    (s): s is PdfSectionId => typeof s === "string" && VALID_SECTION_IDS.has(s),
+  );
+}
+
 export const SUB_SECTIONS: Record<string, PdfSectionId[]> = {
   budget_items: ["status", "plan_cost", "actual_cost", "dates", "phase", "supplier"],
   payments: ["payment_type", "invoice", "invoice_url"],

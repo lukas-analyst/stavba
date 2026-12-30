@@ -94,6 +94,9 @@ const ICON_MAP: Record<string, typeof ExternalLinkIcon> = {
   doors: DoorOpen,
 };
 
+// Maps LinkType → i18n key. Attachment categories use identity keys
+// (`common.attachments.categories.<type>` exists for every non-custom type);
+// `custom` has no i18n label (explicit `label` prop is required).
 const I18N_KEY_MAP: Record<LinkType, string | null> = {
   study: "studyUrl",
   documentation: "documentationUrl",
@@ -107,6 +110,26 @@ const I18N_KEY_MAP: Record<LinkType, string | null> = {
   heating_layout: "heating_layout",
   other: "other",
   custom: null,
+  structural_report: "structural_report",
+  survey: "survey",
+  permit: "permit",
+  energy_audit: "energy_audit",
+  fire_safety: "fire_safety",
+  warranty: "warranty",
+  photos: "photos",
+  contracts: "contracts",
+  invoices: "invoices",
+  floor_composition: "floor_composition",
+  ceiling_composition: "ceiling_composition",
+  wall_composition: "wall_composition",
+  insulation: "insulation",
+  corners: "corners",
+  terrace: "terrace",
+  roof: "roof",
+  chimney: "chimney",
+  roof_penetrations: "roof_penetrations",
+  windows: "windows",
+  doors: "doors",
 };
 
 export function ExternalLinkButton({

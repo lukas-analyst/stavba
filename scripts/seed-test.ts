@@ -21,11 +21,21 @@ async function main() {
   await db.auditLog.deleteMany();
   await db.project.deleteMany();
 
+  // Ensure a default owner user exists (ghost user pattern — see schema notes)
+  const OWNER_EMAIL = "seed-test@localhost";
+  let owner = await db.user.findUnique({ where: { email: OWNER_EMAIL } });
+  if (!owner) {
+    owner = await db.user.create({
+      data: { email: OWNER_EMAIL, name: "Seed Test Owner" },
+    });
+  }
+
   // Project
   const project = await db.project.create({
     data: {
       name: "Test Rozpočet",
       slug: "test-rozpočet",
+      ownerId: owner.id,
       address: "Praha",
       description: "Testovací projekt pro ověření nových funkcí.",
       starred: true,

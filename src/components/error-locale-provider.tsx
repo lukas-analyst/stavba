@@ -40,7 +40,9 @@ import { defaultLocale, locales, type Locale } from "@/i18n/config";
 import csMessages from "@/messages/cs.json";
 import enMessages from "@/messages/en.json";
 
-const MESSAGES: Record<Locale, Record<string, unknown>> = {
+// Only cs + en bundles exist today; other locales fall back to
+// `undefined` messages (NextIntlClientProvider accepts optional messages).
+const MESSAGES: Partial<Record<Locale, Record<string, unknown>>> = {
   cs: csMessages,
   en: enMessages,
 };

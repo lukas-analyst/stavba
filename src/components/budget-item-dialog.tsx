@@ -25,6 +25,7 @@ import {
   useCreateBudgetItem,
   useUpdateBudgetItem,
   type BudgetItem,
+  type BudgetItemPatchData,
 } from "@/lib/api";
 import {
   AlertTriangle,
@@ -319,7 +320,7 @@ function BudgetItemForm({
       return;
     }
     try {
-      const data: Partial<BudgetItem> = {
+      const data: BudgetItemPatchData = {
         category: finalCategory,
         subcategory: subcategory.trim() || null,
         phase,

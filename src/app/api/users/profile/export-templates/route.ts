@@ -5,6 +5,7 @@ import { db, dbRead } from "@/lib/db";
 import { requireVerifiedUser } from "@/lib/authz";
 import { parseBody } from "@/lib/api-validation";
 import type { ExportTemplateData } from "@/lib/pdf/pdf-types";
+import { toPdfSectionIds } from "@/lib/pdf/pdf-types";
 
 // GET /api/users/profile/export-templates
 // Lists all export templates for the authenticated user.
@@ -22,7 +23,7 @@ export async function GET() {
     const result: ExportTemplateData[] = templates.map((tpl) => ({
       id: tpl.id,
       name: tpl.name,
-      sections: JSON.parse(tpl.sections) as string[],
+      sections: toPdfSectionIds(JSON.parse(tpl.sections)),
       locale: tpl.locale,
       currency: tpl.currency,
       sectionOrientations: tpl.sectionOrientations
@@ -103,7 +104,7 @@ export async function POST(request: Request) {
     const result2: ExportTemplateData = {
       id: template.id,
       name: template.name,
-      sections: JSON.parse(template.sections) as string[],
+      sections: toPdfSectionIds(JSON.parse(template.sections)),
       locale: template.locale,
       currency: template.currency,
       sectionOrientations: template.sectionOrientations

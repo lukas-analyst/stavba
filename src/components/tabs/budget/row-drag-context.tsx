@@ -1,7 +1,8 @@
 "use client";
 
 import { createContext, useContext } from "react";
-import type { DraggableAttributes, useSortable } from "@dnd-kit/sortable";
+import type { DraggableAttributes } from "@dnd-kit/core";
+import { useSortable } from "@dnd-kit/sortable";
 
 // RowDragContext lets the sortable wrappers (SortableBudgetItemRows &
 // SortableChildRow) hand their dnd-kit listeners, ref callback, style and

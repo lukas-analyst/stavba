@@ -2,6 +2,8 @@
 // the React client (api.ts) and server-side cache modules without
 // circular dependencies.
 
+import type { PhaseId } from "@/lib/format";
+
 export type AlertItem = {
   id: string;
   category: string;
@@ -55,7 +57,8 @@ export type DashboardData = {
     avgOverrunRatio: number;
   };
   byPhase: {
-    phase: string;
+    /** Normalized English phase ID (server normalizes legacy Czech values). */
+    phase: PhaseId;
     plan: number;
     actual: number;
     hours: number;

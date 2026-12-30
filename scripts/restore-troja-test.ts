@@ -175,10 +175,20 @@ async function findOrCreateTrojaTestProject() {
   }
 
   // Create the project
+  // Ensure a default owner user exists (ghost user pattern — see schema notes)
+  const OWNER_EMAIL = "seed@localhost";
+  let owner = await db.user.findUnique({ where: { email: OWNER_EMAIL } });
+  if (!owner) {
+    owner = await db.user.create({
+      data: { email: OWNER_EMAIL, name: "Seed Owner" },
+    });
+  }
+
   const project = await db.project.create({
     data: {
       name: projectName,
       slug,
+      ownerId: owner.id,
       address: "Praha - Troja (test)",
       description:
         "Testovací projekt pro ověření funkcí. Rozpočet obnoven z CSV souboru Troja - Rozpočet a náklady rekonstrukce.",

@@ -85,9 +85,28 @@ async function main() {
   await db.project.deleteMany();
 
   // Create the Troja project
+  // Ensure a default owner user exists (ghost user pattern — see schema notes)
+  const OWNER_EMAIL = "seed@localhost";
+  let owner = await db.user.findUnique({ where: { email: OWNER_EMAIL } });
+  if (!owner) {
+    owner = await db.user.create({
+      data: { email: OWNER_EMAIL, name: "Seed Owner" },
+    });
+  }
+
+  // Generate a unique slug
+  const baseSlug = "troja";
+  let slug = baseSlug;
+  let suffix = 1;
+  while (await db.project.findUnique({ where: { slug } })) {
+    slug = `${baseSlug}-${suffix++}`;
+  }
+
   const project = await db.project.create({
     data: {
       name: "Troja",
+      slug,
+      ownerId: owner.id,
       address: "Praha - Troja",
       description:
         "Rekonstrukce domu v Troji - kompletní přestavba 56 m² + 21 m² spodku a 56 m² horního patra.",

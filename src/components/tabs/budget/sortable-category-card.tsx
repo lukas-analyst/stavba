@@ -41,8 +41,8 @@ export function CategorySelectAllCheckbox({
 
   return (
     <Checkbox
-      checked={allSelected}
-      indeterminate={someSelected}
+      // Radix Checkbox is tri-state: "indeterminate" signals partial selection.
+      checked={allSelected ? true : someSelected ? "indeterminate" : false}
       onCheckedChange={() => onToggleAll(ids)}
       aria-label={t("aria.selectAllInCategory")}
       className="mx-auto"

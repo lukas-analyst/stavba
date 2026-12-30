@@ -147,6 +147,21 @@ export type BudgetItemLink = {
   sortOrder: number;
 };
 
+/// Incoming links payload for PATCH /api/budget-items/[id]. `id` and
+/// `sortOrder` are optional because the server deletes and recreates the
+/// whole link list on every write (see linkSchema in the PATCH route).
+export type BudgetItemLinkInput = {
+  id?: string;
+  label: string;
+  url: string;
+  sortOrder?: number;
+};
+
+/** PATCH payload shape — BudgetItem fields, but `links` accepts the looser input form. */
+export type BudgetItemPatchData = Omit<Partial<BudgetItem>, "links"> & {
+  links?: BudgetItemLinkInput[];
+};
+
 export type ContactPerson = {
   id: string;
   contactId: string;
@@ -387,7 +402,9 @@ export function useBudgetItems(projectId: string | null) {
 export function useCreateBudgetItem(projectId: string) {
   const qc = useQueryClient();
   return useMutation({
-    mutationFn: async (data: Partial<BudgetItem>) => {
+    // BudgetItemPatchData (not Partial<BudgetItem>) — `links` accepts the
+    // looser input form (id/sortOrder optional; server recreates the list).
+    mutationFn: async (data: BudgetItemPatchData) => {
       const res = await fetch(`/api/projects/${projectId}/budget`, {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -418,10 +435,20 @@ export function useUpdateBudgetItem(projectId: string) {
       // Snapshot previous values for rollback
       const previousItems = qc.getQueryData<BudgetItem[]>(["budget", projectId]);
       const previousDashboard = qc.getQueryData<Dashboard>(["dashboard", projectId]);
-      // Optimistically update the matching item in the budget cache
-      qc.setQueryData<BudgetItem[]>(["budget", projectId], (old) =>
-        old?.map((item) => (item.id === id ? { ...item, ...data } : item))
-      );
+      // Optimistically update the matching item in the budget cache.
+      // `links` is intentionally NOT merged — the server deletes and
+      // recreates the whole list, and the refetch triggered by invalidation
+      // brings the authoritative values right after.
+      qc.setQueryData<BudgetItem[]>(["budget", projectId], (old) => {
+        if (!old) return old;
+        return old.map((item) => {
+          if (item.id !== id) return item;
+          // Destructure so `links` is truly dropped (spreading a plain rest
+          // would overwrite item.links with the looser input type).
+          const { links: _links, ...rest } = data;
+          return { ...item, ...rest };
+        });
+      });
       // Optimistically update the matching item in the dashboard timeline cache.
       // Timeline tab reads from `useDashboard`, not `useBudgetItems`, so without
       // this, drag/resize would show a 5s delay before the bar moves to its
@@ -465,7 +492,7 @@ export function useUpdateBudgetItem(projectId: string) {
         qc.invalidateQueries({ queryKey: ["dashboard", projectId] });
       });
     },
-    mutationFn: async ({ id, data }: { id: string; data: Partial<BudgetItem> }) => {
+    mutationFn: async ({ id, data }: { id: string; data: BudgetItemPatchData }) => {
       const res = await fetch(`/api/budget-items/${id}`, {
         method: "PATCH",
         headers: { "Content-Type": "application/json" },
