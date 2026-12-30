@@ -32,7 +32,9 @@ const ARES_RATE_LIMIT = {
 
 export async function GET(request: Request) {
   const { user, response } = await requireVerifiedUser();
-  if (response || !user) return response;
+  // `response!` — when auth fails, the helper ALWAYS returns a NextResponse
+  // (a null response with a null user is impossible by its contract).
+  if (response || !user) return response!;
 
   const t = await getTranslations("api.errors");
   try {
